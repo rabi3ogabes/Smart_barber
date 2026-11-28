@@ -21,6 +21,12 @@ final class CustomerPolicy
         return Access::scope($user, 'customer.create') !== null;
     }
 
+    /** Editing a customer's details or recording their consent at the counter. */
+    public function update(User $user): bool
+    {
+        return Access::scope($user, 'customer.update') !== null;
+    }
+
     public function viewContact(User $user): bool
     {
         return Access::scope($user, 'customer.contact.view') !== null;

@@ -7,6 +7,7 @@ use App\Core\Tenancy\Tenancy;
 use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
 use App\Modules\Loyalty\Actions\ExpireLoyalty;
 use App\Modules\Membership\Actions\RunRenewals;
+use App\Modules\Notification\Actions\NotifyExpiringMemberships;
 use App\Modules\Smart\Actions\ComputeCustomerInsights;
 use App\Modules\Smart\Actions\SendRebookingReminders;
 use Database\Seeders\DemoSalonBuilder;
@@ -93,6 +94,16 @@ Artisan::command('smart:rebooking-reminders', function (): void {
     }
 })->purpose('Send due rebooking reminders (outside each salon’s quiet hours, within the cap)');
 
+Artisan::command('notifications:membership-expiring', function (): void {
+    $total = 0;
+    foreach (Salon::query()->get() as $salon) {
+        if (Feature::enabled($salon, Feature::MEMBERSHIP)) {
+            $total += Tenancy::runAs($salon, fn () => app(NotifyExpiringMemberships::class)($salon));
+        }
+    }
+    $this->info("{$total} memberships ending soon notified.");
+})->purpose('Tell customers whose membership will not renew that it ends in 3 days');
+
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
@@ -101,3 +112,4 @@ Schedule::command('loyalty:expire')->dailyAt('00:40')->onOneServer();
 Schedule::command('ai-studio:purge')->dailyAt('01:10')->onOneServer();
 Schedule::command('smart:insights')->dailyAt('02:10')->onOneServer();
 Schedule::command('smart:rebooking-reminders')->hourlyAt(15)->onOneServer();
+Schedule::command('notifications:membership-expiring')->dailyAt('10:05')->onOneServer();

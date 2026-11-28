@@ -9,6 +9,7 @@ use App\Modules\HairHistory\HairHistoryServiceProvider;
 use App\Modules\Inventory\InventoryServiceProvider;
 use App\Modules\Loyalty\LoyaltyServiceProvider;
 use App\Modules\Membership\MembershipServiceProvider;
+use App\Modules\Notification\NotificationServiceProvider;
 use App\Modules\Payment\PaymentServiceProvider;
 use App\Modules\Pos\PosServiceProvider;
 use App\Modules\Salon\SalonServiceProvider;
@@ -33,5 +34,6 @@ return [
     LoyaltyServiceProvider::class,
     AiStudioServiceProvider::class,
     SmartServiceProvider::class,
+    NotificationServiceProvider::class,
     HorizonServiceProvider::class,
 ];

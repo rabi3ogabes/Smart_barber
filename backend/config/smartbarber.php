@@ -31,6 +31,22 @@ return [
     // Roles that must use TOTP two-factor authentication.
     'two_factor_required_roles' => ['owner', 'general_manager'],
 
+    // Notifications (ADR-016). Push uses FCM HTTP v1 when a service-account key file is configured;
+    // WhatsApp uses the official Cloud API with each salon's own number and token (stored
+    // encrypted per salon). The app secret verifies webhook signatures.
+    'push' => [
+        'fcm' => [
+            'project_id' => env('FCM_PROJECT_ID', ''),
+            'credentials' => env('FCM_CREDENTIALS', ''),
+        ],
+    ],
+    'whatsapp' => [
+        'provider' => env('WHATSAPP_PROVIDER', 'fake'),
+        'graph_version' => env('WHATSAPP_GRAPH_VERSION', 'v21.0'),
+        'app_secret' => env('WHATSAPP_APP_SECRET', ''),
+        'verify_token' => env('WHATSAPP_VERIFY_TOKEN', ''),
+    ],
+
     // AI Hair Studio (ADR-014). "fake" (returns the photo unchanged) works locally and in tests only;
     // "openai" needs OPENAI_API_KEY. Keys live only on the server.
     'ai' => [

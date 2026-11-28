@@ -39,6 +39,13 @@ use App\Modules\Membership\Models\MembershipCharge;
 use App\Modules\Membership\Models\MembershipPlan;
 use App\Modules\Membership\Models\MembershipPlanService;
 use App\Modules\Membership\Models\MembershipUsage;
+use App\Modules\Notification\Models\CommunicationConsent;
+use App\Modules\Notification\Models\InAppNotification;
+use App\Modules\Notification\Models\NotificationLog;
+use App\Modules\Notification\Models\NotificationTemplate;
+use App\Modules\Notification\Models\WhatsAppAccount;
+use App\Modules\Notification\Models\WhatsAppContact;
+use App\Modules\Notification\Models\WhatsAppTemplate;
 use App\Modules\Payment\Models\Payment;
 use App\Modules\Payment\Models\PaymentMethod;
 use App\Modules\Pos\Models\CashShift;
@@ -178,7 +185,19 @@ dataset('tenant models', [
     'customer insights' => [fn () => CustomerInsight::query()->create(['customer_id' => Customer::query()->create(['name' => 'I', 'phone' => '+97455000086'])->id, 'visits_counted' => 3, 'typical_interval_days' => 21, 'last_visit_on' => '2027-01-01', 'predicted_next_visit_on' => '2027-01-22', 'computed_at' => now()])],
     'rebooking reminders' => [fn () => RebookingReminder::query()->create(['customer_id' => Customer::query()->create(['name' => 'R2', 'phone' => '+97455000087'])->id, 'predicted_for' => '2027-01-22', 'sent_at' => now()])],
     'queue entries' => [fn () => QueueEntry::query()->create(['branch_id' => Branch::query()->value('id'), 'customer_id' => Customer::query()->create(['name' => 'Q2', 'phone' => '+97455000088'])->id, 'service_ids' => [], 'position' => 1, 'duration_minutes' => 30, 'joined_at' => now(), 'source' => 'reception'])],
+    'notification templates' => [fn () => NotificationTemplate::query()->create(['event_key' => 'booking.confirmed', 'channel' => 'push', 'locale' => 'en', 'body' => 'x'])],
+    'notification logs' => [fn () => NotificationLog::query()->create(['notifiable_type' => 'customer', 'notifiable_id' => 1, 'event_key' => 'booking.confirmed', 'channel' => 'push', 'locale' => 'en', 'status' => 'queued', 'variables' => []])],
+    'in-app notifications' => [fn () => InAppNotification::query()->create(['notifiable_type' => 'customer', 'notifiable_id' => 1, 'event_key' => 'booking.confirmed', 'title' => 't', 'body' => 'b', 'data' => []])],
+    'communication consents' => [fn () => CommunicationConsent::query()->create(['customer_id' => Customer::query()->create(['name' => 'K', 'phone' => '+97455000089'])->id, 'channel' => 'whatsapp', 'scope' => 'all', 'action' => 'opt_in', 'source' => 'app'])],
+    'whatsapp accounts' => [fn () => tenantWhatsApp()],
+    'whatsapp templates' => [fn () => WhatsAppTemplate::query()->create(['whatsapp_account_id' => tenantWhatsApp()->id, 'name' => 'n', 'language' => 'en', 'category' => 'utility', 'status' => 'approved', 'components' => [], 'synced_at' => now()])],
+    'whatsapp contacts' => [fn () => WhatsAppContact::query()->create(['customer_id' => Customer::query()->create(['name' => 'W', 'phone' => '+97455000090'])->id, 'wa_id' => '97455000090'])],
 ]);
+
+function tenantWhatsApp(): WhatsAppAccount
+{
+    return WhatsAppAccount::query()->create(['waba_id' => 'W'.random_int(1, 99999), 'phone_number_id' => 'P'.random_int(1, 999999), 'display_number' => '+974', 'credentials' => 'x']);
+}
 
 function tenantStudioSession(): StudioSession
 {

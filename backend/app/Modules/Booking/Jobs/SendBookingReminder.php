@@ -12,7 +12,7 @@ use Illuminate\Queue\InteractsWithQueue;
 /**
  * "Your appointment is tomorrow / in 2 hours". Queued with a delay when a booking is created or
  * rescheduled; it re-checks at run time and does nothing if the booking moved or ended, so old
- * reminders for a rescheduled booking are harmless. Real channels plug in at Phase 11.
+ * reminders for a rescheduled booking are harmless; a repeated run is deduplicated by the hub.
  */
 final class SendBookingReminder implements ShouldQueue
 {
@@ -41,6 +41,7 @@ final class SendBookingReminder implements ShouldQueue
         $channel->notify($booking->customer, "booking.reminder_{$this->kind}", [
             'booking' => $booking->public_id,
             'starts_at' => $this->expectedStartsAt,
+            'dedupe' => "reminder:{$this->kind}:{$booking->public_id}:{$this->expectedStartsAt}",
         ]);
     }
 }
