@@ -75,7 +75,7 @@ final class NotificationFeedProvider
   NotificationFeed create() => NotificationFeed();
 }
 
-String _$notificationFeedHash() => r'47c9f5a0df4115999e5a1f49987d1fece14e48a6';
+String _$notificationFeedHash() => r'28bc3b74746e6a85c9ac603939a73c9b90950a51';
 
 /// My notification centre at the current salon, newest first, loaded page by page.
 
