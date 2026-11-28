@@ -368,4 +368,4 @@ final class CustomerRealtimeProvider
   }
 }
 
-String _$customerRealtimeHash() => r'cd29793ab18c05cebf06d20883880612047d7ccb';
+String _$customerRealtimeHash() => r'06a89277999890325fac2b3e65fe531302e8707a';

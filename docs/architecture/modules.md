@@ -182,12 +182,12 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Emits:** `GenerationFinished` (broadcast `ai.generation.finished` on `customer.{account}`, ids only).
 **Depends on:** HairHistory (styles, favourites, history), Catalog (service mapping), Staff (barber specialties), Customer, Core (`AiImageProvider`, `StorageService`, `UsageMeter`, features). `AiTextProvider` is not used yet: recommendations are rule-based (ADR-014).
 
-### Smart (L6)
-**Responsibility:** rebooking predictions and reminders, MatchingService, the walk-in queue.
-**Public actions:** `ComputeCustomerInsights` (nightly), `SendRebookingReminders`, `SnoozeReminder`, `ScoreBarbers`, `JoinQueue`, `CallNext`, `AssignQueueEntry`, `ReorderQueue`, `LeaveQueue`.
-**Listens:** `BookingCompleted`, `BookingStarted` (recalculates queue estimates).
-**Emits:** `QueuePositionChanged`, `YouAreNext`, `RebookingDue`.
-**Depends on:** HairHistory, Booking, Staff, Customer.
+### Smart (L6) — as built in Phase 10 (ADR-015)
+**Responsibility:** rebooking predictions and reminders, barber matching, the walk-in queue.
+**Public actions:** `ComputeCustomerInsights` (nightly `smart:insights`), `SendRebookingReminders` (hourly `smart:rebooking-reminders`), `SnoozeRebooking`, `ManageQueue` (join, leave, call next, call, assign, start, finish, reorder, sync from a booking); support `IntervalPredictor`, `RebookingSettings`, `MatchScorer` (pure), `MatchingService`, `QueueEstimator`, `QueueAccess`, `QueuePresenter`, `CustomerContext`.
+**Listens:** `BookingCreated` (a recent reminder becomes "booked"), `BookingChanged` (keeps queue entries in step with their bookings and re-estimates the branch's line).
+**Emits:** `QueueChanged` (branch channel, `queue.changed`), `QueueEntryUpdated` (customer channel, `queue.updated`); notifications `smart.rebooking_due`, `queue.you_are_next`, `queue.called` through `NotificationChannel` (real delivery in Phase 11).
+**Depends on:** Booking (availability, CreateBooking, statuses), Catalog, Staff (schedules, barbers), Customer, HairHistory (style → specialty), Core.
 
 ### Notification (L7)
 **Responsibility:** NotificationService routing, templates, the in-app centre, logs, preferences, consent, WhatsApp account, templates and webhooks, SMS, email and push sending (all queued).

@@ -228,7 +228,7 @@ erDiagram
 UQ (`salon_id`, `phone`) · Index (`salon_id`, `last_visit_at`), (`customer_account_id`)
 
 **customer_insights** (Smart, Phase 10) · T
-`customer_id` UQ · `typical_interval_days` small · `predicted_next_visit_on` date · `last_reminded_at` · `snoozed_until` date · `computed_at`
+`customer_id` UQ · `visits_counted` small · `typical_interval_days` small · `last_visit_on` date · `predicted_next_visit_on` date · `last_reminded_at` · `snoozed_until` date · `computed_at` (as built; ADR-015)
 
 ---
 
@@ -445,13 +445,13 @@ erDiagram
 ```
 
 **rebooking_reminders** · T
-`customer_id` · `predicted_for` date · `sent_at` · `notification_log_id` null · `outcome` enum(pending, booked, snoozed, ignored) · `snoozed_until` date null
+`customer_id` · `predicted_for` date · `sent_at` · `outcome` enum(pending, booked, snoozed, ignored) · `snoozed_until` date null · `booking_id` null (the booking it led to). `notification_log_id` arrives with Phase 11's log.
 
 **queue_entries** · pid · T · B
-`customer_id` null · `guest_name` · `guest_phone` · `service_ids` json · `preferred_barber_id` null · `assigned_barber_id` null · `booking_id` null · `status` enum(waiting, called, in_service, done, left) · `priority` enum(normal, vip, appointment) · `position` int · `estimated_start_at` dt · `joined_at` · `called_at` · `started_at` · `finished_at` · `left_at` · `source` enum(app, reception, kiosk) · `reorder_reason` str(190)
+`customer_id` (always: reception walk-ins need a phone, ADR-015) · `guest_name` · `service_ids` json · `preferred_barber_id` null · `assigned_barber_id` null · `booking_id` null (set when service starts; source `queue`) · `status` enum(waiting, called, in_service, done, left) · `priority` enum(normal, vip, appointment) · `position` int · `duration_minutes` · `estimated_start_at` dt · `joined_at` · `called_at` · `started_at` · `finished_at` · `left_at` · `next_notified_at` ("you're next", once) · `source` enum(app, reception, kiosk) · `reorder_reason` str(190)
 Index (`branch_id`, `status`, `position`)
 
-Matching weights live in `settings` (key `smart.matching.weights`).
+Matching weights live in `settings` (key `smart.matching.weights`); reminder timing in `smart.rebooking`; the queue size in `smart.queue.max_waiting`. `services.specialty` (nullable, one of the barber specialties) feeds the match.
 
 ---
 

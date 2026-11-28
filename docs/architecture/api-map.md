@@ -211,6 +211,32 @@ Error codes: `AI_PHOTO_INVALID` (422), `AI_SESSION_EXPIRED`, `AI_GENERATION_NOT_
 
 ---
 
+## Phase 10 — Smart features
+
+As built (ADR-015). Customer routes take `?salon=`; the customer comes from the signed-in account only.
+
+| Method | Path | Auth | Perm / feature | Idem | Notes |
+|---|---|---|---|---|---|
+| GET | `/customer/barber-matches?salon&branch&services[]&date?` | customer | — | | Each eligible barber with `score` 0–100, up to 3 `reasons` (AR/EN) and `next_free`; best first. A "match", never a measurement |
+| GET | `/customer/rebooking?salon` | customer | `rebooking` | | `typical_interval_days`, `last_visit_on`, `predicted_next_visit_on`, `snoozed_until`, `has_upcoming_booking`, `due`; `null` without a prediction |
+| POST | `/customer/rebooking/snooze?salon` | customer | `rebooking` | | `{days?: 3\|7\|14\|30}` "Remind me later" |
+| GET | `/customer/queue?salon` | customer | `smart_queue` | | My open `entry` (place, `ahead`, estimate) and each branch's `waiting` and `wait_minutes` |
+| GET | `/customer/queue/estimate?salon&branch&services[]` | customer | `smart_queue` | | The wait if I joined now |
+| POST | `/customer/queue?salon` | customer | `smart_queue` | ✓ | `{branch, services[], barber?}` → 201; 409 `QUEUE_ALREADY_JOINED` / `QUEUE_CLOSED` / `QUEUE_FULL` |
+| DELETE | `/customer/queue/{entry}?salon` | customer | own | | Leave |
+| GET | `/staff/queue?branch` | staff | `queue.view`, `smart_queue` | | Board: entries in serving order (estimate, likely barber, priority, reason), barbers (free / busy until), `can` |
+| POST | `/staff/queue` | staff | `queue.manage` (not own) | ✓ | Walk-in `{branch, name, phone, services[], barber?, priority?}` |
+| POST | `/staff/queue/call-next` | staff | `queue.manage` (own: own chair) | ○ | `{branch, barber?}` (defaults to my chair); `null` when nobody fits |
+| POST | `/staff/queue/{e}/call` · `/assign` · `/start` · `/finish` · `/left` · `/reorder` | staff | `queue.manage` (own: own chair for call/start/finish) | ○ start/finish | `start` books the time from now (source `queue`) and starts it; `finish` completes it; `reorder {position, reason}` is audited |
+
+Live: `queue.changed` on `private-salon.{salon}.branch.{branch}`; `queue.updated` on `private-customer.{account}`. Notifications (Phase 11 delivery): `smart.rebooking_due` (link `smartbarber://rebook`), `queue.you_are_next`, `queue.called` (link `smartbarber://queue`).
+
+Dashboard: `/queue` (board, JSON under `/queue/...` on the session), `/settings/smart` (reminder timing, quiet hours, cap, snooze; match weights; queue size).
+
+Error codes: `QUEUE_ALREADY_JOINED`, `QUEUE_CLOSED`, `QUEUE_FULL`, `QUEUE_INVALID_TRANSITION` (409).
+
+---
+
 ## Dashboard (Inertia web routes), phases 1–6
 
 These routes call the same Actions as the API. They are listed so permissions get tested on them too. All live under `{slug}.smartbarber.app`.
