@@ -24,7 +24,9 @@ it('enforces the permission matrix on every guarded dashboard route', function (
 
         foreach ($routes as [$route, $middleware]) {
             $permission = substr($middleware, 4);
-            $allowed = PermissionCatalog::scope($role, $permission) !== null;
+            $scope = PermissionCatalog::scope($role, $permission);
+            // permissions.md note 8: a barber's "own" POS access needs the salon's barber-checkout setting (off here).
+            $allowed = $scope !== null && ! ($permission === 'pos.access' && $scope === PermissionCatalog::SCOPE_OWN);
 
             $this->actingAs($user, 'web')
                 ->get($this->salonUrl($salon, '/'.ltrim($route->uri(), '/')))

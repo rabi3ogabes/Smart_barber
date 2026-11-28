@@ -10,6 +10,7 @@ use App\Core\Tenancy\Models\SalonMembership;
 use App\Core\Tenancy\Tenancy;
 use App\Core\Tenancy\TenantNotResolved;
 use App\Modules\Booking\Models\Booking;
+use App\Modules\Booking\Models\BookingReview;
 use App\Modules\Catalog\Models\BarberService;
 use App\Modules\Catalog\Models\BranchService;
 use App\Modules\Catalog\Models\Service;
@@ -18,6 +19,12 @@ use App\Modules\Catalog\Models\ServiceBundle;
 use App\Modules\Catalog\Models\ServiceCategory;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Customer\Models\CustomerDue;
+use App\Modules\Inventory\Models\Product;
+use App\Modules\Payment\Models\Payment;
+use App\Modules\Payment\Models\PaymentMethod;
+use App\Modules\Pos\Models\CashShift;
+use App\Modules\Pos\Models\Invoice;
+use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Salon\Models\BranchClosure;
 use App\Modules\Salon\Models\BranchOpeningHour;
 use App\Modules\Staff\Models\Barber;
@@ -97,6 +104,29 @@ dataset('tenant models', [
         $customer = Customer::query()->create(['name' => 'Z', 'phone' => '+97455000097']);
 
         return Booking::query()->create(['branch_id' => Branch::query()->value('id'), 'customer_id' => $customer->id, 'barber_id' => $barber->id, 'starts_at' => '2027-01-04 07:00:00', 'ends_at' => '2027-01-04 07:30:00', 'blocked_until' => '2027-01-04 07:35:00', 'status' => 'confirmed', 'source' => 'dashboard', 'subtotal_amount' => 100, 'total_amount' => 100, 'currency' => 'QAR', 'quote_snapshot' => []]);
+    }],
+    // Phase 5–6
+    'booking reviews' => [function () {
+        $customer = Customer::query()->create(['name' => 'R', 'phone' => '+97455000096']);
+        $barber = Barber::factory()->create();
+        $booking = Booking::query()->create(['branch_id' => Branch::query()->value('id'), 'customer_id' => $customer->id, 'barber_id' => $barber->id, 'starts_at' => '2027-01-04 07:00:00', 'ends_at' => '2027-01-04 07:30:00', 'blocked_until' => '2027-01-04 07:35:00', 'status' => 'completed', 'source' => 'dashboard', 'subtotal_amount' => 100, 'total_amount' => 100, 'currency' => 'QAR', 'quote_snapshot' => []]);
+
+        return BookingReview::query()->create(['booking_id' => $booking->id, 'branch_id' => $booking->branch_id, 'customer_id' => $customer->id, 'barber_id' => $barber->id, 'rating' => 5]);
+    }],
+    'payment methods' => [fn () => PaymentMethod::query()->create(['code' => 'cash', 'name' => ['ar' => 'x', 'en' => 'x'], 'type' => 'cash'])],
+    'products' => [fn () => Product::query()->create(['name' => ['ar' => 'x', 'en' => 'x'], 'sku' => 'S1', 'retail_price' => 100])],
+    'pos orders' => [fn () => PosOrder::query()->create(['branch_id' => Branch::query()->value('id'), 'status' => 'draft', 'currency' => 'QAR', 'opened_by' => User::factory()->create()->id])],
+    'payments' => [function () {
+        $order = PosOrder::query()->create(['branch_id' => Branch::query()->value('id'), 'status' => 'draft', 'currency' => 'QAR', 'opened_by' => User::factory()->create()->id]);
+        $method = PaymentMethod::query()->create(['code' => 'card', 'name' => ['ar' => 'x', 'en' => 'x'], 'type' => 'card_terminal']);
+
+        return Payment::query()->create(['payable_type' => 'pos_order', 'payable_id' => $order->id, 'payment_method_id' => $method->id, 'kind' => 'payment', 'amount' => 100, 'currency' => 'QAR', 'status' => 'succeeded', 'succeeded_at' => now()]);
+    }],
+    'cash shifts' => [fn () => CashShift::query()->create(['branch_id' => Branch::query()->value('id'), 'status' => 'open', 'opened_by' => User::factory()->create()->id, 'opened_at' => now(), 'opening_float' => 0, 'currency' => 'QAR'])],
+    'invoices' => [function () {
+        $order = PosOrder::query()->create(['branch_id' => Branch::query()->value('id'), 'status' => 'draft', 'currency' => 'QAR', 'opened_by' => User::factory()->create()->id]);
+
+        return Invoice::query()->create(['branch_id' => $order->branch_id, 'pos_order_id' => $order->id, 'kind' => 'invoice', 'year' => 2027, 'sequence' => 1, 'number' => 'INV-2027-000001', 'issued_at' => now(), 'seller_snapshot' => [], 'lines_snapshot' => [], 'subtotal_amount' => 0, 'tax_amount' => 0, 'total_amount' => 0, 'currency' => 'QAR']);
     }],
 ]);
 

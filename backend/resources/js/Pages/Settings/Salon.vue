@@ -166,6 +166,7 @@ const section = 'rounded-card border border-border bg-surface p-6 shadow-sm';
                     <div class="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
                         <figure class="flex shrink-0 flex-col items-center gap-2">
                             <!-- QR codes must stay dark-on-white to scan, in both themes (same as the 2FA setup). -->
+                            <!-- eslint-disable-next-line vue/no-v-html -- SVG generated on the server from the salon slug (bacon-qr-code), not user input -->
                             <div class="w-fit rounded-card border border-border bg-white p-2" role="img" :aria-label="t('ui.settings.app_qr')" v-html="profile.app_qr"></div>
                             <a class="text-label text-accent underline-offset-4 hover:underline" :href="qrDownload" :download="`${profile.app_code}-qr.svg`">{{ t('ui.settings.app_qr_download') }}</a>
                         </figure>

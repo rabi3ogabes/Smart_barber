@@ -16,12 +16,12 @@ function xsrf(): string {
     return cookie ? decodeURIComponent(cookie.split('=')[1] ?? '') : '';
 }
 
-export async function json<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, body?: unknown): Promise<Envelope<T>> {
+export async function json<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', url: string, body?: unknown, headers: Record<string, string> = {}): Promise<Envelope<T>> {
     try {
         const res = await fetch(url, {
             method,
             credentials: 'same-origin',
-            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-XSRF-TOKEN': xsrf() },
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-XSRF-TOKEN': xsrf(), ...headers },
             body: body === undefined ? undefined : JSON.stringify(body),
         });
         const payload = (await res.json().catch(() => ({}))) as { data?: T; code?: string; message?: string; errors?: Record<string, string[]> };
@@ -39,4 +39,9 @@ export function query(params: Record<string, string | string[] | null | undefine
         else q.append(k, v);
     }
     return q.toString();
+}
+
+/** A new Idempotency-Key for one user intent (rule 6): reuse it when retrying that same intent. */
+export function newIdempotencyKey(): string {
+    return crypto.randomUUID();
 }

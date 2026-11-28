@@ -30,8 +30,8 @@ final class PosSettingsController
         return Inertia::render('Settings/Pos', [
             'methods' => PaymentMethods::for($salon)->map(fn (PaymentMethod $m) => ['code' => $m->code, 'name' => $m->getTranslations('name'), 'type' => $m->type->value, 'is_active' => $m->is_active])->values(),
             'gateway' => Gateways::default()?->name(),
-            'discount_threshold' => PosSettings::discountThresholdBp($salon) / 100,
-            'barber_checkout' => PosSettings::barberCheckout($salon),
+            'discountThreshold' => PosSettings::discountThresholdBp($salon) / 100,
+            'barberCheckout' => PosSettings::barberCheckout($salon),
             'can' => [
                 'methods' => Access::scope($user, 'payment_method.manage') !== null,
                 'settings' => Access::scope($user, 'salon.settings.update') !== null,
