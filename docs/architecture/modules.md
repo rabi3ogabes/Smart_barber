@@ -83,6 +83,12 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Public actions:** `RecordPayment`, `CapturePayment`, `RefundPayment`, `ProcessGatewayWebhook` (job).
 **Emits:** `PaymentSucceeded`, `PaymentFailed`, `PaymentRefunded`.
 **Depends on:** Core. It knows payables only as a morph and never imports Pos.
+**As built (Phase 6):**
+- **Models:** `PaymentMethod` (per salon; defaults created on first use by `PaymentMethods::for`), `Payment` (append-only; only pending → final may change) and `GatewayWebhookEvent`.
+- **Actions:** `RecordPayment` (counter methods, cash change), `StartOnlinePayment` (pending payment + hosted checkout), `SettlePayment` (idempotent pending → final), `RefundPayment` (a new negative row; online refunds queued as `SendGatewayRefund`).
+- **Webhooks:** `GatewayWebhookController` → `ProcessGatewayWebhook` on the `webhooks` queue.
+- **Gateways:** `FakePaymentGateway` and `TapGateway` (ADR-011).
+- **Events:** `PaymentSucceeded`, `PaymentFailed`, `PaymentRefunded` (after commit).
 
 ### Staff (L2)
 **Responsibility:** invitations, memberships and role assignment UI, barber profiles, barber-branch assignment, working hours, breaks, overrides, time off.
@@ -125,6 +131,7 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Public actions:** `RecordStockMovement` (callable inside a caller's transaction), `ReceivePurchaseOrder`, `TransferStock`, `CompleteStocktake`.
 **Emits:** `LowStockReached`.
 **Depends on:** Salon, Core.
+**As built (Phase 6, catalog only):** `ProductCategory` and `Product` (erd §17 columns) with a dashboard page, so the POS can sell products. Stock, suppliers, purchase orders, movements and `RecordStockMovement` are Phase 13; checkout will call it inside its transaction then.
 
 ### Pos (L5)
 **Responsibility:** POS orders, items, discounts, checkout, invoices and credit notes, invoice numbering, cash shifts, daily sales reports.
@@ -132,6 +139,16 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Emits:** `PosOrderCompleted`, `PosOrderRefunded`, `InvoiceIssued`.
 **Listens:** `PaymentSucceeded` (online payments for an order).
 **Depends on:** Booking, Inventory, Payment, Catalog, Customer.
+**As built (Phase 6):**
+- **Actions:**
+  - `OpenOrder` (blank or from a booking's price snapshot) and `AddOrderItem` (server prices).
+  - `EditDraft` (remove or update a line, set the customer, remove a discount, void).
+  - `ApplyDiscount` (threshold and approver) and `CompletePosOrder` (split payments, shift, dues settlement, booking completion, invoice; one transaction).
+  - `CreatePaymentLink` and `RefundOrderItems` (per-unit shares, reversal payments, credit note).
+  - `CashShifts` (open, paid in/out, close) and `SendInvoice`.
+- **Support:** `OrderCalculator` (the only place POS totals are computed, on `Catalog\Pricing\TaxMath`), `InvoiceNumbers` (locked, gapless), `Documents` (snapshots), `InvoiceRenderer` (A4 / 80 mm, HTML / PDF), `ShiftReport`, `SalesReport`, `PosAccess` and `OrderPresenter`.
+- **Listener:** `CompleteWhenPaidOnline` (on `PaymentSucceeded`).
+- **Events:** `PosOrderCompleted`, `PosOrderRefunded`. `InvoiceIssued` is not emitted yet; nothing listens until Notification (Phase 11).
 
 ### HairHistory (L5)
 **Responsibility:** haircut style catalog, hair history records, photo consent, favourites, the "Same as last time" draft.

@@ -119,23 +119,25 @@ Dashboard routes (salon subdomain):
 
 ## Phase 6 — POS, payments, invoices
 
-POS runs in the dashboard (Inertia, tablet-first) in Phase 6. The staff-app POS arrives in Phase 8 and will use these same staff endpoints.
+As built. POS runs in the dashboard (Inertia, tablet-first); the staff-app POS screens arrive in Phase 8 and use these same staff endpoints. Request amounts are integer minor units; the only client-typed price is a tip.
 
 | Method | Path | Auth | Perm | Idem | Notes |
 |---|---|---|---|---|---|
-| POST | `/staff/pos/orders` | staff | `pos.access` | ✓ | `{booking?}` opens a draft order, pre-filled from the booking |
-| GET | `/staff/pos/orders/{order}` | staff | `pos.access` | | |
-| POST | `/staff/pos/orders/{order}/items` | staff | `pos.access` | ○ | |
+| POST | `/staff/pos/orders` | staff | `pos.access` (barbers: only with `pos.barber_checkout`) | ✓ | `{booking?, customer?, branch?}` opens a draft; from a booking the lines copy its price snapshot and barber. One order per booking |
+| GET | `/staff/pos/orders/{order}` | staff | `pos.access` or `invoice.view` | | Lines, discounts, totals (Money), payments, invoices, `can` |
+| POST | `/staff/pos/orders/{order}/items` | staff | `pos.access` | ○ | `{type: service\|addon\|product\|tip\|due, ref?, quantity?, barber?, amount?}`. Prices come from PricingService / the catalog; `due` adds the customer's outstanding balance |
 | DELETE | `/staff/pos/orders/{order}/items/{item}` | staff | `pos.access` | | Draft orders only |
-| POST | `/staff/pos/orders/{order}/discounts` | staff | `pos.discount.apply` (+ `above_threshold`) | ○ | |
-| POST | `/staff/pos/orders/{order}/complete` | staff | `payment.take` | ✓ | `{payments: [{method, amount, tendered?}], tip?}`; split payments allowed |
-| POST | `/staff/pos/orders/{order}/refunds` | staff | `payment.refund` | ✓ | `{items: [{item, qty}], method, reason}`; creates reversal rows and a credit note |
+| POST | `/staff/pos/orders/{order}/discounts` | staff | `pos.discount.apply` (+ `above_threshold`) | ○ | `{calc: fixed\|percent, value, reason, item?}`; above the salon threshold → 403 `DISCOUNT_APPROVAL_REQUIRED` |
+| POST | `/staff/pos/orders/{order}/complete` | staff | `payment.take` | ✓ | `{payments: [{method, amount, tendered?}]}` must add up to what is due. Cash needs an open shift (409 `CASH_SHIFT_REQUIRED`). Issues the invoice |
+| POST | `/staff/pos/orders/{order}/refunds` | staff | `payment.refund` | ✓ | `{items: [{item, quantity}], method, reason}` → negative payment rows + credit note |
 | POST | `/staff/pos/orders/{order}/void` | staff | `pos.order.void` | | Draft orders only |
-| POST | `/staff/invoices/{invoice}/send` | staff | `invoice.resend` | ○ | `{channel: email\|whatsapp}` sends a signed link |
-| GET | `/customer/invoices` | customer | own | | |
-| GET | `/customer/invoices/{invoice}` | customer | own | | Returns a signed, temporary PDF URL |
-| POST | `/webhooks/payments/{provider}` | public (signature) | — | (event id) | Verifies the signature, stores `gateway_webhook_events`, returns 200 quickly, processes on the `webhooks` queue |
-| GET | `/i/{signed}` (web route, not API) | signed URL | — | | Public invoice view and PDF |
+| POST | `/staff/invoices/{invoice}/send` | staff | `invoice.resend` | ○ | `{channel: email\|whatsapp, to?}`. Email is queued; WhatsApp returns a `wa.me` link with the signed URL |
+| GET | `/customer/invoices` | customer | own | | Across salons, cursor pages |
+| GET | `/customer/invoices/{invoice}` | customer | own | | `url` and `pdf_url`: signed, 30-day links |
+| POST | `/webhooks/payments/{provider}` | public (signature) | — | (event id) | Verifies the signature on the raw body, stores `gateway_webhook_events` once, returns 200 and processes on the `webhooks` queue; bad signature → 401 |
+| GET | `/i/{invoice}`, `/i/{invoice}/receipt`, `/i/{invoice}/pdf` (web, root domain) | signed URL | — | | Public invoice (A4 HTML), 80 mm receipt and PDF; tampered or expired → 403 |
+
+Error codes: `PAYMENT_METHOD_INVALID`, `PAYMENT_AMOUNT_INVALID`, `PAYMENT_TENDERED_TOO_LOW`, `PAYMENTS_DO_NOT_COVER_TOTAL` (422); `PAYMENT_GATEWAY_UNAVAILABLE` (503); `REFUND_NOT_ALLOWED`, `POS_ORDER_NOT_DRAFT`, `POS_ORDER_NOT_COMPLETED`, `CASH_SHIFT_REQUIRED`, `CASH_SHIFT_ALREADY_OPEN`, `CASH_SHIFT_NOT_OPEN` (409); `REFUND_EXCEEDS_PAYMENT`, `REFUND_QUANTITY_INVALID`, `POS_ORDER_EMPTY`, `POS_ITEM_INVALID`, `DISCOUNT_INVALID` (422); `DISCOUNT_APPROVAL_REQUIRED` (403).
 
 ---
 
@@ -156,10 +158,12 @@ These routes call the same Actions as the API. They are listed so permissions ge
 | 4 | Calendar | `/calendar` (day and week page); JSON: `/calendar/events`, `/calendar/slots`, `/calendar/quote`; `/bookings` list page; JSON: `/bookings` store, `/bookings/{b}` show, `/bookings/{b}/reschedule`, `/bookings/{b}/cancel`, `/bookings/{b}/{confirm\|arrive\|start\|complete\|no-show}`; `/customers/search`, `/customers` (quick create) | `booking.*`, `customer.view`, `customer.create` |
 | 4 | Bookings | `/bookings` index; store, reschedule, cancel, status actions (JSON responses for drawer and drag) | `booking.*` |
 | 4 | Customers | `/customers` index, show, store, update | `customer.*` |
-| 6 | POS | `/pos` (screen), JSON: order, items, discounts, complete, refund | `pos.*`, `payment.*` |
-| 6 | Shifts | `/cash-shifts` index, open, close, report | `cash_shift.*` |
-| 6 | Invoices | `/invoices` index, show, PDF, resend | `invoice.*` |
+| 6 | POS | `/pos` (screen); JSON `/pos/orders` store, `{o}` show, `{o}/items` store, `{o}/items/{i}` update and destroy, `{o}/customer`, `{o}/discounts` store, `{o}/discounts/{d}` destroy, `{o}/complete` (Idempotency-Key), `{o}/payment-link`, `{o}/refunds` (Idempotency-Key), `{o}/void` | `pos.*`, `payment.*` |
+| 6 | Shifts | `/cash-shifts` index, store (open), `{s}/movements` (paid in/out), `{s}/close`, `{s}/report` | `cash_shift.*` |
+| 6 | Invoices | `/invoices` index; `/invoices/{i}/pdf`, `/receipt`, `/send`; `/sales/{order}` (JSON for the drawer) | `invoice.*` |
 | 6 | Reports | `/reports/sales` (by method, by barber, refunds) | `report.sales.view` |
+| 6 | Products | `/products` index, store, update; `/product-categories` store | `inventory.view`, `inventory.manage` |
+| 6 | Settings | `/settings/pos` show and update (payment methods, discount threshold, barber checkout) | `payment_method.manage`, `salon.settings.update` |
 | 6 | Payment methods | `/settings/payment-methods` | `payment_method.manage` |
 
 ## Error codes introduced in phases 1–6 (non-exhaustive)
