@@ -77,6 +77,7 @@ require base_path('app/Modules/HairHistory/routes/api.php');
 require base_path('app/Modules/Membership/routes/api.php');
 require base_path('app/Modules/Loyalty/routes/api.php');
 require base_path('app/Modules/AiStudio/routes/api.php');
+require base_path('app/Modules/Smart/routes/api.php');
 
 // Payment provider webhooks (signature-verified, idempotent by event id, processed on a queue).
 Route::post('webhooks/payments/{provider}', GatewayWebhookController::class)->middleware('throttle:webhooks')->name('api.webhooks.payments');

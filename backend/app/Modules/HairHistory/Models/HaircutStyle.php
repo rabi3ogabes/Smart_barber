@@ -33,6 +33,17 @@ class HaircutStyle extends Model
 
     public const CATEGORIES = ['fade', 'crop', 'classic', 'textured', 'long', 'beard_trim', 'beard_shape', 'other'];
 
+    /** The barber specialty that covers each style category (AI Studio booking, barber matching). */
+    public const CATEGORY_SPECIALTY = [
+        'fade' => 'fade',
+        'crop' => 'classic_cut',
+        'classic' => 'classic_cut',
+        'textured' => 'styling',
+        'long' => 'long_hair',
+        'beard_trim' => 'beard',
+        'beard_shape' => 'beard',
+    ];
+
     /** @var list<string> */
     public array $translatable = ['name'];
 

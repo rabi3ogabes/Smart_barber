@@ -12,6 +12,7 @@ use App\Modules\Membership\MembershipServiceProvider;
 use App\Modules\Payment\PaymentServiceProvider;
 use App\Modules\Pos\PosServiceProvider;
 use App\Modules\Salon\SalonServiceProvider;
+use App\Modules\Smart\SmartServiceProvider;
 use App\Modules\Staff\StaffServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\HorizonServiceProvider;
@@ -31,5 +32,6 @@ return [
     MembershipServiceProvider::class,
     LoyaltyServiceProvider::class,
     AiStudioServiceProvider::class,
+    SmartServiceProvider::class,
     HorizonServiceProvider::class,
 ];

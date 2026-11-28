@@ -99,4 +99,8 @@ return [
     'AI_STUDIO_DAILY_LIMIT' => 'You’ve tried all your styles for today. Come back tomorrow for more.',
     'AI_STUDIO_MONTHLY_LIMIT' => 'AI Studio has reached its limit for this month at this salon. Please try again next month.',
     'AI_STUDIO_UNAVAILABLE' => 'AI Studio isn’t available right now. Please try again later.',
+    'QUEUE_ALREADY_JOINED' => 'You’re already in the queue.',
+    'QUEUE_CLOSED' => 'The queue is closed for today. Please book a time instead.',
+    'QUEUE_FULL' => 'The queue is full right now. Please try again a little later or book a time.',
+    'QUEUE_INVALID_TRANSITION' => 'This walk-in has already moved on. Refresh to see the latest line.',
 ];

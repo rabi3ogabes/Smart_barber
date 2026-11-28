@@ -46,6 +46,9 @@ use App\Modules\Pos\Models\Invoice;
 use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Salon\Models\BranchClosure;
 use App\Modules\Salon\Models\BranchOpeningHour;
+use App\Modules\Smart\Models\CustomerInsight;
+use App\Modules\Smart\Models\QueueEntry;
+use App\Modules\Smart\Models\RebookingReminder;
 use App\Modules\Staff\Models\Barber;
 use App\Modules\Staff\Models\BarberBreak;
 use App\Modules\Staff\Models\BarberScheduleOverride;
@@ -172,6 +175,9 @@ dataset('tenant models', [
     'ai generations' => [fn () => tenantGeneration()],
     'ai saved styles' => [fn () => AiSavedStyle::query()->create(['customer_id' => ($g = tenantGeneration())->customer_id, 'generation_id' => $g->id])],
     'ai recommendations' => [fn () => AiRecommendation::query()->create(['customer_id' => Customer::query()->create(['name' => 'R', 'phone' => '+97455000085'])->id, 'inputs' => [], 'outputs' => [], 'provider' => 'rules'])],
+    'customer insights' => [fn () => CustomerInsight::query()->create(['customer_id' => Customer::query()->create(['name' => 'I', 'phone' => '+97455000086'])->id, 'visits_counted' => 3, 'typical_interval_days' => 21, 'last_visit_on' => '2027-01-01', 'predicted_next_visit_on' => '2027-01-22', 'computed_at' => now()])],
+    'rebooking reminders' => [fn () => RebookingReminder::query()->create(['customer_id' => Customer::query()->create(['name' => 'R2', 'phone' => '+97455000087'])->id, 'predicted_for' => '2027-01-22', 'sent_at' => now()])],
+    'queue entries' => [fn () => QueueEntry::query()->create(['branch_id' => Branch::query()->value('id'), 'customer_id' => Customer::query()->create(['name' => 'Q2', 'phone' => '+97455000088'])->id, 'service_ids' => [], 'position' => 1, 'duration_minutes' => 30, 'joined_at' => now(), 'source' => 'reception'])],
 ]);
 
 function tenantStudioSession(): StudioSession

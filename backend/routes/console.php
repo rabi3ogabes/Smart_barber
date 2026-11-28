@@ -7,6 +7,8 @@ use App\Core\Tenancy\Tenancy;
 use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
 use App\Modules\Loyalty\Actions\ExpireLoyalty;
 use App\Modules\Membership\Actions\RunRenewals;
+use App\Modules\Smart\Actions\ComputeCustomerInsights;
+use App\Modules\Smart\Actions\SendRebookingReminders;
 use Database\Seeders\DemoSalonBuilder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -73,9 +75,29 @@ Artisan::command('ai-studio:purge', function (): void {
     $this->info("Purged {$total} AI Studio originals past their retention date.");
 })->purpose('Delete AI Studio original photos older than each salon’s retention setting');
 
+Artisan::command('smart:insights', function (): void {
+    foreach (Salon::query()->get() as $salon) {
+        if (Feature::enabled($salon, Feature::REBOOKING)) {
+            $r = Tenancy::runAs($salon, fn () => app(ComputeCustomerInsights::class)($salon));
+            $this->info("{$salon->slug}: {$r['computed']} predictions, {$r['removed']} removed.");
+        }
+    }
+})->purpose('Recompute each customer’s usual gap between visits and predicted next visit');
+
+Artisan::command('smart:rebooking-reminders', function (): void {
+    foreach (Salon::query()->get() as $salon) {
+        if (Feature::enabled($salon, Feature::REBOOKING)) {
+            $sent = Tenancy::runAs($salon, fn () => app(SendRebookingReminders::class)($salon));
+            $this->info("{$salon->slug}: {$sent} reminders sent.");
+        }
+    }
+})->purpose('Send due rebooking reminders (outside each salon’s quiet hours, within the cap)');
+
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
 Schedule::command('memberships:run')->dailyAt('00:20')->onOneServer();
 Schedule::command('loyalty:expire')->dailyAt('00:40')->onOneServer();
 Schedule::command('ai-studio:purge')->dailyAt('01:10')->onOneServer();
+Schedule::command('smart:insights')->dailyAt('02:10')->onOneServer();
+Schedule::command('smart:rebooking-reminders')->hourlyAt(15)->onOneServer();

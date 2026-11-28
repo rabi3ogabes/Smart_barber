@@ -96,7 +96,7 @@ describe('home', function () {
             ->and($res->json('data.review_prompt.booking'))->not->toBeNull()
             ->and($res->json('data.popular_services.0.id'))->toBe($f->haircut->public_id)
             ->and($res->json('data.popular_services.0.price.amount'))->toBe(6000)
-            ->and($res->json('data.features'))->toBe(['ai_studio' => false, 'loyalty' => true]);
+            ->and($res->json('data.features'))->toBe(['ai_studio' => false, 'loyalty' => true, 'rebooking' => false, 'smart_queue' => false]);
     });
 
     it('never shows another customer or another salon', function () {

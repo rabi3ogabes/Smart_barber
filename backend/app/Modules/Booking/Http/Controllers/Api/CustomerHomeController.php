@@ -86,6 +86,8 @@ final class CustomerHomeController
             'features' => [
                 'ai_studio' => in_array(Feature::AI_STUDIO, $features, true),
                 'loyalty' => in_array(Feature::LOYALTY, $features, true),
+                'rebooking' => in_array(Feature::REBOOKING, $features, true),
+                'smart_queue' => in_array(Feature::SMART_QUEUE, $features, true),
             ],
         ]);
     }

@@ -26,6 +26,8 @@ use Spatie\Translatable\HasTranslations;
  * @property int $user_id
  * @property int $salon_user_id
  * @property list<string>|null $specialties
+ * @property string|null $rating_avg
+ * @property int $rating_count
  * @property int|null $years_experience
  * @property int $sort_order
  * @property bool $is_bookable

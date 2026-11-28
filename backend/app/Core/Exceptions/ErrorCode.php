@@ -106,6 +106,10 @@ enum ErrorCode: string
     case AiStudioDailyLimit = 'AI_STUDIO_DAILY_LIMIT';
     case AiStudioMonthlyLimit = 'AI_STUDIO_MONTHLY_LIMIT';
     case AiStudioUnavailable = 'AI_STUDIO_UNAVAILABLE';
+    case QueueAlreadyJoined = 'QUEUE_ALREADY_JOINED';
+    case QueueClosed = 'QUEUE_CLOSED';
+    case QueueFull = 'QUEUE_FULL';
+    case QueueInvalidTransition = 'QUEUE_INVALID_TRANSITION';
 
     public function status(): int
     {
@@ -141,6 +145,7 @@ enum ErrorCode: string
             self::AiSessionExpired, self::AiGenerationNotReady => 409,
             self::AiStudioDailyLimit, self::AiStudioMonthlyLimit => 429,
             self::AiStudioUnavailable => 503,
+            self::QueueAlreadyJoined, self::QueueClosed, self::QueueFull, self::QueueInvalidTransition => 409,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,
