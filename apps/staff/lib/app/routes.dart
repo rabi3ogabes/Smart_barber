@@ -8,6 +8,7 @@ import 'package:smartbarber_staff/features/booking/sale_screen.dart';
 import 'package:smartbarber_staff/features/customers/customer_card_screen.dart';
 import 'package:smartbarber_staff/features/customers/customers_screen.dart';
 import 'package:smartbarber_staff/features/me/me_screen.dart';
+import 'package:smartbarber_staff/features/notifications/notifications_screen.dart';
 import 'package:smartbarber_staff/features/queue/queue_screen.dart';
 import 'package:smartbarber_staff/features/schedule/schedule_screen.dart';
 import 'package:smartbarber_staff/features/shell/placeholder_tabs.dart';
@@ -59,6 +60,7 @@ class SalonPickerRoute extends GoRouteData with $SalonPickerRoute {
           routes: [
             TypedGoRoute<BookingRoute>(path: 'booking/:id', routes: [TypedGoRoute<SaleRoute>(path: 'sale')]),
             TypedGoRoute<TodayCustomerRoute>(path: 'customer/:id'),
+            TypedGoRoute<NotificationsRoute>(path: 'notifications'),
           ],
         ),
       ],
@@ -191,4 +193,12 @@ class TimeOffRoute extends GoRouteData with $TimeOffRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const TimeOffScreen();
+}
+
+/// My notification centre (bell on Today).
+class NotificationsRoute extends GoRouteData with $NotificationsRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const NotificationsScreen();
 }

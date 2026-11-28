@@ -192,7 +192,9 @@ FakeApi salonApi() => FakeApi()
   ..json('POST /customer/quotes', quoteJson)
   ..json('GET /customer/salons', [salonCard])
   ..json('GET /customer/bookings', <Object?>[], meta: {'next_cursor': null})
-  ..json('GET /customer/barber-matches', <Object?>[]);
+  ..json('GET /customer/barber-matches', <Object?>[])
+  ..json('GET /customer/notifications/unread', {'unread': 0})
+  ..json('GET /customer/communication-consents', {'whatsapp_available': false, 'whatsapp_updates': false, 'whatsapp_offers': false, 'sms_offers': false});
 
 /// The whole app (real router, guards and screens), signed in, with [api] behind every repository.
 Future<Widget> appWith(FakeApi api, {Locale locale = const Locale('ar'), bool salonChosen = true, List<Override> extra = const []}) async {

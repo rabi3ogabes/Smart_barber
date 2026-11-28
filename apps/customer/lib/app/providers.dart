@@ -71,3 +71,9 @@ Stream<bool> online(Ref ref) async* {
   yield await service.isOnline();
   yield* service.watch();
 }
+
+@Riverpod(keepAlive: true)
+NotificationRepository notificationRepository(Ref ref) => NotificationRepository.customer(ref.watch(apiDioProvider));
+
+@Riverpod(keepAlive: true)
+ConsentRepository consentRepository(Ref ref) => ConsentRepository(ref.watch(apiDioProvider));

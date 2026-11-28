@@ -351,5 +351,18 @@
   "queueLeft": "غادرت الطابور.",
   "matchNote": "ترشيحات مناسبة لخدماتك — للاسترشاد وليست ضماناً.",
   "matchScore": "تطابق {score}٪",
-  "bestMatch": "الأنسب · {score}٪"
+  "bestMatch": "الأنسب · {score}٪",
+  "notificationsTitle": "الإشعارات",
+  "notificationsReadAll": "تحديد الكل كمقروء",
+  "notificationsEmptyTitle": "لا شيء هنا بعد",
+  "notificationsEmptyBody": "ستظهر هنا تحديثات حجوزاتك والتذكيرات والمكافآت من الصالون.",
+  "messagingTitle": "واتساب والرسائل النصية",
+  "messagingHint": "لا يراسلك الصالون هنا إلا بموافقتك. أرسل STOP على واتساب في أي وقت للإيقاف.",
+  "consentWhatsappUpdates": "تحديثات الحجز عبر واتساب",
+  "consentWhatsappUpdatesHint": "التأكيدات والتغييرات والتذكيرات.",
+  "consentWhatsappOffers": "العروض عبر واتساب",
+  "consentWhatsappOffersHint": "عروض من الصالون بين حين وآخر.",
+  "consentSmsOffers": "العروض عبر الرسائل النصية",
+  "consentSmsOffersHint": "عروض من الصالون بين حين وآخر برسالة نصية.",
+  "consentWhatsappUnavailable": "هذا الصالون لا يرسل رسائل واتساب بعد."
 }

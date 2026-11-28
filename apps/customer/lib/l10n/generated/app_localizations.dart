@@ -2209,6 +2209,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Best match · {score}%'**
   String bestMatch(int score);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsReadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsReadAll;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking updates, reminders and rewards from the salon will appear here.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @messagingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp and SMS'**
+  String get messagingTitle;
+
+  /// No description provided for @messagingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The salon only messages you here if you agree. Reply STOP on WhatsApp at any time to stop.'**
+  String get messagingHint;
+
+  /// No description provided for @consentWhatsappUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking updates on WhatsApp'**
+  String get consentWhatsappUpdates;
+
+  /// No description provided for @consentWhatsappUpdatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations, changes and reminders.'**
+  String get consentWhatsappUpdatesHint;
+
+  /// No description provided for @consentWhatsappOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers on WhatsApp'**
+  String get consentWhatsappOffers;
+
+  /// No description provided for @consentWhatsappOffersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasional offers from the salon.'**
+  String get consentWhatsappOffersHint;
+
+  /// No description provided for @consentSmsOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers by SMS'**
+  String get consentSmsOffers;
+
+  /// No description provided for @consentSmsOffersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasional offers from the salon by text message.'**
+  String get consentSmsOffersHint;
+
+  /// No description provided for @consentWhatsappUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This salon doesn’t send WhatsApp messages yet.'**
+  String get consentWhatsappUnavailable;
 }
 
 class _AppLocalizationsDelegate

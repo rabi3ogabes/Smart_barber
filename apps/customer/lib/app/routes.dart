@@ -11,6 +11,7 @@ import 'package:smartbarber_customer/features/booking/booking_stepper_screen.dar
 import 'package:smartbarber_customer/features/history/hair_record_screen.dart';
 import 'package:smartbarber_customer/features/home/home_screen.dart';
 import 'package:smartbarber_customer/features/loyalty/loyalty_screen.dart';
+import 'package:smartbarber_customer/features/notifications/notifications_screen.dart';
 import 'package:smartbarber_customer/features/onboarding/language_screen.dart';
 import 'package:smartbarber_customer/features/profile/notification_settings_screen.dart';
 import 'package:smartbarber_customer/features/profile/profile_screen.dart';
@@ -115,7 +116,7 @@ class RescheduleRoute extends GoRouteData with $RescheduleRoute {
       routes: [
         TypedGoRoute<HomeRoute>(
           path: '/home',
-          routes: [TypedGoRoute<LoyaltyRoute>(path: 'rewards'), TypedGoRoute<RebookRoute>(path: 'rebook'), TypedGoRoute<QueueRoute>(path: 'queue')],
+          routes: [TypedGoRoute<LoyaltyRoute>(path: 'rewards'), TypedGoRoute<RebookRoute>(path: 'rebook'), TypedGoRoute<QueueRoute>(path: 'queue'), TypedGoRoute<NotificationsRoute>(path: 'notifications')],
         ),
       ],
     ),
@@ -250,4 +251,12 @@ class NotificationSettingsRoute extends GoRouteData with $NotificationSettingsRo
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const NotificationSettingsScreen();
+}
+
+/// The notification centre (bell on Home).
+class NotificationsRoute extends GoRouteData with $NotificationsRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const NotificationsScreen();
 }

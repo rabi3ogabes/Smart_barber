@@ -326,6 +326,11 @@ RouteBase get $customerShellRoute => StatefulShellRouteData.$route(
               hasOverriddenOnExit: false,
               factory: $QueueRoute._fromState,
             ),
+            GoRouteData.$route(
+              path: 'notifications',
+              hasOverriddenOnExit: false,
+              factory: $NotificationsRoute._fromState,
+            ),
           ],
         ),
       ],
@@ -460,6 +465,27 @@ mixin $QueueRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/home/queue');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $NotificationsRoute on GoRouteData {
+  static NotificationsRoute _fromState(GoRouterState state) =>
+      const NotificationsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/notifications');
 
   @override
   void go(BuildContext context) => context.go(location);

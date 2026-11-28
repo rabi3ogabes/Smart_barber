@@ -191,5 +191,9 @@
   "queueServices": "الخدمات",
   "queueBarber": "الحلاق",
   "queueAnyBarber": "أي حلاق",
-  "queuePriority": "الأولوية"
+  "queuePriority": "الأولوية",
+  "notificationsTitle": "الإشعارات",
+  "notificationsReadAll": "تحديد الكل كمقروء",
+  "notificationsEmptyTitle": "لا توجد إشعارات",
+  "notificationsEmptyBody": "ستظهر هنا الحجوزات الجديدة لك وقرارات الإجازات."
 }

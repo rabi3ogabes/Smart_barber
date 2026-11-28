@@ -1200,4 +1200,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String bestMatch(int score) {
     return 'الأنسب · $score٪';
   }
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsReadAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationsEmptyTitle => 'لا شيء هنا بعد';
+
+  @override
+  String get notificationsEmptyBody =>
+      'ستظهر هنا تحديثات حجوزاتك والتذكيرات والمكافآت من الصالون.';
+
+  @override
+  String get messagingTitle => 'واتساب والرسائل النصية';
+
+  @override
+  String get messagingHint =>
+      'لا يراسلك الصالون هنا إلا بموافقتك. أرسل STOP على واتساب في أي وقت للإيقاف.';
+
+  @override
+  String get consentWhatsappUpdates => 'تحديثات الحجز عبر واتساب';
+
+  @override
+  String get consentWhatsappUpdatesHint => 'التأكيدات والتغييرات والتذكيرات.';
+
+  @override
+  String get consentWhatsappOffers => 'العروض عبر واتساب';
+
+  @override
+  String get consentWhatsappOffersHint => 'عروض من الصالون بين حين وآخر.';
+
+  @override
+  String get consentSmsOffers => 'العروض عبر الرسائل النصية';
+
+  @override
+  String get consentSmsOffersHint =>
+      'عروض من الصالون بين حين وآخر برسالة نصية.';
+
+  @override
+  String get consentWhatsappUnavailable =>
+      'هذا الصالون لا يرسل رسائل واتساب بعد.';
 }

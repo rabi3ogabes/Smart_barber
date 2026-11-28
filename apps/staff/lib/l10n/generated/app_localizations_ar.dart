@@ -662,4 +662,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get queuePriority => 'الأولوية';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsReadAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات';
+
+  @override
+  String get notificationsEmptyBody =>
+      'ستظهر هنا الحجوزات الجديدة لك وقرارات الإجازات.';
 }

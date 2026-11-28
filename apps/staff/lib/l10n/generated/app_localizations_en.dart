@@ -661,4 +661,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get queuePriority => 'Priority';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsReadAll => 'Mark all read';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications';
+
+  @override
+  String get notificationsEmptyBody =>
+      'New bookings for you and time-off decisions will appear here.';
 }

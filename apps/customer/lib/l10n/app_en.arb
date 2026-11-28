@@ -650,5 +650,18 @@
         "type": "int"
       }
     }
-  }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsReadAll": "Mark all read",
+  "notificationsEmptyTitle": "Nothing here yet",
+  "notificationsEmptyBody": "Booking updates, reminders and rewards from the salon will appear here.",
+  "messagingTitle": "WhatsApp and SMS",
+  "messagingHint": "The salon only messages you here if you agree. Reply STOP on WhatsApp at any time to stop.",
+  "consentWhatsappUpdates": "Booking updates on WhatsApp",
+  "consentWhatsappUpdatesHint": "Confirmations, changes and reminders.",
+  "consentWhatsappOffers": "Offers on WhatsApp",
+  "consentWhatsappOffersHint": "Occasional offers from the salon.",
+  "consentSmsOffers": "Offers by SMS",
+  "consentSmsOffersHint": "Occasional offers from the salon by text message.",
+  "consentWhatsappUnavailable": "This salon doesn’t send WhatsApp messages yet."
 }

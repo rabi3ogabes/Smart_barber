@@ -115,6 +115,7 @@ FakeApi workApi() => FakeApi()
   ])
   ..json('GET /staff/me/revenue', {'date': '2026-11-28', 'sales': money(14500), 'tips': money(1000), 'services': 2})
   ..json('GET /staff/haircut-styles', stylesJson)
+  ..json('GET /staff/notifications/unread', {'unread': 0})
   ..json('GET /staff/customers/C-BK1/card', cardJson())
   ..json('GET /staff/customers/C-BK1/hair-history', [recordJson()])
   ..json('GET /staff/customers/C-BK1/loyalty', [

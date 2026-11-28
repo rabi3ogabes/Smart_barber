@@ -65,3 +65,6 @@ MetaRepository metaRepository(Ref ref) => MetaRepository(ref.watch(bareDioProvid
 /// Overridable clock for tests.
 @Riverpod(keepAlive: true)
 DateTime Function() clock(Ref ref) => DateTime.now;
+
+@Riverpod(keepAlive: true)
+NotificationRepository notificationRepository(Ref ref) => NotificationRepository.staff(ref.watch(apiDioProvider));

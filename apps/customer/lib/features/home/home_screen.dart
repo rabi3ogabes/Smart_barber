@@ -12,6 +12,7 @@ import 'package:smartbarber_customer/features/booking/booking_draft.dart';
 import 'package:smartbarber_customer/features/common/async_view.dart';
 import 'package:smartbarber_customer/features/common/display.dart';
 import 'package:smartbarber_customer/features/home/home_providers.dart';
+import 'package:smartbarber_customer/features/notifications/notifications_screen.dart';
 import 'package:smartbarber_customer/features/salon/branch_picker.dart';
 import 'package:smartbarber_customer/features/smart/home_smart_cards.dart';
 import 'package:smartbarber_customer/l10n/generated/app_localizations.dart';
@@ -35,13 +36,24 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(context.tr(salon?.name)),
         actions: [
+          SbBellButton(
+            unread: ref.watch(unreadNotificationsProvider).value ?? 0,
+            tooltip: l.notificationsTitle,
+            onPressed: () async {
+              await const NotificationsRoute().push<void>(context);
+              ref.invalidate(unreadNotificationsProvider);
+            },
+          ),
           if ((salon?.branchesCount ?? 0) > 1)
             IconButton(tooltip: l.branchPickerTitle, icon: const Icon(Icons.place_outlined), onPressed: () => showBranchPicker(context, salon!)),
           IconButton(tooltip: l.switchSalon, icon: const Icon(Icons.storefront_outlined), onPressed: () => const SalonEntryRoute().push<void>(context)),
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: () => ref.refresh(homeProvider.future),
+        onRefresh: () {
+          ref.invalidate(unreadNotificationsProvider);
+          return ref.refresh(homeProvider.future);
+        },
         child: ListView(
           padding: const EdgeInsetsDirectional.all(SbSpace.lg),
           children: [

@@ -645,3 +645,98 @@ final class OnlineProvider
 }
 
 String _$onlineHash() => r'f6f1d307f425ebd822e773411bec773c34eba0c9';
+
+@ProviderFor(notificationRepository)
+final notificationRepositoryProvider = NotificationRepositoryProvider._();
+
+final class NotificationRepositoryProvider
+    extends
+        $FunctionalProvider<
+          NotificationRepository,
+          NotificationRepository,
+          NotificationRepository
+        >
+    with $Provider<NotificationRepository> {
+  NotificationRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'notificationRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$notificationRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<NotificationRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  NotificationRepository create(Ref ref) {
+    return notificationRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NotificationRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NotificationRepository>(value),
+    );
+  }
+}
+
+String _$notificationRepositoryHash() =>
+    r'0aade8f86040c022207312c717d679123935bab8';
+
+@ProviderFor(consentRepository)
+final consentRepositoryProvider = ConsentRepositoryProvider._();
+
+final class ConsentRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ConsentRepository,
+          ConsentRepository,
+          ConsentRepository
+        >
+    with $Provider<ConsentRepository> {
+  ConsentRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'consentRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$consentRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ConsentRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ConsentRepository create(Ref ref) {
+    return consentRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ConsentRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ConsentRepository>(value),
+    );
+  }
+}
+
+String _$consentRepositoryHash() => r'8e1c9b4c33d4ea3234b8d05c50124e68a51a5a88';

@@ -122,4 +122,35 @@ void main() {
     expect(localize({'en': 'Only English'}, 'ar'), 'Only English');
     expect(localize(null, 'ar'), '');
   });
+
+  group('NotificationRepository', () {
+    test('customer calls carry the salon; the page reads cursor and unread from meta', () async {
+      final adapter = _Adapter((o) => switch (o.path) {
+        '/customer/notifications' => _json(200, {
+          'success': true, 'message': '', 'meta': {'next_cursor': 'c2', 'unread': 4},
+          'data': [
+            {'id': 'N1', 'event': 'booking.confirmed', 'title': 'تم تأكيد حجزك', 'body': 'نراك السبت', 'link': 'smartbarber://booking/B1', 'data': <String, Object?>{}, 'read': false, 'created_at': '2026-11-27T07:00:00Z'},
+          ],
+        }),
+        _ => _json(200, {'success': true, 'message': '', 'data': {'whatsapp_available': true, 'whatsapp_updates': true, 'whatsapp_offers': false, 'sms_offers': false}, 'meta': <String, Object?>{}}),
+      });
+      final page = (await NotificationRepository.customer(_dio(adapter)).list(salon: 'elite')).valueOrNull!;
+      expect(page.nextCursor, 'c2');
+      expect(page.unread, 4);
+      expect(page.items.single.createdAt, DateTime.utc(2026, 11, 27, 7));
+      expect(adapter.requests.single.queryParameters['salon'], 'elite');
+
+      final consents = (await ConsentRepository(_dio(adapter)).save('elite', const CommunicationConsents(whatsappUpdates: true))).valueOrNull!;
+      expect(consents.whatsappAvailable, isTrue);
+      expect(adapter.requests.last.method, 'PUT');
+      expect((adapter.requests.last.data as Map)['whatsapp_updates'], isTrue);
+    });
+
+    test('staff calls are scoped by the token, not a salon parameter', () async {
+      final adapter = _Adapter((o) => _json(200, {'success': true, 'message': '', 'data': {'unread': 2}, 'meta': <String, Object?>{}}));
+      expect((await NotificationRepository.staff(_dio(adapter)).unread()).valueOrNull, 2);
+      expect(adapter.requests.single.path, '/staff/notifications/unread');
+      expect(adapter.requests.single.queryParameters, isEmpty);
+    });
+  });
 }

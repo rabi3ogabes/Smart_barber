@@ -386,5 +386,9 @@
   "queueServices": "Services",
   "queueBarber": "Barber",
   "queueAnyBarber": "Any barber",
-  "queuePriority": "Priority"
+  "queuePriority": "Priority",
+  "notificationsTitle": "Notifications",
+  "notificationsReadAll": "Mark all read",
+  "notificationsEmptyTitle": "No notifications",
+  "notificationsEmptyBody": "New bookings for you and time-off decisions will appear here."
 }

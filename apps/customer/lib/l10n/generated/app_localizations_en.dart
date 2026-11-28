@@ -1208,4 +1208,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String bestMatch(int score) {
     return 'Best match · $score%';
   }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsReadAll => 'Mark all read';
+
+  @override
+  String get notificationsEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get notificationsEmptyBody =>
+      'Booking updates, reminders and rewards from the salon will appear here.';
+
+  @override
+  String get messagingTitle => 'WhatsApp and SMS';
+
+  @override
+  String get messagingHint =>
+      'The salon only messages you here if you agree. Reply STOP on WhatsApp at any time to stop.';
+
+  @override
+  String get consentWhatsappUpdates => 'Booking updates on WhatsApp';
+
+  @override
+  String get consentWhatsappUpdatesHint =>
+      'Confirmations, changes and reminders.';
+
+  @override
+  String get consentWhatsappOffers => 'Offers on WhatsApp';
+
+  @override
+  String get consentWhatsappOffersHint => 'Occasional offers from the salon.';
+
+  @override
+  String get consentSmsOffers => 'Offers by SMS';
+
+  @override
+  String get consentSmsOffersHint =>
+      'Occasional offers from the salon by text message.';
+
+  @override
+  String get consentWhatsappUnavailable =>
+      'This salon doesn’t send WhatsApp messages yet.';
 }

@@ -7,6 +7,7 @@ import 'package:smartbarber_staff/app/routes.dart';
 import 'package:smartbarber_staff/app/session.dart';
 import 'package:smartbarber_staff/features/common/async_view.dart';
 import 'package:smartbarber_staff/features/common/display.dart';
+import 'package:smartbarber_staff/features/notifications/notifications_screen.dart';
 import 'package:smartbarber_staff/features/today/today_providers.dart';
 import 'package:smartbarber_staff/l10n/generated/app_localizations.dart';
 
@@ -37,6 +38,16 @@ class TodayScreen extends ConsumerWidget {
             if (salon != null) Text(context.tr(salon.name), style: context.sbText.bodySmall),
           ],
         ),
+        actions: [
+          SbBellButton(
+            unread: ref.watch(unreadNotificationsProvider).value ?? 0,
+            tooltip: l.notificationsTitle,
+            onPressed: () async {
+              await const NotificationsRoute().push<void>(context);
+              ref.invalidate(unreadNotificationsProvider);
+            },
+          ),
+        ],
       ),
       body: RefreshIndicator(
         onRefresh: refresh,

@@ -11,6 +11,7 @@ export 'src/widgets/sb_card.dart';
 export 'src/widgets/sb_chip.dart';
 export 'src/widgets/sb_directional_icon.dart';
 export 'src/widgets/sb_logo.dart';
+export 'src/widgets/sb_notification_tile.dart';
 export 'src/widgets/sb_sheet.dart';
 export 'src/widgets/sb_skeleton.dart';
 export 'src/widgets/sb_states.dart';
