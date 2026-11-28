@@ -4,6 +4,9 @@ use App\Core\CoreServiceProvider;
 use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
 use App\Modules\Customer\CustomerServiceProvider;
+use App\Modules\Inventory\InventoryServiceProvider;
+use App\Modules\Payment\PaymentServiceProvider;
+use App\Modules\Pos\PosServiceProvider;
 use App\Modules\Salon\SalonServiceProvider;
 use App\Modules\Staff\StaffServiceProvider;
 use App\Providers\AppServiceProvider;
@@ -13,9 +16,12 @@ return [
     AppServiceProvider::class,
     CoreServiceProvider::class,
     SalonServiceProvider::class,
+    PaymentServiceProvider::class,
     StaffServiceProvider::class,
     CatalogServiceProvider::class,
     CustomerServiceProvider::class,
     BookingServiceProvider::class,
+    InventoryServiceProvider::class,
+    PosServiceProvider::class,
     HorizonServiceProvider::class,
 ];

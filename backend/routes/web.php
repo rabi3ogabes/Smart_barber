@@ -8,6 +8,7 @@ use App\Core\Identity\Http\Controllers\Web\PreferencesController;
 use App\Core\Identity\Http\Controllers\Web\StaffSessionController;
 use App\Core\Platform\Http\Controllers\PlatformHomeController;
 use App\Core\Platform\Http\Controllers\PlatformSessionController;
+use App\Modules\Pos\Http\Controllers\Web\PublicInvoiceController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -76,6 +77,8 @@ Route::domain('{salon_slug}.'.$domain)
                 require base_path('app/Modules/Catalog/routes/web.php');
                 require base_path('app/Modules/Customer/routes/web.php');
                 require base_path('app/Modules/Booking/routes/web.php');
+                require base_path('app/Modules/Inventory/routes/web.php');
+                require base_path('app/Modules/Pos/routes/web.php');
             });
         });
     });
@@ -85,4 +88,11 @@ Route::domain('{salon_slug}.'.$domain)
 */
 Route::domain($domain)->group(function (): void {
     Route::get('/', fn () => Inertia::render('Welcome'))->name('welcome');
+
+    // Signed, expiring invoice links (email, WhatsApp, QR, customer app) — Phase 6.
+    Route::middleware('signed')->prefix('i/{invoice}')->name('invoices.public')->group(function (): void {
+        Route::get('/', [PublicInvoiceController::class, 'show']);
+        Route::get('receipt', [PublicInvoiceController::class, 'receipt'])->name('.receipt');
+        Route::get('pdf', [PublicInvoiceController::class, 'pdf'])->name('.pdf');
+    });
 });

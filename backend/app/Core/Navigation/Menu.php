@@ -14,7 +14,7 @@ use App\Core\Tenancy\Models\Salon;
 final class Menu
 {
     /** Phases already delivered; an item is clickable when its phase is in this list. */
-    private const SHIPPED_PHASES = [1, 2, 3, 4, 5];
+    private const SHIPPED_PHASES = [1, 2, 3, 4, 5, 6];
 
     /**
      * @return list<array{key: string, label: string, icon: string, items: list<array<string, mixed>>}>
@@ -42,6 +42,7 @@ final class Menu
                 ['key' => 'ai_studio', 'label' => 'nav.ai_studio', 'icon' => 'sparkles', 'href' => '/ai-studio', 'permission' => 'ai_studio.manage', 'feature' => Feature::AI_STUDIO, 'phase' => 9],
             ]],
             ['key' => 'team', 'label' => 'nav.group.team', 'icon' => 'scissors', 'items' => [
+                ['key' => 'products', 'label' => 'nav.products', 'icon' => 'package', 'href' => '/products', 'permission' => 'inventory.view', 'phase' => 6],
                 ['key' => 'services', 'label' => 'nav.services', 'icon' => 'scissors', 'href' => '/services', 'permission' => 'service.view', 'phase' => 3],
                 ['key' => 'staff', 'label' => 'nav.staff', 'icon' => 'users', 'href' => '/staff', 'permission' => 'staff.view', 'phase' => 2],
                 ['key' => 'schedules', 'label' => 'nav.schedules', 'icon' => 'clock', 'href' => '/schedules', 'permission' => 'schedule.view', 'phase' => 2],
@@ -50,12 +51,14 @@ final class Menu
                 ['key' => 'inventory', 'label' => 'nav.inventory', 'icon' => 'package', 'href' => '/inventory', 'permission' => 'inventory.view', 'feature' => Feature::INVENTORY, 'phase' => 13],
             ]],
             ['key' => 'insights', 'label' => 'nav.group.insights', 'icon' => 'chart', 'items' => [
+                ['key' => 'sales_report', 'label' => 'nav.sales_report', 'icon' => 'receipt', 'href' => '/reports/sales', 'permission' => 'report.sales.view', 'phase' => 6],
                 ['key' => 'reports', 'label' => 'nav.reports', 'icon' => 'chart', 'href' => '/reports', 'permission' => 'analytics.view', 'phase' => 12],
                 ['key' => 'assistant', 'label' => 'nav.assistant', 'icon' => 'message', 'href' => '/assistant', 'permission' => 'assistant.use', 'feature' => Feature::ASSISTANT, 'phase' => 12],
             ]],
             ['key' => 'admin', 'label' => 'nav.group.admin', 'icon' => 'settings', 'items' => [
                 ['key' => 'branches', 'label' => 'nav.branches', 'icon' => 'store', 'href' => '/branches', 'permission' => 'branch.view', 'phase' => 2],
                 ['key' => 'settings', 'label' => 'nav.settings', 'icon' => 'settings', 'href' => '/settings/salon', 'permission' => 'salon.settings.view', 'phase' => 2],
+                ['key' => 'pos_settings', 'label' => 'nav.pos_settings', 'icon' => 'credit-card', 'href' => '/settings/pos', 'permission' => 'salon.settings.view', 'phase' => 6],
                 ['key' => 'audit_log', 'label' => 'nav.audit_log', 'icon' => 'shield', 'href' => '/audit-log', 'permission' => 'audit_log.view', 'phase' => 2],
                 ['key' => 'billing', 'label' => 'nav.billing', 'icon' => 'wallet', 'href' => '/billing', 'permission' => 'billing.view', 'phase' => 14],
             ]],

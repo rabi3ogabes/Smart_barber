@@ -6,6 +6,7 @@ use App\Core\Identity\Http\Controllers\Api\CustomerProfileController;
 use App\Core\Identity\Http\Controllers\Api\DeviceController;
 use App\Core\Identity\Http\Controllers\Api\StaffAuthController;
 use App\Core\Identity\Http\Controllers\Api\StaffMeController;
+use App\Modules\Payment\Http\Controllers\GatewayWebhookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,3 +65,7 @@ require base_path('app/Modules/Staff/routes/api.php');
 require base_path('app/Modules/Catalog/routes/api.php');
 require base_path('app/Modules/Customer/routes/api.php');
 require base_path('app/Modules/Booking/routes/api.php');
+require base_path('app/Modules/Pos/routes/api.php');
+
+// Payment provider webhooks (signature-verified, idempotent by event id, processed on a queue).
+Route::post('webhooks/payments/{provider}', GatewayWebhookController::class)->middleware('throttle:webhooks')->name('api.webhooks.payments');

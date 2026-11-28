@@ -60,6 +60,23 @@ enum ErrorCode: string
     case ReviewNotAllowed = 'REVIEW_NOT_ALLOWED';
     case ReviewAlreadySubmitted = 'REVIEW_ALREADY_SUBMITTED';
     case InvalidSalonCode = 'INVALID_SALON_CODE';
+    case PaymentMethodInvalid = 'PAYMENT_METHOD_INVALID';
+    case PaymentAmountInvalid = 'PAYMENT_AMOUNT_INVALID';
+    case PaymentTenderedTooLow = 'PAYMENT_TENDERED_TOO_LOW';
+    case PaymentGatewayUnavailable = 'PAYMENT_GATEWAY_UNAVAILABLE';
+    case PaymentsDoNotCoverTotal = 'PAYMENTS_DO_NOT_COVER_TOTAL';
+    case RefundNotAllowed = 'REFUND_NOT_ALLOWED';
+    case RefundExceedsPayment = 'REFUND_EXCEEDS_PAYMENT';
+    case RefundQuantityInvalid = 'REFUND_QUANTITY_INVALID';
+    case PosOrderNotDraft = 'POS_ORDER_NOT_DRAFT';
+    case PosOrderNotCompleted = 'POS_ORDER_NOT_COMPLETED';
+    case PosOrderEmpty = 'POS_ORDER_EMPTY';
+    case PosItemInvalid = 'POS_ITEM_INVALID';
+    case DiscountInvalid = 'DISCOUNT_INVALID';
+    case DiscountApprovalRequired = 'DISCOUNT_APPROVAL_REQUIRED';
+    case CashShiftRequired = 'CASH_SHIFT_REQUIRED';
+    case CashShiftAlreadyOpen = 'CASH_SHIFT_ALREADY_OPEN';
+    case CashShiftNotOpen = 'CASH_SHIFT_NOT_OPEN';
 
     public function status(): int
     {
@@ -79,6 +96,11 @@ enum ErrorCode: string
             self::Forbidden, self::NoActiveMembership, self::SalonSuspended, self::FeatureNotAvailable,
             self::TwoFactorEnrollmentRequired => 403,
             self::NotFound, self::InvalidSalonCode => 404,
+            self::PaymentMethodInvalid, self::PaymentAmountInvalid, self::PaymentTenderedTooLow, self::PaymentsDoNotCoverTotal, self::RefundExceedsPayment, self::RefundQuantityInvalid, self::PosOrderEmpty, self::PosItemInvalid, self::DiscountInvalid => 422,
+            self::PaymentGatewayUnavailable => 503,
+            self::RefundNotAllowed, self::PosOrderNotDraft, self::PosOrderNotCompleted, self::CashShiftRequired, self::CashShiftAlreadyOpen, self::CashShiftNotOpen => 409,
+            self::DiscountApprovalRequired => 403,
+
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,
             self::IdempotencyKeyRequired => 428,

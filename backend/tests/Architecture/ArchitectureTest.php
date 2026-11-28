@@ -11,6 +11,7 @@ use App\Core\Identity\Models\RefreshToken;
 use App\Core\Identity\Models\User;
 use App\Core\Tenancy\BelongsToSalon;
 use App\Core\Tenancy\Models\Salon;
+use App\Modules\Payment\Models\GatewayWebhookEvent;
 use Illuminate\Database\Eloquent\Model;
 use Symfony\Component\Finder\Finder;
 
@@ -28,6 +29,7 @@ const NON_TENANT_MODELS = [
     Device::class => 'owned by an identity; salon_id nullable',
     AuditLog::class => 'salon_id nullable for platform events',
     AccountMedia::class => 'owned by a global customer account (avatar), ADR-009',
+    GatewayWebhookEvent::class => 'arrives before its salon is known; salon_id is filled once the payment is found',
 ];
 
 /**

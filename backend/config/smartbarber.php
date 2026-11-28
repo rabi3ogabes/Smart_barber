@@ -30,4 +30,10 @@ return [
 
     // Roles that must use TOTP two-factor authentication.
     'two_factor_required_roles' => ['owner', 'general_manager'],
+
+    // Online payments (ADR-011). "fake" works locally and in tests only; "tap" needs TAP_SECRET_KEY.
+    'payments' => [
+        'gateway' => env('PAYMENT_GATEWAY', 'fake'),
+        'tap' => ['secret_key' => env('TAP_SECRET_KEY', '')],
+    ],
 ];

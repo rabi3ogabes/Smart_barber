@@ -3,8 +3,6 @@
 namespace App\Modules\Catalog\Pricing;
 
 use App\Core\Money\Money;
-use Brick\Math\BigDecimal;
-use Brick\Math\RoundingMode;
 
 /**
  * One priced line of a quote. Immutable; tax is always derived from the amount after discount.
@@ -42,19 +40,10 @@ final readonly class QuoteLine
         public array $includes = [],
     ) {
         $amount = $this->amountAfterDiscount();
-        if ($pricesIncludeTax) {
-            $taxMinor = BigDecimal::of($amount->minor())
-                ->multipliedBy($taxRateBp)
-                ->dividedBy(10000 + $taxRateBp, 0, RoundingMode::HalfUp)
-                ->toInt();
-            $this->tax = Money::ofMinor($taxMinor, $amount->currency());
-            $this->net = $amount->minus($this->tax);
-            $this->total = $amount;
-        } else {
-            $this->tax = $amount->percentBp($taxRateBp);
-            $this->net = $amount;
-            $this->total = $amount->plus($this->tax);
-        }
+        $split = TaxMath::split($amount->minor(), $taxRateBp, $pricesIncludeTax);
+        $this->tax = Money::ofMinor($split['tax'], $amount->currency());
+        $this->net = Money::ofMinor($split['net'], $amount->currency());
+        $this->total = Money::ofMinor($split['total'], $amount->currency());
     }
 
     public function amountAfterDiscount(): Money
