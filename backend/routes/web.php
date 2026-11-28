@@ -8,6 +8,7 @@ use App\Core\Identity\Http\Controllers\Web\PreferencesController;
 use App\Core\Identity\Http\Controllers\Web\StaffSessionController;
 use App\Core\Platform\Http\Controllers\PlatformHomeController;
 use App\Core\Platform\Http\Controllers\PlatformSessionController;
+use App\Modules\Marketing\Http\Controllers\Web\ClickController;
 use App\Modules\Pos\Http\Controllers\Web\PublicInvoiceController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -83,6 +84,8 @@ Route::domain('{salon_slug}.'.$domain)
                 require base_path('app/Modules/Loyalty/routes/web.php');
                 require base_path('app/Modules/AiStudio/routes/web.php');
                 require base_path('app/Modules/Smart/routes/web.php');
+                require base_path('app/Modules/Marketing/routes/web.php');
+                require base_path('app/Modules/Notification/routes/web.php');
             });
         });
     });
@@ -92,6 +95,9 @@ Route::domain('{salon_slug}.'.$domain)
 */
 Route::domain($domain)->group(function (): void {
     Route::get('/', fn () => Inertia::render('Welcome'))->name('welcome');
+
+    // Tracked campaign links (Phase 11): record the click, open the salon in the app.
+    Route::get('c/{token}', ClickController::class)->where('token', '[A-Za-z0-9]{32}')->middleware('throttle:60,1')->name('marketing.click');
 
     // Signed, expiring invoice links (email, WhatsApp, QR, customer app) — Phase 6.
     Route::middleware('signed')->prefix('i/{invoice}')->name('invoices.public')->group(function (): void {

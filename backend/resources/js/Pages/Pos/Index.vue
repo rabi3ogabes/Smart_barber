@@ -15,6 +15,7 @@ import SbInput from '@/Components/Ui/SbInput.vue';
 import SbModal from '@/Components/Ui/SbModal.vue';
 import SbSelect from '@/Components/Ui/SbSelect.vue';
 import SbSheet from '@/Components/Ui/SbSheet.vue';
+import { usePageProps } from '@/Composables/usePageProps';
 import { json, newIdempotencyKey, query } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
 import { useTr } from '@/Composables/useTr';
@@ -228,10 +229,29 @@ const applyDiscount = async (): Promise<void> => {
     setOrder(res.data);
     discountOpen.value = false;
 };
+// ---- offer code (Phase 11) ----
+const offerCode = ref('');
+const offerError = ref<string | null>(null);
+const pageStaff = usePageProps().staff;
+const hasMarketing = computed(() => (pageStaff.value?.features ?? []).includes('marketing'));
+const applyOffer = async (): Promise<void> => {
+    if (!order.value || !offerCode.value.trim()) return;
+    busy.value = true;
+    const res = await json<OrderDto>('POST', `/pos/orders/${order.value.id}/offer-code`, { code: offerCode.value.trim() });
+    busy.value = false;
+    if (!res.ok) {
+        offerError.value = res.message ?? t('ui.pos.offer_invalid');
+        return;
+    }
+    setOrder(res.data);
+    discountOpen.value = false;
+};
 watch(discountOpen, (v) => {
     if (v) {
         discount.value = { calc: 'percent', value: '', reason: '', item: '' };
         discountError.value = null;
+        offerCode.value = '';
+        offerError.value = null;
     }
 });
 
@@ -427,9 +447,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                         >
                             <span>{{ t('ui.pos.balance_owed', { amount: order.customer.balance_owed.formatted }) }}</span>
                             <SbButton v-if="order.can.balance_due" size="sm" variant="ghost" @click="addBalanceDue">
-                                {{
-                                    t('ui.pos.add_to_bill')
-                                }}
+                                {{ t('ui.pos.add_to_bill') }}
                             </SbButton>
                         </div>
                         <PerksPanel v-if="order?.customer" :order="order" @updated="setOrder" />
@@ -528,9 +546,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                                 <Gift class="h-4 w-4" aria-hidden="true" />{{ t('ui.pos.tip') }}
                             </SbButton>
                             <SbButton v-if="can.void" size="sm" variant="ghost" class="ms-auto" @click="voidOpen = true">
-                                {{
-                                    t('ui.pos.void')
-                                }}
+                                {{ t('ui.pos.void') }}
                             </SbButton>
                         </div>
                         <dl v-if="order" class="flex flex-col gap-1 text-label">
@@ -572,9 +588,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                         </SbButton>
                         <div v-if="order && !draft && !paid" class="mt-3 flex flex-col gap-2">
                             <SbBadge :tone="order.status === 'void' ? 'neutral' : 'success'">
-                                {{
-                                    t(`ui.pos.status.${order.status}`)
-                                }}
+                                {{ t(`ui.pos.status.${order.status}`) }}
                             </SbBadge>
                             <InvoiceActions v-if="order.invoices[0]" :invoice-id="order.invoices[0].id" />
                         </div>
@@ -616,14 +630,10 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                 </div>
                 <div v-if="draft" class="flex flex-wrap gap-2">
                     <SbButton v-if="can.discount" size="sm" variant="secondary" :disabled="!items.length" @click="discountOpen = true">
-                        {{
-                            t('ui.pos.discount')
-                        }}
+                        {{ t('ui.pos.discount') }}
                     </SbButton>
                     <SbButton size="sm" variant="secondary" :disabled="!items.length" @click="tipOpen = true">
-                        {{
-                            t('ui.pos.tip')
-                        }}
+                        {{ t('ui.pos.tip') }}
                     </SbButton>
                 </div>
                 <SbButton
@@ -685,6 +695,14 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
             :description="can.discountAboveThreshold ? undefined : t('ui.pos.discount_limit', { pct: discountThresholdBp / 100 })"
             size="sm"
         >
+            <form v-if="hasMarketing" class="mb-4 flex items-end gap-2 border-b border-border pb-4" @submit.prevent="applyOffer">
+                <SbInput v-model="offerCode" class="flex-1" :label="t('ui.pos.offer_code')" :error="offerError ?? undefined" ltr />
+                <SbButton type="submit" variant="secondary" :loading="busy" :disabled="!offerCode.trim()">
+                    {{
+                        t('ui.pos.offer_apply')
+                    }}
+                </SbButton>
+            </form>
             <form class="flex flex-col gap-3" @submit.prevent="applyDiscount">
                 <div class="flex gap-2" role="radiogroup">
                     <button

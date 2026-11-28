@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import { Bell, Check, ChevronDown, Languages, LogOut, Monitor, Moon, Store, Sun, User } from 'lucide-vue-next';
+import { Check, ChevronDown, Languages, LogOut, Monitor, Moon, Store, Sun, User } from 'lucide-vue-next';
 import {
     DropdownMenuContent,
     DropdownMenuItem,
@@ -9,14 +9,10 @@ import {
     DropdownMenuRoot,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-    PopoverContent,
-    PopoverPortal,
-    PopoverRoot,
-    PopoverTrigger,
 } from 'reka-ui';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import SbEmptyState from '@/Components/Ui/SbEmptyState.vue';
+import NotificationBell from '@/Components/Layout/NotificationBell.vue';
 import { useLocale } from '@/Composables/useLocale';
 import { usePageProps } from '@/Composables/usePageProps';
 import { type ThemeChoice, useTheme } from '@/Composables/useTheme';
@@ -64,17 +60,7 @@ const panel = 'z-50 min-w-56 rounded-card border border-border bg-surface-elevat
         </DropdownMenuRoot>
 
         <!-- Notifications (empty until Phase 11) -->
-        <PopoverRoot>
-            <PopoverTrigger class="relative inline-flex h-11 w-11 items-center justify-center rounded-input text-text-secondary hover:bg-surface-muted" :aria-label="t('ui.shell.notifications')">
-                <Bell class="h-5 w-5" aria-hidden="true" />
-            </PopoverTrigger>
-            <PopoverPortal>
-                <PopoverContent :side-offset="6" align="end" class="z-50 w-80 rounded-card border border-border bg-surface-elevated shadow-md">
-                    <p class="border-b border-border px-4 py-3 text-label font-semibold">{{ t('ui.shell.notifications') }}</p>
-                    <SbEmptyState :icon="Bell" :title="t('ui.shell.notifications_empty')" :description="t('ui.shell.notifications_empty_hint')" />
-                </PopoverContent>
-            </PopoverPortal>
-        </PopoverRoot>
+        <NotificationBell />
 
         <!-- Language -->
         <button

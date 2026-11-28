@@ -6,6 +6,8 @@ use App\Core\Tenancy\Models\Salon;
 use App\Core\Tenancy\Tenancy;
 use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
 use App\Modules\Loyalty\Actions\ExpireLoyalty;
+use App\Modules\Marketing\Actions\DispatchCampaigns;
+use App\Modules\Marketing\Actions\RunAutomationRules;
 use App\Modules\Membership\Actions\RunRenewals;
 use App\Modules\Notification\Actions\NotifyExpiringMemberships;
 use App\Modules\Smart\Actions\ComputeCustomerInsights;
@@ -104,6 +106,23 @@ Artisan::command('notifications:membership-expiring', function (): void {
     $this->info("{$total} memberships ending soon notified.");
 })->purpose('Tell customers whose membership will not renew that it ends in 3 days');
 
+Artisan::command('marketing:dispatch', function (): void {
+    foreach (Salon::query()->get() as $salon) {
+        if (Feature::enabled($salon, Feature::MARKETING)) {
+            Tenancy::runAs($salon, fn () => app(DispatchCampaigns::class)($salon));
+        }
+    }
+})->purpose('Start sending approved campaigns that are due');
+
+Artisan::command('marketing:automations', function (): void {
+    foreach (Salon::query()->get() as $salon) {
+        if (Feature::enabled($salon, Feature::MARKETING)) {
+            $n = Tenancy::runAs($salon, fn () => app(RunAutomationRules::class)());
+            $this->info("{$salon->slug}: {$n} automated campaigns.");
+        }
+    }
+})->purpose('Turn approved automation rules (reactivation) into today’s campaigns');
+
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
@@ -113,3 +132,5 @@ Schedule::command('ai-studio:purge')->dailyAt('01:10')->onOneServer();
 Schedule::command('smart:insights')->dailyAt('02:10')->onOneServer();
 Schedule::command('smart:rebooking-reminders')->hourlyAt(15)->onOneServer();
 Schedule::command('notifications:membership-expiring')->dailyAt('10:05')->onOneServer();
+Schedule::command('marketing:dispatch')->everyMinute()->onOneServer()->withoutOverlapping();
+Schedule::command('marketing:automations')->dailyAt('11:05')->onOneServer();

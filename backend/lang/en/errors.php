@@ -103,4 +103,9 @@ return [
     'QUEUE_CLOSED' => 'The queue is closed for today. Please book a time instead.',
     'QUEUE_FULL' => 'The queue is full right now. Please try again a little later or book a time.',
     'QUEUE_INVALID_TRANSITION' => 'This walk-in has already moved on. Refresh to see the latest line.',
+    'CAMPAIGN_INVALID_TRANSITION' => 'This campaign can’t do that in its current status.',
+    'CAMPAIGN_INCOMPLETE' => 'The campaign is missing something it needs before it can be sent.',
+    'CAMPAIGN_SELF_APPROVAL' => 'Someone other than the campaign’s author must approve it.',
+    'OFFER_CODE_INVALID' => 'That offer code isn’t valid for this sale.',
+    'OFFER_CODE_USED_UP' => 'That offer code has already been used the maximum number of times.',
 ];

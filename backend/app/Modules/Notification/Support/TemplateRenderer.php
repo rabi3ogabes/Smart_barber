@@ -40,11 +40,14 @@ final class TemplateRenderer
      */
     public static function fill(string $text, array $variables, string $locale): string
     {
-        return (string) preg_replace_callback('/\{\{\s*([a-z0-9_]+)\s*\}\}/i', function (array $m) use ($variables, $locale) {
+        // A template that is just one variable (e.g. a campaign's own words) is inserted as is.
+        $whole = preg_match('/^\s*\{\{\s*[a-z0-9_]+\s*\}\}\s*$/i', $text) === 1;
+
+        return (string) preg_replace_callback('/\{\{\s*([a-z0-9_]+)\s*\}\}/i', function (array $m) use ($variables, $locale, $whole) {
             $value = $variables[$m[1]] ?? '';
             $value = is_array($value) ? (string) ($value[$locale] ?? $value['en'] ?? reset($value) ?: '') : (string) $value;
 
-            return $locale === 'ar' && $value !== '' ? self::FSI.$value.self::PDI : $value;
+            return $locale === 'ar' && $value !== '' && ! $whole ? self::FSI.$value.self::PDI : $value;
         }, $text);
     }
 }

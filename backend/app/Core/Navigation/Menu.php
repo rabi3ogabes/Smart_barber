@@ -14,7 +14,7 @@ use App\Core\Tenancy\Models\Salon;
 final class Menu
 {
     /** Phases already delivered; an item is clickable when its phase is in this list. */
-    private const SHIPPED_PHASES = [1, 2, 3, 4, 5, 6, 7, 9, 10];
+    private const SHIPPED_PHASES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11];
 
     /**
      * @return list<array{key: string, label: string, icon: string, items: list<array<string, mixed>>}>
@@ -60,6 +60,8 @@ final class Menu
                 ['key' => 'settings', 'label' => 'nav.settings', 'icon' => 'settings', 'href' => '/settings/salon', 'permission' => 'salon.settings.view', 'phase' => 2],
                 ['key' => 'pos_settings', 'label' => 'nav.pos_settings', 'icon' => 'credit-card', 'href' => '/settings/pos', 'permission' => 'salon.settings.view', 'phase' => 6],
                 ['key' => 'smart_settings', 'label' => 'nav.smart_settings', 'icon' => 'sparkles', 'href' => '/settings/smart', 'permission' => 'salon.settings.view', 'phase' => 10],
+                ['key' => 'notification_settings', 'label' => 'nav.notification_settings', 'icon' => 'bell', 'href' => '/settings/notifications', 'permission' => 'notification.templates.manage', 'phase' => 11],
+                ['key' => 'whatsapp_settings', 'label' => 'nav.whatsapp_settings', 'icon' => 'message', 'href' => '/settings/whatsapp', 'permission' => 'whatsapp.settings.manage', 'feature' => Feature::WHATSAPP, 'phase' => 11],
                 ['key' => 'audit_log', 'label' => 'nav.audit_log', 'icon' => 'shield', 'href' => '/audit-log', 'permission' => 'audit_log.view', 'phase' => 2],
                 ['key' => 'billing', 'label' => 'nav.billing', 'icon' => 'wallet', 'href' => '/billing', 'permission' => 'billing.view', 'phase' => 14],
             ]],

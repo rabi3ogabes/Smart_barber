@@ -34,6 +34,11 @@ use App\Modules\Loyalty\Models\LoyaltyAccount;
 use App\Modules\Loyalty\Models\LoyaltyProgram;
 use App\Modules\Loyalty\Models\LoyaltyReward;
 use App\Modules\Loyalty\Models\LoyaltyTransaction;
+use App\Modules\Marketing\Models\AutomationRule;
+use App\Modules\Marketing\Models\Campaign;
+use App\Modules\Marketing\Models\CampaignRecipient;
+use App\Modules\Marketing\Models\OfferCode;
+use App\Modules\Marketing\Models\Segment;
 use App\Modules\Membership\Models\CustomerMembership;
 use App\Modules\Membership\Models\MembershipCharge;
 use App\Modules\Membership\Models\MembershipPlan;
@@ -192,7 +197,17 @@ dataset('tenant models', [
     'whatsapp accounts' => [fn () => tenantWhatsApp()],
     'whatsapp templates' => [fn () => WhatsAppTemplate::query()->create(['whatsapp_account_id' => tenantWhatsApp()->id, 'name' => 'n', 'language' => 'en', 'category' => 'utility', 'status' => 'approved', 'components' => [], 'synced_at' => now()])],
     'whatsapp contacts' => [fn () => WhatsAppContact::query()->create(['customer_id' => Customer::query()->create(['name' => 'W', 'phone' => '+97455000090'])->id, 'wa_id' => '97455000090'])],
+    'segments' => [fn () => Segment::query()->create(['name' => 'S', 'rules' => ['match' => 'all', 'rules' => []]])],
+    'offer codes' => [fn () => OfferCode::query()->create(['code' => 'C'.random_int(1, 99999), 'calc' => 'fixed', 'value' => 100])],
+    'automation rules' => [fn () => AutomationRule::query()->forceCreate(['type' => 'reactivation', 'name' => 'R', 'config' => [], 'blueprint' => ['channel' => 'push', 'content' => []], 'created_by' => User::query()->value('id')])],
+    'campaigns' => [fn () => tenantCampaign()],
+    'campaign recipients' => [fn () => CampaignRecipient::query()->create(['campaign_id' => tenantCampaign()->id, 'customer_id' => Customer::query()->create(['name' => 'CR', 'phone' => '+97455000091'])->id, 'status' => 'queued', 'token' => str()->random(32)])],
 ]);
+
+function tenantCampaign(): Campaign
+{
+    return Campaign::query()->forceCreate(['name' => 'C', 'channel' => 'push', 'content' => [], 'status' => 'draft', 'created_by' => User::query()->value('id')]);
+}
 
 function tenantWhatsApp(): WhatsAppAccount
 {

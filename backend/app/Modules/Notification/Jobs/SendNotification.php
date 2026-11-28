@@ -63,7 +63,9 @@ final class SendNotification implements ShouldQueue
         $link = $linkPattern === null ? null : (TemplateRenderer::fill($linkPattern, $vars, 'en') ?: null);
         $params = [];
         foreach (is_array($vars['whatsapp_params'] ?? null) ? $vars['whatsapp_params'] : self::paramsFor($log) as $p) {
-            $params[] = TemplateRenderer::fill('{{'.$p.'}}', $vars, $log->locale);
+            // Each parameter sits inside the template's own text, so in Arabic it is isolated too.
+            $value = TemplateRenderer::fill('{{'.$p.'}}', $vars, $log->locale);
+            $params[] = $log->locale === 'ar' && $value !== '' ? TemplateRenderer::FSI.$value.TemplateRenderer::PDI : $value;
         }
         $message = [
             'title' => $text['title'],

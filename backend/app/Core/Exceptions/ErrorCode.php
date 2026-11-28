@@ -110,6 +110,11 @@ enum ErrorCode: string
     case QueueClosed = 'QUEUE_CLOSED';
     case QueueFull = 'QUEUE_FULL';
     case QueueInvalidTransition = 'QUEUE_INVALID_TRANSITION';
+    case CampaignInvalidTransition = 'CAMPAIGN_INVALID_TRANSITION';
+    case CampaignIncomplete = 'CAMPAIGN_INCOMPLETE';
+    case CampaignSelfApproval = 'CAMPAIGN_SELF_APPROVAL';
+    case OfferCodeInvalid = 'OFFER_CODE_INVALID';
+    case OfferCodeUsedUp = 'OFFER_CODE_USED_UP';
 
     public function status(): int
     {
@@ -146,6 +151,9 @@ enum ErrorCode: string
             self::AiStudioDailyLimit, self::AiStudioMonthlyLimit => 429,
             self::AiStudioUnavailable => 503,
             self::QueueAlreadyJoined, self::QueueClosed, self::QueueFull, self::QueueInvalidTransition => 409,
+            self::CampaignInvalidTransition, self::OfferCodeUsedUp => 409,
+            self::CampaignIncomplete, self::OfferCodeInvalid => 422,
+            self::CampaignSelfApproval => 403,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,

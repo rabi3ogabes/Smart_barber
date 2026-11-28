@@ -9,6 +9,7 @@ use App\Core\Identity\Models\User;
 use App\Core\Navigation\Menu;
 use App\Core\Tenancy\Tenancy;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Middleware;
 
 /**
@@ -48,6 +49,10 @@ final class HandleInertiaRequests extends Middleware
                 'currency' => $salon->currency,
             ],
             'auth' => fn () => $this->auth($user, $request),
+            // The bell: this user's unread notifications in this salon (Phase 11).
+            'unreadNotifications' => fn () => $salon !== null && $user instanceof User
+                ? DB::table('notifications')->where('salon_id', $salon->id)->where('notifiable_type', $user->getMorphClass())->where('notifiable_id', $user->id)->whereNull('read_at')->count()
+                : 0,
         ];
     }
 
