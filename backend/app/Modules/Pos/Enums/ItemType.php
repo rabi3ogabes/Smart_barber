@@ -14,8 +14,16 @@ enum ItemType: string
     case Tip = 'tip';
     case Due = 'due';
 
+    /** A membership purchase or renewal (sold by the Membership module): taxed, never discounted. */
+    case Membership = 'membership';
+
     public function isDiscountable(): bool
     {
         return in_array($this, [self::Service, self::Addon, self::Product], true);
+    }
+
+    public function isTaxable(): bool
+    {
+        return $this->isDiscountable() || $this === self::Membership;
     }
 }

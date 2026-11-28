@@ -2,7 +2,7 @@ import type { MoneyDto } from '@/Components/Catalog/types';
 
 export type L = { ar?: string | null; en?: string | null };
 export type OrderStatus = 'draft' | 'completed' | 'partially_refunded' | 'refunded' | 'void';
-export type ItemType = 'service' | 'addon' | 'product' | 'tip' | 'due';
+export type ItemType = 'service' | 'addon' | 'product' | 'tip' | 'due' | 'membership';
 
 export interface OrderItem {
     id: number;
@@ -36,6 +36,7 @@ export interface OrderDto {
     discounts: {
         id: number;
         item: number | null;
+        source: 'manual' | 'loyalty' | 'membership' | 'offer_code';
         calc: 'fixed' | 'percent';
         value: number;
         amount: MoneyDto;

@@ -1,7 +1,11 @@
 <?php
 
 use App\Core\Authorization\SyncRolesAndPermissions;
+use App\Core\Features\Feature;
 use App\Core\Tenancy\Models\Salon;
+use App\Core\Tenancy\Tenancy;
+use App\Modules\Loyalty\Actions\ExpireLoyalty;
+use App\Modules\Membership\Actions\RunRenewals;
 use Database\Seeders\DemoSalonBuilder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -40,6 +44,28 @@ Artisan::command('smartbarber:demo-salon {slug} {--en=Smart Barber} {--ar=سما
     return 0;
 })->purpose('Create a demo salon with random passwords (staging/demo servers)');
 
+// Daily loyalty expiry and membership run (resume, renewals due, term roll-over, expiry), per
+// salon with the feature on. Both are idempotent: a re-run the same day changes nothing.
+Artisan::command('loyalty:expire', function (): void {
+    foreach (Salon::query()->get() as $salon) {
+        if (Feature::enabled($salon, Feature::LOYALTY)) {
+            $r = Tenancy::runAs($salon, fn () => app(ExpireLoyalty::class)());
+            $this->info("{$salon->slug}: {$r['points']} points and {$r['rewards']} rewards expired.");
+        }
+    }
+})->purpose('Expire loyalty points (FIFO) and rewards past their date');
+
+Artisan::command('memberships:run', function (): void {
+    foreach (Salon::query()->get() as $salon) {
+        if (Feature::enabled($salon, Feature::MEMBERSHIP)) {
+            $r = Tenancy::runAs($salon, fn () => app(RunRenewals::class)());
+            $this->info("{$salon->slug}: {$r['resumed']} resumed, {$r['due']} renewals due, {$r['rolled']} new terms, {$r['ended']} ended.");
+        }
+    }
+})->purpose('Resume paused memberships, bill renewals, roll terms and expire lapsed memberships');
+
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
+Schedule::command('memberships:run')->dailyAt('00:20')->onOneServer();
+Schedule::command('loyalty:expire')->dailyAt('00:40')->onOneServer();

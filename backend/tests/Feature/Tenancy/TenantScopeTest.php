@@ -20,6 +20,15 @@ use App\Modules\Catalog\Models\ServiceCategory;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Customer\Models\CustomerDue;
 use App\Modules\Inventory\Models\Product;
+use App\Modules\Loyalty\Models\LoyaltyAccount;
+use App\Modules\Loyalty\Models\LoyaltyProgram;
+use App\Modules\Loyalty\Models\LoyaltyReward;
+use App\Modules\Loyalty\Models\LoyaltyTransaction;
+use App\Modules\Membership\Models\CustomerMembership;
+use App\Modules\Membership\Models\MembershipCharge;
+use App\Modules\Membership\Models\MembershipPlan;
+use App\Modules\Membership\Models\MembershipPlanService;
+use App\Modules\Membership\Models\MembershipUsage;
 use App\Modules\Payment\Models\Payment;
 use App\Modules\Payment\Models\PaymentMethod;
 use App\Modules\Pos\Models\CashShift;
@@ -128,7 +137,23 @@ dataset('tenant models', [
 
         return Invoice::query()->create(['branch_id' => $order->branch_id, 'pos_order_id' => $order->id, 'kind' => 'invoice', 'year' => 2027, 'sequence' => 1, 'number' => 'INV-2027-000001', 'issued_at' => now(), 'seller_snapshot' => [], 'lines_snapshot' => [], 'subtotal_amount' => 0, 'tax_amount' => 0, 'total_amount' => 0, 'currency' => 'QAR']);
     }],
+    'loyalty programs' => [fn () => LoyaltyProgram::query()->create(['type' => 'points', 'name' => ['ar' => 'x', 'en' => 'x'], 'rules' => ['earn_per_unit' => 1, 'point_value' => 1, 'min_redeem' => 1]])],
+    'loyalty accounts' => [fn () => LoyaltyAccount::query()->create(['program_id' => LoyaltyProgram::query()->create(['type' => 'points', 'name' => ['ar' => 'x', 'en' => 'x'], 'rules' => []])->id, 'customer_id' => Customer::query()->create(['name' => 'L', 'phone' => '+97455000095'])->id])],
+    'loyalty transactions' => [fn () => LoyaltyTransaction::query()->create(['program_id' => LoyaltyProgram::query()->create(['type' => 'points', 'name' => ['ar' => 'x', 'en' => 'x'], 'rules' => []])->id, 'customer_id' => Customer::query()->create(['name' => 'L', 'phone' => '+97455000094'])->id, 'type' => 'adjust', 'points' => 5, 'source_type' => 'adjustment', 'reason' => 'x'])],
+    'loyalty rewards' => [fn () => LoyaltyReward::query()->create(['program_id' => LoyaltyProgram::query()->create(['type' => 'punch_card', 'name' => ['ar' => 'x', 'en' => 'x'], 'rules' => []])->id, 'customer_id' => Customer::query()->create(['name' => 'L', 'phone' => '+97455000093'])->id, 'status' => 'available'])],
+    'membership plans' => [fn () => MembershipPlan::query()->create(['name' => ['ar' => 'x', 'en' => 'x'], 'price' => 100, 'period' => 'monthly'])],
+    'membership plan services' => [fn () => MembershipPlanService::query()->create(['plan_id' => MembershipPlan::query()->create(['name' => ['ar' => 'x', 'en' => 'x'], 'price' => 100, 'period' => 'monthly'])->id, 'service_id' => Service::factory()->create()->id, 'quantity' => 1])],
+    'customer memberships' => [fn () => tenantMembership()],
+    'membership usages' => [fn () => MembershipUsage::query()->create(['customer_membership_id' => tenantMembership()->id, 'service_id' => Service::factory()->create()->id, 'type' => 'use', 'quantity' => 1, 'used_at' => now()])],
+    'membership charges' => [fn () => MembershipCharge::query()->create(['customer_membership_id' => tenantMembership()->id, 'period_start' => '2027-01-01', 'period_end' => '2027-01-31', 'status' => 'paid', 'kind' => 'purchase'])],
 ]);
+
+function tenantMembership(): CustomerMembership
+{
+    $plan = MembershipPlan::query()->create(['name' => ['ar' => 'x', 'en' => 'x'], 'price' => 100, 'period' => 'monthly']);
+
+    return CustomerMembership::query()->create(['customer_id' => Customer::query()->create(['name' => 'M', 'phone' => '+9745500'.random_int(1000, 9999)])->id, 'plan_id' => $plan->id, 'status' => 'active', 'starts_on' => '2027-01-01', 'period_starts_on' => '2027-01-01', 'ends_on' => '2027-01-31', 'renew_at' => '2027-02-01', 'price_snapshot' => 100, 'currency' => 'QAR']);
+}
 
 it('isolates', function (Closure $make) {
     ['salon' => $a] = $this->makeSalon('salon-a');

@@ -60,7 +60,7 @@ final class OrderPresenter
                 'refunded_quantity' => $i->refunded_quantity,
             ])->values(),
             'discounts' => $o->discounts()->get()->map(fn (PosOrderDiscount $d) => [
-                'id' => $d->id, 'item' => $d->pos_order_item_id, 'calc' => $d->calc, 'value' => $d->value, 'amount' => $m($d->amount), 'reason' => $d->reason,
+                'id' => $d->id, 'item' => $d->pos_order_item_id, 'source' => $d->source, 'calc' => $d->calc, 'value' => $d->value, 'amount' => $m($d->amount), 'reason' => $d->reason,
                 'approved' => $d->approved_by !== null,
             ])->values(),
             'totals' => [

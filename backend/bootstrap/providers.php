@@ -5,6 +5,8 @@ use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
 use App\Modules\Customer\CustomerServiceProvider;
 use App\Modules\Inventory\InventoryServiceProvider;
+use App\Modules\Loyalty\LoyaltyServiceProvider;
+use App\Modules\Membership\MembershipServiceProvider;
 use App\Modules\Payment\PaymentServiceProvider;
 use App\Modules\Pos\PosServiceProvider;
 use App\Modules\Salon\SalonServiceProvider;
@@ -23,5 +25,7 @@ return [
     BookingServiceProvider::class,
     InventoryServiceProvider::class,
     PosServiceProvider::class,
+    MembershipServiceProvider::class,
+    LoyaltyServiceProvider::class,
     HorizonServiceProvider::class,
 ];

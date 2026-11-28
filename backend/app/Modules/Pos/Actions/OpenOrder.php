@@ -13,6 +13,7 @@ use App\Modules\Catalog\Models\ServiceAddon;
 use App\Modules\Catalog\Models\ServiceBundle;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Pos\Enums\OrderStatus;
+use App\Modules\Pos\Events\PosOrderOpened;
 use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Pos\Models\PosOrderItem;
 use App\Modules\Pos\Support\OrderCalculator;
@@ -48,6 +49,7 @@ final class OpenOrder
             ]);
             if ($booking !== null && $booking->status !== BookingStatus::Cancelled) {
                 $this->copyBooking($order, $booking, (int) $salon->tax_rate_bp);
+                event(new PosOrderOpened($order));
             }
 
             return $this->calculator->recalculate($order);

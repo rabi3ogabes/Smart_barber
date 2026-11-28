@@ -67,7 +67,7 @@ final class PosOrderController
     {
         $user = $this->editor($request, $order);
         $data = $request->validate([
-            'type' => ['required', Rule::enum(ItemType::class)],
+            'type' => ['required', Rule::enum(ItemType::class)->except([ItemType::Membership])],
             'ref' => ['nullable', 'string', 'size:26'],
             'quantity' => ['nullable', 'integer', 'min:1', 'max:99'],
             'barber' => ['nullable', 'string', 'size:26'],

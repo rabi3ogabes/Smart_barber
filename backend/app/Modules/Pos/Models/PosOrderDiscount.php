@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id
  * @property int $pos_order_id
  * @property int|null $pos_order_item_id
+ * @property string|null $source_ref_type
+ * @property int|null $source_ref_id
  * @property string $source
  * @property string $calc
  * @property int $value
@@ -24,7 +26,7 @@ class PosOrderDiscount extends Model
 {
     use BelongsToSalon;
 
-    protected $fillable = ['pos_order_id', 'pos_order_item_id', 'source', 'calc', 'value', 'reason', 'applied_by', 'approved_by'];
+    protected $fillable = ['pos_order_id', 'pos_order_item_id', 'source', 'source_ref_type', 'source_ref_id', 'calc', 'value', 'reason', 'applied_by', 'approved_by'];
 
     protected $attributes = ['source' => 'manual', 'amount' => 0];
 

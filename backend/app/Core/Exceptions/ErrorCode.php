@@ -77,6 +77,24 @@ enum ErrorCode: string
     case CashShiftRequired = 'CASH_SHIFT_REQUIRED';
     case CashShiftAlreadyOpen = 'CASH_SHIFT_ALREADY_OPEN';
     case CashShiftNotOpen = 'CASH_SHIFT_NOT_OPEN';
+    case CustomerRequired = 'CUSTOMER_REQUIRED';
+    case LoyaltyRulesInvalid = 'LOYALTY_RULES_INVALID';
+    case LoyaltyRulesLocked = 'LOYALTY_RULES_LOCKED';
+    case LoyaltyNotAvailable = 'LOYALTY_NOT_AVAILABLE';
+    case LoyaltyInsufficientPoints = 'LOYALTY_INSUFFICIENT_POINTS';
+    case LoyaltyBelowMinimum = 'LOYALTY_BELOW_MINIMUM';
+    case LoyaltyRedeemTooLarge = 'LOYALTY_REDEEM_TOO_LARGE';
+    case LoyaltyAlreadyApplied = 'LOYALTY_ALREADY_APPLIED';
+    case LoyaltyRewardUnavailable = 'LOYALTY_REWARD_UNAVAILABLE';
+    case LoyaltyRewardNotApplicable = 'LOYALTY_REWARD_NOT_APPLICABLE';
+    case MembershipPlanInvalid = 'MEMBERSHIP_PLAN_INVALID';
+    case MembershipAlreadyActive = 'MEMBERSHIP_ALREADY_ACTIVE';
+    case MembershipNotUsable = 'MEMBERSHIP_NOT_USABLE';
+    case MembershipNothingToApply = 'MEMBERSHIP_NOTHING_TO_APPLY';
+    case MembershipDailyLimit = 'MEMBERSHIP_DAILY_LIMIT';
+    case MembershipQuotaUsed = 'MEMBERSHIP_QUOTA_USED';
+    case MembershipPauseNotAllowed = 'MEMBERSHIP_PAUSE_NOT_ALLOWED';
+    case MembershipInvalidTransition = 'MEMBERSHIP_INVALID_TRANSITION';
 
     public function status(): int
     {
@@ -100,6 +118,11 @@ enum ErrorCode: string
             self::PaymentGatewayUnavailable => 503,
             self::RefundNotAllowed, self::PosOrderNotDraft, self::PosOrderNotCompleted, self::CashShiftRequired, self::CashShiftAlreadyOpen, self::CashShiftNotOpen => 409,
             self::DiscountApprovalRequired => 403,
+            self::CustomerRequired, self::LoyaltyRulesInvalid, self::LoyaltyInsufficientPoints, self::LoyaltyBelowMinimum, self::LoyaltyRedeemTooLarge,
+            self::LoyaltyRewardNotApplicable, self::MembershipPlanInvalid, self::MembershipNothingToApply, self::MembershipDailyLimit,
+            self::MembershipQuotaUsed, self::MembershipPauseNotAllowed => 422,
+            self::LoyaltyRulesLocked, self::LoyaltyNotAvailable, self::LoyaltyAlreadyApplied, self::LoyaltyRewardUnavailable,
+            self::MembershipAlreadyActive, self::MembershipNotUsable, self::MembershipInvalidTransition => 409,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,

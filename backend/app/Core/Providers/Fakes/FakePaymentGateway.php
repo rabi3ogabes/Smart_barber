@@ -2,7 +2,7 @@
 
 namespace App\Core\Providers\Fakes;
 
-use App\Core\Contracts\PaymentGateway;
+use App\Core\Contracts\RecurringPaymentGateway;
 use App\Core\Money\Money;
 use App\Core\Payments\GatewayWebhook;
 use Illuminate\Support\Str;
@@ -10,8 +10,9 @@ use Illuminate\Support\Str;
 /**
  * Local and test gateway. Webhooks are signed with HMAC-SHA256 of the raw body using the app key,
  * in the `x-fake-signature` header. Body: {"id","type","reference","status","amount","currency"}.
+ * Saved-method charges succeed, unless the saved reference starts with `fail`.
  */
-final class FakePaymentGateway implements PaymentGateway
+final class FakePaymentGateway implements RecurringPaymentGateway
 {
     public function name(): string
     {
@@ -28,6 +29,11 @@ final class FakePaymentGateway implements PaymentGateway
     public function refund(string $reference, Money $amount): array
     {
         return ['reference' => 'fake_refund_'.Str::ulid(), 'status' => 'succeeded'];
+    }
+
+    public function chargeSaved(string $savedMethodRef, Money $amount, string $description, array $metadata = []): array
+    {
+        return ['reference' => 'fake_charge_'.Str::ulid(), 'status' => str_starts_with($savedMethodRef, 'fail') ? 'failed' : 'succeeded'];
     }
 
     public function verifyWebhook(string $payload, array $headers): bool

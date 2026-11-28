@@ -19,7 +19,7 @@ use LogicException;
  * 3. order discounts on what is left of the discountable lines (services, add-ons, products),
  *    allocated across them in proportion, leftover minor units to the first lines;
  * 4. tax per line on the amount after discount via TaxMath (inclusive or added), half-up;
- * 5. tips and balance-due lines are never discounted or taxed.
+ * 5. tips and balance-due lines are never discounted or taxed; membership lines are taxed, not discounted.
  *
  * Totals: subtotal = gross of non-tip lines; total = Σ line totals (tips included).
  */
@@ -66,7 +66,7 @@ final class OrderCalculator
         foreach ($items as $item) {
             $gross = $item->gross();
             $disc = $lineDiscount[$item->id];
-            $taxable = $item->type->isDiscountable();
+            $taxable = $item->type->isTaxable();
             $split = TaxMath::split($gross - $disc, $taxable ? $item->tax_rate_bp : 0, $inclusive);
             $item->forceFill(['discount_amount' => $disc, 'tax_amount' => $split['tax'], 'line_total' => $split['total']]);
             if ($item->isDirty()) {

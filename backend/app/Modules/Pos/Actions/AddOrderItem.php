@@ -45,6 +45,8 @@ final class AddOrderItem
                 ItemType::Product => $this->product($ref, $rate),
                 ItemType::Tip => $this->tip($amountMinor),
                 ItemType::Due => $this->due($order),
+                // Memberships are sold through the Membership module (it prices the plan or renewal).
+                ItemType::Membership => throw new AppException(ErrorCode::PosItemInvalid),
             };
             $quantity = $type === ItemType::Product ? max(1, min($quantity, 99)) : 1;
 

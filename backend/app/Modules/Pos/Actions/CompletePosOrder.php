@@ -18,6 +18,7 @@ use App\Modules\Payment\Models\PaymentMethod;
 use App\Modules\Pos\Enums\ItemType;
 use App\Modules\Pos\Enums\OrderStatus;
 use App\Modules\Pos\Events\PosOrderCompleted;
+use App\Modules\Pos\Events\PosOrderCompleting;
 use App\Modules\Pos\Models\CashShift;
 use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Pos\Models\PosOrderItem;
@@ -34,7 +35,7 @@ use Illuminate\Support\Facades\DB;
  *  3. any cash needs the branch's open shift, which the payment and order are linked to;
  *  4. record the payments, freeze the order, settle a balance-due line in the dues ledger;
  *  5. move the booking to completed when checkout ends the visit;
- *  6. issue the invoice (gapless number).
+ *  6. let modules fulfil what was sold (PosOrderCompleting — a membership), then issue the invoice.
  * The route requires an Idempotency-Key, so a retried checkout returns the first result.
  */
 final class CompletePosOrder
@@ -104,6 +105,7 @@ final class CompletePosOrder
                 Customer::query()->whereKey($order->customer_id)->increment('total_spent_amount', $order->total_amount - $order->tip_amount);
             }
             $this->completeBooking($order, $actor);
+            event(new PosOrderCompleting($order));
             $this->documents->invoice($order);
 
             return $order;

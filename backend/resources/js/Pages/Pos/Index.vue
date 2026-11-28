@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n';
 import type { MoneyDto } from '@/Components/Catalog/types';
 import InvoiceActions from '@/Components/Pos/InvoiceActions.vue';
 import PaymentModal from '@/Components/Pos/PaymentModal.vue';
+import PerksPanel from '@/Components/Pos/PerksPanel.vue';
 import { currencyScale, type L, type OrderDto, type PaymentMethodDto, toMinor } from '@/Components/Pos/types';
 import SbBadge from '@/Components/Ui/SbBadge.vue';
 import SbButton from '@/Components/Ui/SbButton.vue';
@@ -86,6 +87,9 @@ const ensureOrder = async (): Promise<OrderDto | null> => {
     const ok = await call('POST', '/pos/orders', { branch: props.branch.id });
     return ok ? order.value : null;
 };
+/** Perk discounts carry a machine reason (e.g. "loyalty:points"); manual ones the cashier's words. */
+const discountLabel = (d: OrderDto['discounts'][number]): string =>
+    d.source === 'manual' ? d.reason : t(`ui.pos.perk_reason.${d.reason.replace(':', '_')}`);
 const newSale = (): void => {
     setOrder(null);
     paid.value = null;
@@ -428,6 +432,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                                 }}
                             </SbButton>
                         </div>
+                        <PerksPanel v-if="order?.customer" :order="order" @updated="setOrder" />
                     </div>
                     <ul class="min-h-0 flex-1 divide-y divide-border overflow-y-auto">
                         <li v-if="items.length === 0" class="p-6 text-center text-label text-text-secondary">
@@ -495,7 +500,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                             class="flex items-center gap-2 bg-surface-muted p-3 text-caption"
                         >
                             <Percent class="h-4 w-4 text-success" aria-hidden="true" />
-                            <span class="flex-1">{{ d.reason }}<template v-if="d.approved"> · {{ t('ui.pos.approved') }}</template></span>
+                            <span class="flex-1">{{ discountLabel(d) }}<template v-if="d.approved"> · {{ t('ui.pos.approved') }}</template></span>
                             <span class="tabular text-success" dir="ltr">{{ `−${d.amount.formatted}` }}</span>
                             <button
                                 v-if="draft && can.discount"
@@ -597,6 +602,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                         order?.customer?.name ?? t('ui.pos.walk_in')
                     }}</span>
                 </button>
+                <PerksPanel v-if="order?.customer" :order="order" @updated="setOrder" />
                 <p v-if="items.length === 0" class="text-center text-label text-text-secondary">{{ t('ui.pos.cart_empty') }}</p>
                 <div v-for="it in items" :key="it.id" class="flex items-center gap-2 text-label">
                     <span class="flex-1">{{ it.quantity > 1 ? `${it.quantity} × ` : '' }}{{ tr(it.name) }}</span>

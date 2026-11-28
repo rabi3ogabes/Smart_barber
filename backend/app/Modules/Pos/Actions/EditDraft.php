@@ -7,6 +7,8 @@ use App\Core\Exceptions\ErrorCode;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Pos\Enums\ItemType;
 use App\Modules\Pos\Enums\OrderStatus;
+use App\Modules\Pos\Events\PosDiscountRemoved;
+use App\Modules\Pos\Events\PosOrderVoided;
 use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Pos\Models\PosOrderDiscount;
 use App\Modules\Pos\Models\PosOrderItem;
@@ -28,7 +30,11 @@ final class EditDraft
     {
         return $this->edit($order, function (PosOrder $o) use ($item) {
             $this->own($o, $item->pos_order_id);
-            PosOrderDiscount::query()->where('pos_order_item_id', $item->id)->delete();
+            foreach (PosOrderDiscount::query()->where('pos_order_item_id', $item->id)->get() as $d) {
+                $snapshot = ['id' => $d->id, 'source' => $d->source, 'source_ref_type' => $d->source_ref_type, 'source_ref_id' => $d->source_ref_id, 'pos_order_item_id' => $d->pos_order_item_id];
+                $d->delete();
+                event(new PosDiscountRemoved($o, $snapshot));
+            }
             $item->delete();
         });
     }
@@ -55,8 +61,13 @@ final class EditDraft
         return $this->edit($order, function (PosOrder $o) use ($customer) {
             $o->customer_id = $customer?->id;
             $o->save();
-            // A balance-due line belongs to the previous customer.
+            // A balance-due line, and loyalty or membership discounts, belong to the previous customer.
             PosOrderItem::query()->where('pos_order_id', $o->id)->where('type', ItemType::Due->value)->get()->each->delete();
+            foreach (PosOrderDiscount::query()->where('pos_order_id', $o->id)->whereIn('source', ['loyalty', 'membership'])->get() as $d) {
+                $snapshot = ['id' => $d->id, 'source' => $d->source, 'source_ref_type' => $d->source_ref_type, 'source_ref_id' => $d->source_ref_id, 'pos_order_item_id' => $d->pos_order_item_id];
+                $d->delete();
+                event(new PosDiscountRemoved($o, $snapshot));
+            }
         });
     }
 
@@ -64,7 +75,9 @@ final class EditDraft
     {
         return $this->edit($order, function (PosOrder $o) use ($discount) {
             $this->own($o, $discount->pos_order_id);
+            $snapshot = ['id' => $discount->id, 'source' => $discount->source, 'source_ref_type' => $discount->source_ref_type, 'source_ref_id' => $discount->source_ref_id, 'pos_order_item_id' => $discount->pos_order_item_id];
             $discount->delete();
+            event(new PosDiscountRemoved($o, $snapshot));
         });
     }
 
@@ -76,6 +89,7 @@ final class EditDraft
                 throw new AppException(ErrorCode::PosOrderNotDraft); // money already received online
             }
             $locked->forceFill(['status' => OrderStatus::Void, 'notes' => $reason ?? $locked->notes])->save();
+            event(new PosOrderVoided($locked));
 
             return $locked;
         });

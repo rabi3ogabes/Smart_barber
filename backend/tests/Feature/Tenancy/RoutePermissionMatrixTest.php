@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Authorization\PermissionCatalog;
+use App\Core\Features\Feature;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -10,6 +11,10 @@ use Illuminate\Support\Facades\Route;
 */
 it('enforces the permission matrix on every guarded dashboard route', function () {
     ['salon' => $salon, 'branch' => $branch] = $this->makeSalon();
+    // Feature gating is tested on its own (PerksHttpTest); here every module is on, so only permissions decide.
+    foreach (Feature::all() as $feature) {
+        Feature::enable($salon, $feature);
+    }
 
     $routes = collect(Route::getRoutes()->getRoutes())
         ->filter(fn ($r) => in_array('GET', $r->methods(), true))

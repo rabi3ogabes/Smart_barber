@@ -79,6 +79,8 @@ Route::domain('{salon_slug}.'.$domain)
                 require base_path('app/Modules/Booking/routes/web.php');
                 require base_path('app/Modules/Inventory/routes/web.php');
                 require base_path('app/Modules/Pos/routes/web.php');
+                require base_path('app/Modules/Membership/routes/web.php');
+                require base_path('app/Modules/Loyalty/routes/web.php');
             });
         });
     });
