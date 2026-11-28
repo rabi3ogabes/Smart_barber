@@ -1062,4 +1062,142 @@ class AppLocalizationsAr extends AppLocalizations {
   String aiWithBarber(String name) {
     return 'مع $name';
   }
+
+  @override
+  String get rebookTitle => 'حان وقت قصة جديدة؟';
+
+  @override
+  String rebookBody(int days, String date) {
+    return 'تزورنا عادةً كل $days يوماً — كنا نتوقعك حوالي $date.';
+  }
+
+  @override
+  String get remindMeLater => 'ذكّرني لاحقاً';
+
+  @override
+  String get remindLaterDone => 'سنذكّرك مجدداً بعد أيام.';
+
+  @override
+  String get queueTitle => 'طابور الانتظار';
+
+  @override
+  String get queueWalkIn => 'تعال الآن دون موعد';
+
+  @override
+  String queueWaitNow(int minutes) {
+    return 'الانتظار الآن حوالي $minutes دقيقة';
+  }
+
+  @override
+  String get queueClosedToday => 'الطابور مغلق لبقية اليوم.';
+
+  @override
+  String get queueJoinTitle => 'انضم إلى الطابور';
+
+  @override
+  String get queueJoinBody =>
+      'ليس لديك موعد؟ انضم إلى الطابور وتابع دورك مباشرة.';
+
+  @override
+  String get queueBranch => 'الفرع';
+
+  @override
+  String queueBranchWait(int count, int minutes) {
+    return '$count بالانتظار · حوالي $minutes دقيقة';
+  }
+
+  @override
+  String get queueServices => 'ماذا تريد؟';
+
+  @override
+  String get queueBarber => 'الحلاق';
+
+  @override
+  String get queuePickService => 'اختر خدمة واحدة على الأقل لترى مدة الانتظار.';
+
+  @override
+  String queueWaitIfJoin(int minutes) {
+    return 'الانتظار حوالي $minutes دقيقة إذا انضممت الآن';
+  }
+
+  @override
+  String get queueJoin => 'انضم الآن';
+
+  @override
+  String get queueJoined => 'أنت الآن في الطابور.';
+
+  @override
+  String queuePosition(int position) {
+    return 'دورك رقم $position';
+  }
+
+  @override
+  String queueAhead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شخصاً قبلك',
+      few: '$count أشخاص قبلك',
+      two: 'شخصان قبلك',
+      one: 'شخص واحد قبلك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String queueEstimate(String time, int minutes) {
+    return 'دورك حوالي $time (بعد $minutes دقيقة تقريباً)';
+  }
+
+  @override
+  String get queueNoEstimate => 'سنخبرك عندما يتوفر كرسي.';
+
+  @override
+  String get queueYourTurn => 'جاء دورك!';
+
+  @override
+  String queueGoToBarber(String name) {
+    return 'تفضّل إلى $name.';
+  }
+
+  @override
+  String get queueGoToChair => 'تفضّل إلى الاستقبال.';
+
+  @override
+  String get queueInChair => 'أنت على الكرسي';
+
+  @override
+  String get queueEnjoy => 'استمتع بقصتك.';
+
+  @override
+  String get queueLiveNote =>
+      'تتحدّث هذه الصفحة تلقائياً، وسننبهك عندما يقترب دورك.';
+
+  @override
+  String get queueLeave => 'مغادرة الطابور';
+
+  @override
+  String get queueLeaveTitle => 'مغادرة الطابور؟';
+
+  @override
+  String get queueLeaveBody => 'ستفقد مكانك في الطابور.';
+
+  @override
+  String get queueStay => 'البقاء';
+
+  @override
+  String get queueLeft => 'غادرت الطابور.';
+
+  @override
+  String get matchNote => 'ترشيحات مناسبة لخدماتك — للاسترشاد وليست ضماناً.';
+
+  @override
+  String matchScore(int score) {
+    return 'تطابق $score٪';
+  }
+
+  @override
+  String bestMatch(int score) {
+    return 'الأنسب · $score٪';
+  }
 }

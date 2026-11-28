@@ -13,6 +13,7 @@ import 'package:smartbarber_customer/features/common/async_view.dart';
 import 'package:smartbarber_customer/features/common/display.dart';
 import 'package:smartbarber_customer/features/home/home_providers.dart';
 import 'package:smartbarber_customer/features/salon/branch_picker.dart';
+import 'package:smartbarber_customer/features/smart/home_smart_cards.dart';
 import 'package:smartbarber_customer/l10n/generated/app_localizations.dart';
 
 /// Greeting, next appointment, "Book again", popular services, and placeholders for features the
@@ -123,6 +124,8 @@ class _HomeContent extends ConsumerWidget {
                   )
                 : null,
           ),
+        if (home.features.rebooking) ...[const SizedBox(height: SbSpace.lg), const RebookingCard()],
+        if (home.features.smartQueue) ...[const SizedBox(height: SbSpace.lg), const QueueCard()],
         if (again != null) ...[
           const SizedBox(height: SbSpace.lg),
           Align(

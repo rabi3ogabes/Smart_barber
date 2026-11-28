@@ -26,6 +26,7 @@ const haircutId = '01HAIRCUT00000000000000000';
 const beardId = '01BEARD0000000000000000000';
 const fadeAddonId = '01ADDON0000000000000000000';
 const barberAId = '01BARBERA00000000000000000';
+const barberBId = '01BARBERB00000000000000000';
 const bookingId = '01BOOKING00000000000000000';
 
 final salonCard = <String, Object?>{
@@ -151,7 +152,7 @@ Map<String, Object?> bookingJson({String status = 'confirmed', bool canChange = 
   'policy': {'cancellation_window_minutes': 120},
 };
 
-Map<String, Object?> homeJson({Map<String, Object?>? next, bool bookAgain = true, bool aiStudio = false, bool reviewPrompt = false}) => {
+Map<String, Object?> homeJson({Map<String, Object?>? next, bool bookAgain = true, bool aiStudio = false, bool reviewPrompt = false, bool rebooking = false, bool smartQueue = false}) => {
   'salon': {
     ...salonCard,
     'cover_url': null,
@@ -178,7 +179,7 @@ Map<String, Object?> homeJson({Map<String, Object?>? next, bool bookAgain = true
     {'id': haircutId, 'name': {'ar': 'قص الشعر', 'en': 'Haircut'}, 'duration_minutes': 30, 'price': money(6000), 'image_url': null},
     {'id': beardId, 'name': {'ar': 'اللحية', 'en': 'Beard trim'}, 'duration_minutes': 20, 'price': money(4000), 'image_url': null},
   ],
-  'features': {'ai_studio': aiStudio, 'loyalty': false},
+  'features': {'ai_studio': aiStudio, 'loyalty': false, 'rebooking': rebooking, 'smart_queue': smartQueue},
 };
 
 /// A fake API with the salon, branch, menu, barbers, slots, quote and home already answered.

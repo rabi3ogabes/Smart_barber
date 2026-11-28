@@ -46,6 +46,8 @@ void main() {
     test('maps the smartbarber:// scheme to app paths', () {
       expect(customerRedirect(uri: u('smartbarber://booking/01ABC'), session: signedIn, localeChosen: true), '/booking/01ABC');
       expect(customerRedirect(uri: u('smartbarber://salon/elite'), session: signedIn, localeChosen: true), '/salon/elite');
+      expect(customerRedirect(uri: u('smartbarber://rebook?salon=elite'), session: signedIn, localeChosen: true), '/home/rebook');
+      expect(customerRedirect(uri: u('smartbarber://queue'), session: signedIn, localeChosen: true), '/home/queue');
     });
 
     test('asks for a salon before Home and Book, but not for bookings or profile', () {

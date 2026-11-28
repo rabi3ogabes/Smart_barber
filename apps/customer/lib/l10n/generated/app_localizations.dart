@@ -1993,6 +1993,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'with {name}'**
   String aiWithBarber(String name);
+
+  /// No description provided for @rebookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a fresh cut?'**
+  String get rebookTitle;
+
+  /// No description provided for @rebookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You usually come every {days} days — we expected you around {date}.'**
+  String rebookBody(int days, String date);
+
+  /// No description provided for @remindMeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me later'**
+  String get remindMeLater;
+
+  /// No description provided for @remindLaterDone.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll remind you again in a few days.'**
+  String get remindLaterDone;
+
+  /// No description provided for @queueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in queue'**
+  String get queueTitle;
+
+  /// No description provided for @queueWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk in now'**
+  String get queueWalkIn;
+
+  /// No description provided for @queueWaitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min wait right now'**
+  String queueWaitNow(int minutes);
+
+  /// No description provided for @queueClosedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'The queue is closed for the rest of today.'**
+  String get queueClosedToday;
+
+  /// No description provided for @queueJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the queue'**
+  String get queueJoinTitle;
+
+  /// No description provided for @queueJoinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointment? Join the line and see your place live.'**
+  String get queueJoinBody;
+
+  /// No description provided for @queueBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get queueBranch;
+
+  /// No description provided for @queueBranchWait.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting · about {minutes} min'**
+  String queueBranchWait(int count, int minutes);
+
+  /// No description provided for @queueServices.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like?'**
+  String get queueServices;
+
+  /// No description provided for @queueBarber.
+  ///
+  /// In en, this message translates to:
+  /// **'Barber'**
+  String get queueBarber;
+
+  /// No description provided for @queuePickService.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one service to see your wait.'**
+  String get queuePickService;
+
+  /// No description provided for @queueWaitIfJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min wait if you join now'**
+  String queueWaitIfJoin(int minutes);
+
+  /// No description provided for @queueJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join now'**
+  String get queueJoin;
+
+  /// No description provided for @queueJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in the queue.'**
+  String get queueJoined;
+
+  /// No description provided for @queuePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re number {position}'**
+  String queuePosition(int position);
+
+  /// No description provided for @queueAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person ahead of you} other{{count} people ahead of you}}'**
+  String queueAhead(int count);
+
+  /// No description provided for @queueEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn around {time} (about {minutes} min)'**
+  String queueEstimate(String time, int minutes);
+
+  /// No description provided for @queueNoEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll let you know when a chair is free.'**
+  String get queueNoEstimate;
+
+  /// No description provided for @queueYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s your turn!'**
+  String get queueYourTurn;
+
+  /// No description provided for @queueGoToBarber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please go to {name}.'**
+  String queueGoToBarber(String name);
+
+  /// No description provided for @queueGoToChair.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come to the front desk.'**
+  String get queueGoToChair;
+
+  /// No description provided for @queueInChair.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in the chair'**
+  String get queueInChair;
+
+  /// No description provided for @queueEnjoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your cut.'**
+  String get queueEnjoy;
+
+  /// No description provided for @queueLiveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This updates by itself. We’ll also notify you when you’re next.'**
+  String get queueLiveNote;
+
+  /// No description provided for @queueLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the queue'**
+  String get queueLeave;
+
+  /// No description provided for @queueLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the queue?'**
+  String get queueLeaveTitle;
+
+  /// No description provided for @queueLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll lose your place in line.'**
+  String get queueLeaveBody;
+
+  /// No description provided for @queueStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get queueStay;
+
+  /// No description provided for @queueLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the queue.'**
+  String get queueLeft;
+
+  /// No description provided for @matchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested matches for your services — a guide, not a guarantee.'**
+  String get matchNote;
+
+  /// No description provided for @matchScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}% match'**
+  String matchScore(int score);
+
+  /// No description provided for @bestMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Best match · {score}%'**
+  String bestMatch(int score);
 }
 
 class _AppLocalizationsDelegate

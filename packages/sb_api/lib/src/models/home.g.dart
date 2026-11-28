@@ -124,12 +124,16 @@ _HomeFeatures _$HomeFeaturesFromJson(Map<String, dynamic> json) =>
     _HomeFeatures(
       aiStudio: json['ai_studio'] as bool? ?? false,
       loyalty: json['loyalty'] as bool? ?? false,
+      rebooking: json['rebooking'] as bool? ?? false,
+      smartQueue: json['smart_queue'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$HomeFeaturesToJson(_HomeFeatures instance) =>
     <String, dynamic>{
       'ai_studio': instance.aiStudio,
       'loyalty': instance.loyalty,
+      'rebooking': instance.rebooking,
+      'smart_queue': instance.smartQueue,
     };
 
 _CustomerHome _$CustomerHomeFromJson(Map<String, dynamic> json) =>

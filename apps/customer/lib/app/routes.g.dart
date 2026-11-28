@@ -316,6 +316,16 @@ RouteBase get $customerShellRoute => StatefulShellRouteData.$route(
               hasOverriddenOnExit: false,
               factory: $LoyaltyRoute._fromState,
             ),
+            GoRouteData.$route(
+              path: 'rebook',
+              hasOverriddenOnExit: false,
+              factory: $RebookRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'queue',
+              hasOverriddenOnExit: false,
+              factory: $QueueRoute._fromState,
+            ),
           ],
         ),
       ],
@@ -410,6 +420,46 @@ mixin $LoyaltyRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/home/rewards');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $RebookRoute on GoRouteData {
+  static RebookRoute _fromState(GoRouterState state) => const RebookRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/rebook');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $QueueRoute on GoRouteData {
+  static QueueRoute _fromState(GoRouterState state) => const QueueRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/queue');
 
   @override
   void go(BuildContext context) => context.go(location);

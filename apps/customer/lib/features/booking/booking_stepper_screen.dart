@@ -14,6 +14,7 @@ import 'package:smartbarber_customer/features/booking/slot_picker.dart';
 import 'package:smartbarber_customer/features/common/async_view.dart';
 import 'package:smartbarber_customer/features/common/display.dart';
 import 'package:smartbarber_customer/features/home/home_providers.dart';
+import 'package:smartbarber_customer/features/smart/smart_providers.dart';
 import 'package:smartbarber_customer/l10n/generated/app_localizations.dart';
 
 /// Services + add-ons → barber or "Any available" → date and time → summary with the server quote
@@ -290,34 +291,44 @@ class _BarberStep extends ConsumerWidget {
     final draft = ref.watch(bookingDraftProvider);
     final notifier = ref.read(bookingDraftProvider.notifier);
     final barbers = ref.watch(branchBarbersProvider(branch.id));
+    final matches = {for (final m in ref.watch(barberMatchesProvider(branch.id, servicesKey(draft.services))).value ?? const <BarberMatch>[]) m.barber.id: m};
+    final best = matches.values.fold<BarberMatch?>(null, (a, m) => a == null || m.score > a.score ? m : a);
 
     return AsyncView<List<BarberProfile>>(
       value: barbers,
       onRetry: () => ref.invalidate(branchBarbersProvider(branch.id)),
       loading: const Padding(padding: EdgeInsetsDirectional.all(SbSpace.lg), child: SbSkeletonList()),
-      builder: (context, list) => ListView(
-        padding: const EdgeInsetsDirectional.all(SbSpace.lg),
-        children: [
-          _BarberTile(
-            name: l.anyBarber,
-            detail: l.anyBarberHint,
-            selected: draft.barber == null,
-            onTap: () => notifier.chooseBarber(null),
-            icon: Icons.groups_2_outlined,
-          ),
-          for (final b in list)
+      builder: (context, list) {
+        // With matches, the best fits come first; the score is a "match", never a measurement.
+        final ordered = [...list]..sort((a, b) => (matches[b.id]?.score ?? -1).compareTo(matches[a.id]?.score ?? -1));
+        return ListView(
+          padding: const EdgeInsetsDirectional.all(SbSpace.lg),
+          children: [
             _BarberTile(
-              name: context.tr(b.displayName),
-              detail: [
-                if (b.rating != null) '★ ${b.rating!.average.toStringAsFixed(1)} (${b.rating!.count})',
-                ...b.specialties.map((s) => specialtyLabel(l, s)),
-              ].join(' · '),
-              photo: b.photoUrl,
-              selected: draft.barber == b.id,
-              onTap: () => notifier.chooseBarber(b.id),
+              name: l.anyBarber,
+              detail: l.anyBarberHint,
+              selected: draft.barber == null,
+              onTap: () => notifier.chooseBarber(null),
+              icon: Icons.groups_2_outlined,
             ),
-        ],
-      ),
+            if (matches.isNotEmpty) Padding(padding: const EdgeInsetsDirectional.only(bottom: SbSpace.xs), child: Text(l.matchNote, style: context.sbText.bodySmall)),
+            for (final b in ordered)
+              _BarberTile(
+                name: context.tr(b.displayName),
+                detail: matches[b.id] != null && matches[b.id]!.reasonsFor(context.lang).isNotEmpty
+                    ? matches[b.id]!.reasonsFor(context.lang).take(2).join(' · ')
+                    : [
+                        if (b.rating != null) '★ ${b.rating!.average.toStringAsFixed(1)} (${b.rating!.count})',
+                        ...b.specialties.map((s) => specialtyLabel(l, s)),
+                      ].join(' · '),
+                badge: matches[b.id] == null ? null : (best?.barber.id == b.id && best!.score >= 50 ? l.bestMatch(best.score) : l.matchScore(matches[b.id]!.score)),
+                photo: b.photoUrl,
+                selected: draft.barber == b.id,
+                onTap: () => notifier.chooseBarber(b.id),
+              ),
+          ],
+        );
+      },
     );
   }
 }
@@ -336,10 +347,11 @@ String specialtyLabel(AppLocalizations l, String key) => switch (key) {
 };
 
 class _BarberTile extends StatelessWidget {
-  const new({required this.name, required this.detail, required this.selected, required this.onTap, this.photo, this.icon});
+  const new({required this.name, required this.detail, required this.selected, required this.onTap, this.photo, this.icon, this.badge});
 
   final String name;
   final String detail;
+  final String? badge;
   final bool selected;
   final VoidCallback onTap;
   final String? photo;
@@ -367,6 +379,7 @@ class _BarberTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(name, style: context.sbText.titleSmall),
+                    if (badge != null) Padding(padding: const EdgeInsetsDirectional.only(top: SbSpace.xxs), child: SbBadge(label: badge!, tone: SbTone.accent)),
                     if (detail.isNotEmpty) Text(detail, style: context.sbText.bodySmall?.copyWith(color: c.textSecondary)),
                   ],
                 ),

@@ -224,6 +224,7 @@ final class ManageQueue
             $this->channel->notify($e->customer, 'queue.called', [
                 'entry' => $e->public_id,
                 'barber' => $barber->getTranslations('display_name'),
+                'link' => 'smartbarber://queue',
             ]);
         }
     }

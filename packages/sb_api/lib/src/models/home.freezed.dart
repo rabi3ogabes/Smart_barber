@@ -1548,7 +1548,7 @@ $MoneyCopyWith<$Res>? get price {
 /// @nodoc
 mixin _$HomeFeatures {
 
- bool get aiStudio; bool get loyalty;
+ bool get aiStudio; bool get loyalty; bool get rebooking; bool get smartQueue;
 /// Create a copy of HomeFeatures
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1562,20 +1562,20 @@ $HomeFeaturesCopyWith<HomeFeatures> get copyWith => _$HomeFeaturesCopyWithImpl<H
 @override
 bool operator ==(Object other) {
   final _this = this as HomeFeatures;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeFeatures&&(identical(other.aiStudio, _this.aiStudio) || other.aiStudio == _this.aiStudio)&&(identical(other.loyalty, _this.loyalty) || other.loyalty == _this.loyalty));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeFeatures&&(identical(other.aiStudio, _this.aiStudio) || other.aiStudio == _this.aiStudio)&&(identical(other.loyalty, _this.loyalty) || other.loyalty == _this.loyalty)&&(identical(other.rebooking, _this.rebooking) || other.rebooking == _this.rebooking)&&(identical(other.smartQueue, _this.smartQueue) || other.smartQueue == _this.smartQueue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as HomeFeatures;
-  return Object.hash(runtimeType,_this.aiStudio,_this.loyalty);
+  return Object.hash(runtimeType,_this.aiStudio,_this.loyalty,_this.rebooking,_this.smartQueue);
 }
 
 @override
 String toString() {
   final _this = this as HomeFeatures;
-  return 'HomeFeatures(aiStudio: ${_this.aiStudio}, loyalty: ${_this.loyalty})';
+  return 'HomeFeatures(aiStudio: ${_this.aiStudio}, loyalty: ${_this.loyalty}, rebooking: ${_this.rebooking}, smartQueue: ${_this.smartQueue})';
 }
 
 
@@ -1586,7 +1586,7 @@ abstract mixin class $HomeFeaturesCopyWith<$Res>  {
   factory $HomeFeaturesCopyWith(HomeFeatures value, $Res Function(HomeFeatures) _then) = _$HomeFeaturesCopyWithImpl;
 @useResult
 $Res call({
- bool aiStudio, bool loyalty
+ bool aiStudio, bool loyalty, bool rebooking, bool smartQueue
 });
 
 
@@ -1603,10 +1603,12 @@ class _$HomeFeaturesCopyWithImpl<$Res>
 
 /// Create a copy of HomeFeatures
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? aiStudio = null,Object? loyalty = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? aiStudio = null,Object? loyalty = null,Object? rebooking = null,Object? smartQueue = null,}) {
   return _then(HomeFeatures(
 aiStudio: null == aiStudio ? _self.aiStudio : aiStudio // ignore: cast_nullable_to_non_nullable
 as bool,loyalty: null == loyalty ? _self.loyalty : loyalty // ignore: cast_nullable_to_non_nullable
+as bool,rebooking: null == rebooking ? _self.rebooking : rebooking // ignore: cast_nullable_to_non_nullable
+as bool,smartQueue: null == smartQueue ? _self.smartQueue : smartQueue // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -1692,10 +1694,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool aiStudio,  bool loyalty)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool aiStudio,  bool loyalty,  bool rebooking,  bool smartQueue)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeFeatures() when $default != null:
-return $default(_that.aiStudio,_that.loyalty);case _:
+return $default(_that.aiStudio,_that.loyalty,_that.rebooking,_that.smartQueue);case _:
   return orElse();
 
 }
@@ -1713,10 +1715,10 @@ return $default(_that.aiStudio,_that.loyalty);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool aiStudio,  bool loyalty)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool aiStudio,  bool loyalty,  bool rebooking,  bool smartQueue)  $default,) {final _that = this;
 switch (_that) {
 case _HomeFeatures():
-return $default(_that.aiStudio,_that.loyalty);case _:
+return $default(_that.aiStudio,_that.loyalty,_that.rebooking,_that.smartQueue);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1733,10 +1735,10 @@ return $default(_that.aiStudio,_that.loyalty);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool aiStudio,  bool loyalty)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool aiStudio,  bool loyalty,  bool rebooking,  bool smartQueue)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeFeatures() when $default != null:
-return $default(_that.aiStudio,_that.loyalty);case _:
+return $default(_that.aiStudio,_that.loyalty,_that.rebooking,_that.smartQueue);case _:
   return null;
 
 }
@@ -1748,11 +1750,13 @@ return $default(_that.aiStudio,_that.loyalty);case _:
 @JsonSerializable()
 
 class _HomeFeatures implements HomeFeatures {
-  const _HomeFeatures({this.aiStudio = false, this.loyalty = false});
+  const _HomeFeatures({this.aiStudio = false, this.loyalty = false, this.rebooking = false, this.smartQueue = false});
   factory _HomeFeatures.fromJson(Map<String, dynamic> json) => _$HomeFeaturesFromJson(json);
 
 @override@JsonKey() final  bool aiStudio;
 @override@JsonKey() final  bool loyalty;
+@override@JsonKey() final  bool rebooking;
+@override@JsonKey() final  bool smartQueue;
 
 /// Create a copy of HomeFeatures
 /// with the given fields replaced by the non-null parameter values.
@@ -1767,18 +1771,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeFeatures&&(identical(other.aiStudio, aiStudio) || other.aiStudio == aiStudio)&&(identical(other.loyalty, loyalty) || other.loyalty == loyalty));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeFeatures&&(identical(other.aiStudio, aiStudio) || other.aiStudio == aiStudio)&&(identical(other.loyalty, loyalty) || other.loyalty == loyalty)&&(identical(other.rebooking, rebooking) || other.rebooking == rebooking)&&(identical(other.smartQueue, smartQueue) || other.smartQueue == smartQueue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,aiStudio,loyalty);
+    return Object.hash(runtimeType,aiStudio,loyalty,rebooking,smartQueue);
 }
 
 @override
 String toString() {
-    return 'HomeFeatures(aiStudio: $aiStudio, loyalty: $loyalty)';
+    return 'HomeFeatures(aiStudio: $aiStudio, loyalty: $loyalty, rebooking: $rebooking, smartQueue: $smartQueue)';
 }
 
 
@@ -1789,7 +1793,7 @@ abstract mixin class _$HomeFeaturesCopyWith<$Res> implements $HomeFeaturesCopyWi
   factory _$HomeFeaturesCopyWith(_HomeFeatures value, $Res Function(_HomeFeatures) _then) = __$HomeFeaturesCopyWithImpl;
 @override @useResult
 $Res call({
- bool aiStudio, bool loyalty
+ bool aiStudio, bool loyalty, bool rebooking, bool smartQueue
 });
 
 
@@ -1806,10 +1810,12 @@ class __$HomeFeaturesCopyWithImpl<$Res>
 
 /// Create a copy of HomeFeatures
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? aiStudio = null,Object? loyalty = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? aiStudio = null,Object? loyalty = null,Object? rebooking = null,Object? smartQueue = null,}) {
   return _then(_HomeFeatures(
 aiStudio: null == aiStudio ? _self.aiStudio : aiStudio // ignore: cast_nullable_to_non_nullable
 as bool,loyalty: null == loyalty ? _self.loyalty : loyalty // ignore: cast_nullable_to_non_nullable
+as bool,rebooking: null == rebooking ? _self.rebooking : rebooking // ignore: cast_nullable_to_non_nullable
+as bool,smartQueue: null == smartQueue ? _self.smartQueue : smartQueue // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

@@ -535,5 +535,120 @@
         "type": "String"
       }
     }
+  },
+  "rebookTitle": "Time for a fresh cut?",
+  "rebookBody": "You usually come every {days} days — we expected you around {date}.",
+  "@rebookBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remindMeLater": "Remind me later",
+  "remindLaterDone": "We’ll remind you again in a few days.",
+  "queueTitle": "Walk-in queue",
+  "queueWalkIn": "Walk in now",
+  "queueWaitNow": "About {minutes} min wait right now",
+  "@queueWaitNow": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "queueClosedToday": "The queue is closed for the rest of today.",
+  "queueJoinTitle": "Join the queue",
+  "queueJoinBody": "No appointment? Join the line and see your place live.",
+  "queueBranch": "Branch",
+  "queueBranchWait": "{count} waiting · about {minutes} min",
+  "@queueBranchWait": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "queueServices": "What would you like?",
+  "queueBarber": "Barber",
+  "queuePickService": "Choose at least one service to see your wait.",
+  "queueWaitIfJoin": "About {minutes} min wait if you join now",
+  "@queueWaitIfJoin": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "queueJoin": "Join now",
+  "queueJoined": "You’re in the queue.",
+  "queuePosition": "You’re number {position}",
+  "@queuePosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "queueAhead": "{count, plural, =1{1 person ahead of you} other{{count} people ahead of you}}",
+  "@queueAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueEstimate": "Your turn around {time} (about {minutes} min)",
+  "@queueEstimate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "queueNoEstimate": "We’ll let you know when a chair is free.",
+  "queueYourTurn": "It’s your turn!",
+  "queueGoToBarber": "Please go to {name}.",
+  "@queueGoToBarber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueGoToChair": "Please come to the front desk.",
+  "queueInChair": "You’re in the chair",
+  "queueEnjoy": "Enjoy your cut.",
+  "queueLiveNote": "This updates by itself. We’ll also notify you when you’re next.",
+  "queueLeave": "Leave the queue",
+  "queueLeaveTitle": "Leave the queue?",
+  "queueLeaveBody": "You’ll lose your place in line.",
+  "queueStay": "Stay",
+  "queueLeft": "You left the queue.",
+  "matchNote": "Suggested matches for your services — a guide, not a guarantee.",
+  "matchScore": "{score}% match",
+  "@matchScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "bestMatch": "Best match · {score}%",
+  "@bestMatch": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
   }
 }

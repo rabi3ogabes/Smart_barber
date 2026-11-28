@@ -84,7 +84,8 @@ abstract class PopularService with _$PopularService {
 
 @freezed
 abstract class HomeFeatures with _$HomeFeatures {
-  const factory({@Default(false) bool aiStudio, @Default(false) bool loyalty}) = _HomeFeatures;
+  const factory({@Default(false) bool aiStudio, @Default(false) bool loyalty, @Default(false) bool rebooking, @Default(false) bool smartQueue}) =
+      _HomeFeatures;
 
   factory fromJson(Map<String, Object?> json) => _$HomeFeaturesFromJson(json);
 }

@@ -1070,4 +1070,142 @@ class AppLocalizationsEn extends AppLocalizations {
   String aiWithBarber(String name) {
     return 'with $name';
   }
+
+  @override
+  String get rebookTitle => 'Time for a fresh cut?';
+
+  @override
+  String rebookBody(int days, String date) {
+    return 'You usually come every $days days — we expected you around $date.';
+  }
+
+  @override
+  String get remindMeLater => 'Remind me later';
+
+  @override
+  String get remindLaterDone => 'We’ll remind you again in a few days.';
+
+  @override
+  String get queueTitle => 'Walk-in queue';
+
+  @override
+  String get queueWalkIn => 'Walk in now';
+
+  @override
+  String queueWaitNow(int minutes) {
+    return 'About $minutes min wait right now';
+  }
+
+  @override
+  String get queueClosedToday => 'The queue is closed for the rest of today.';
+
+  @override
+  String get queueJoinTitle => 'Join the queue';
+
+  @override
+  String get queueJoinBody =>
+      'No appointment? Join the line and see your place live.';
+
+  @override
+  String get queueBranch => 'Branch';
+
+  @override
+  String queueBranchWait(int count, int minutes) {
+    return '$count waiting · about $minutes min';
+  }
+
+  @override
+  String get queueServices => 'What would you like?';
+
+  @override
+  String get queueBarber => 'Barber';
+
+  @override
+  String get queuePickService =>
+      'Choose at least one service to see your wait.';
+
+  @override
+  String queueWaitIfJoin(int minutes) {
+    return 'About $minutes min wait if you join now';
+  }
+
+  @override
+  String get queueJoin => 'Join now';
+
+  @override
+  String get queueJoined => 'You’re in the queue.';
+
+  @override
+  String queuePosition(int position) {
+    return 'You’re number $position';
+  }
+
+  @override
+  String queueAhead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people ahead of you',
+      one: '1 person ahead of you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String queueEstimate(String time, int minutes) {
+    return 'Your turn around $time (about $minutes min)';
+  }
+
+  @override
+  String get queueNoEstimate => 'We’ll let you know when a chair is free.';
+
+  @override
+  String get queueYourTurn => 'It’s your turn!';
+
+  @override
+  String queueGoToBarber(String name) {
+    return 'Please go to $name.';
+  }
+
+  @override
+  String get queueGoToChair => 'Please come to the front desk.';
+
+  @override
+  String get queueInChair => 'You’re in the chair';
+
+  @override
+  String get queueEnjoy => 'Enjoy your cut.';
+
+  @override
+  String get queueLiveNote =>
+      'This updates by itself. We’ll also notify you when you’re next.';
+
+  @override
+  String get queueLeave => 'Leave the queue';
+
+  @override
+  String get queueLeaveTitle => 'Leave the queue?';
+
+  @override
+  String get queueLeaveBody => 'You’ll lose your place in line.';
+
+  @override
+  String get queueStay => 'Stay';
+
+  @override
+  String get queueLeft => 'You left the queue.';
+
+  @override
+  String get matchNote =>
+      'Suggested matches for your services — a guide, not a guarantee.';
+
+  @override
+  String matchScore(int score) {
+    return '$score% match';
+  }
+
+  @override
+  String bestMatch(int score) {
+    return 'Best match · $score%';
+  }
 }

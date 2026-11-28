@@ -18,6 +18,8 @@ import 'package:smartbarber_customer/features/salon/qr_scan_screen.dart';
 import 'package:smartbarber_customer/features/salon/salon_entry_screen.dart';
 import 'package:smartbarber_customer/features/salon/salon_link_screen.dart';
 import 'package:smartbarber_customer/features/shell/customer_shell.dart';
+import 'package:smartbarber_customer/features/smart/queue_screen.dart';
+import 'package:smartbarber_customer/features/smart/rebook_screen.dart';
 import 'package:smartbarber_customer/features/splash/splash_screen.dart';
 
 part 'routes.g.dart';
@@ -111,7 +113,10 @@ class RescheduleRoute extends GoRouteData with $RescheduleRoute {
   branches: [
     TypedStatefulShellBranch<HomeBranch>(
       routes: [
-        TypedGoRoute<HomeRoute>(path: '/home', routes: [TypedGoRoute<LoyaltyRoute>(path: 'rewards')]),
+        TypedGoRoute<HomeRoute>(
+          path: '/home',
+          routes: [TypedGoRoute<LoyaltyRoute>(path: 'rewards'), TypedGoRoute<RebookRoute>(path: 'rebook'), TypedGoRoute<QueueRoute>(path: 'queue')],
+        ),
       ],
     ),
     TypedStatefulShellBranch<BookBranch>(routes: [TypedGoRoute<BookRoute>(path: '/book')]),
@@ -176,6 +181,22 @@ class LoyaltyRoute extends GoRouteData with $LoyaltyRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const LoyaltyScreen();
+}
+
+/// "Time for your next cut?" (also smartbarber://rebook).
+class RebookRoute extends GoRouteData with $RebookRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const RebookScreen();
+}
+
+/// The walk-in queue (also smartbarber://queue).
+class QueueRoute extends GoRouteData with $QueueRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const QueueScreen();
 }
 
 class BookRoute extends GoRouteData with $BookRoute {

@@ -59,7 +59,7 @@ final class QueueEstimator
                 $entry->forceFill(['next_notified_at' => $now])->save();
                 $entry->loadMissing('customer');
                 if ($entry->customer !== null) {
-                    $this->channel->notify($entry->customer, 'queue.you_are_next', ['entry' => $entry->public_id, 'estimated_start_at' => $estimate?->toIso8601ZuluString()]);
+                    $this->channel->notify($entry->customer, 'queue.you_are_next', ['entry' => $entry->public_id, 'estimated_start_at' => $estimate?->toIso8601ZuluString(), 'link' => 'smartbarber://queue']);
                 }
             }
         }

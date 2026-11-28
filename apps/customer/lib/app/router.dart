@@ -40,7 +40,14 @@ String? customerRedirect({
   bool salonChosen = true,
 }) {
   // smartbarber://booking/{id} and smartbarber://salon/{slug} arrive with the host as the first segment.
-  if (uri.scheme == 'smartbarber') return '/${uri.host}${uri.path}';
+  // smartbarber://rebook ("time for your next cut?") and smartbarber://queue ("you're next") open Home's screens.
+  if (uri.scheme == 'smartbarber') {
+    return switch (uri.host) {
+      'rebook' => '/home/rebook',
+      'queue' => '/home/queue',
+      _ => '/${uri.host}${uri.path}',
+    };
+  }
 
   final path = uri.path;
   final onAuth = path.startsWith('/login');
