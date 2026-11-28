@@ -48,7 +48,7 @@ final class PhotoTakerProvider
   }
 }
 
-String _$photoTakerHash() => r'564d781c7c52ce924b1d12a964bb4cbd10dcb2ee';
+String _$photoTakerHash() => r'fed1be171ceed45268da070450c90e23268a3cd0';
 
 @ProviderFor(hairStyles)
 final hairStylesProvider = HairStylesProvider._();

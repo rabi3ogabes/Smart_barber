@@ -240,7 +240,7 @@ final class StyleFavouritesProvider
   StyleFavourites create() => StyleFavourites();
 }
 
-String _$styleFavouritesHash() => r'72072f74487d8188ff284fc02dac90c51c36ccc4';
+String _$styleFavouritesHash() => r'ef7034a761ef64e73c6825f2ea0741375426cfa4';
 
 /// Styles with my favourites marked.
 
