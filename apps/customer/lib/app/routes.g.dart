@@ -310,6 +310,13 @@ RouteBase get $customerShellRoute => StatefulShellRouteData.$route(
           path: '/home',
           hasOverriddenOnExit: false,
           factory: $HomeRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'rewards',
+              hasOverriddenOnExit: false,
+              factory: $LoyaltyRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -369,6 +376,26 @@ mixin $HomeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/home');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $LoyaltyRoute on GoRouteData {
+  static LoyaltyRoute _fromState(GoRouterState state) => const LoyaltyRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/rewards');
 
   @override
   void go(BuildContext context) => context.go(location);

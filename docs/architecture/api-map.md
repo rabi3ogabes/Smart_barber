@@ -139,6 +139,27 @@ As built. POS runs in the dashboard (Inertia, tablet-first); the staff-app POS s
 
 Error codes: `PAYMENT_METHOD_INVALID`, `PAYMENT_AMOUNT_INVALID`, `PAYMENT_TENDERED_TOO_LOW`, `PAYMENTS_DO_NOT_COVER_TOTAL` (422); `PAYMENT_GATEWAY_UNAVAILABLE` (503); `REFUND_NOT_ALLOWED`, `POS_ORDER_NOT_DRAFT`, `POS_ORDER_NOT_COMPLETED`, `CASH_SHIFT_REQUIRED`, `CASH_SHIFT_ALREADY_OPEN`, `CASH_SHIFT_NOT_OPEN` (409); `REFUND_EXCEEDS_PAYMENT`, `REFUND_QUANTITY_INVALID`, `POS_ORDER_EMPTY`, `POS_ITEM_INVALID`, `DISCOUNT_INVALID` (422); `DISCOUNT_APPROVAL_REQUIRED` (403).
 
+## Phase 7 — Loyalty and memberships
+
+As built. Every route is behind the salon's `loyalty` or `membership` feature (403 `FEATURE_NOT_AVAILABLE`). Spending sends an Idempotency-Key; the response is the re-priced POS order.
+
+| Method | Path | Auth | Perm | Idem | Notes |
+|---|---|---|---|---|---|
+| GET | `/staff/pos/orders/{order}/loyalty` | staff | `pos.access` | | The sale customer's programs: points and their value, punch progress, ready rewards |
+| POST | `/staff/pos/orders/{order}/loyalty/points` | staff | `pos.access` | ✓ | `{points}` → fixed discount; `LOYALTY_BELOW_MINIMUM`, `LOYALTY_INSUFFICIENT_POINTS`, `LOYALTY_REDEEM_TOO_LARGE` (with `max_points`), `LOYALTY_ALREADY_APPLIED` |
+| POST | `/staff/pos/orders/{order}/loyalty/rewards/{reward}` | staff | `pos.access` | ✓ | Free service or add-on on the matching line, or % off; one reward per sale |
+| GET | `/staff/pos/orders/{order}/membership` | staff | `pos.access` | | The customer's memberships with term usage, and the plans they could buy here (`membership.sell`) |
+| POST | `/staff/pos/orders/{order}/membership/apply` | staff | `pos.access` | ✓ | Covers included services under lock; extras discount on the rest. `membership.covered` and `membership.limited` (`MEMBERSHIP_DAILY_LIMIT` / `MEMBERSHIP_QUOTA_USED`) explain the result |
+| POST | `/staff/pos/orders/{order}/membership/sell` | staff | `membership.sell` | ✓ | `{plan}` (new) or `{membership}` (next term). Fulfilled at checkout |
+| GET | `/customer/loyalty?salon=` | customer | own | | `{enabled, programs[]}` with history (30 rows) |
+| GET | `/customer/memberships?salon=` | customer | own | | `{enabled, memberships[]}`: term, status, uses per included service |
+
+Error codes: `CUSTOMER_REQUIRED`, `LOYALTY_RULES_INVALID`, `LOYALTY_INSUFFICIENT_POINTS`, `LOYALTY_BELOW_MINIMUM`, `LOYALTY_REDEEM_TOO_LARGE`, `LOYALTY_REWARD_NOT_APPLICABLE`, `MEMBERSHIP_PLAN_INVALID`, `MEMBERSHIP_NOTHING_TO_APPLY`, `MEMBERSHIP_DAILY_LIMIT`, `MEMBERSHIP_QUOTA_USED`, `MEMBERSHIP_PAUSE_NOT_ALLOWED` (422); `LOYALTY_RULES_LOCKED`, `LOYALTY_NOT_AVAILABLE`, `LOYALTY_ALREADY_APPLIED`, `LOYALTY_REWARD_UNAVAILABLE`, `MEMBERSHIP_ALREADY_ACTIVE`, `MEMBERSHIP_NOT_USABLE`, `MEMBERSHIP_INVALID_TRANSITION` (409).
+
+**Dashboard (web, JSON where noted):**
+- **Loyalty:** `/loyalty` page (`loyalty.view`); `/loyalty/programs` store and `{p}` update (`loyalty.manage`); JSON `/loyalty/customers/{c}` (`loyalty.view`); `/loyalty/customers/{c}/adjust` (`loyalty.adjust`, reason required, Idempotency-Key); `/pos/orders/{o}/loyalty`, `/points`, `/rewards/{r}`.
+- **Memberships:** `/memberships` page with status tabs (`membership.view`); `/membership-plans` store and `{p}` update (`membership.manage`); JSON `/memberships/{m}` (detail, usage timeline, charges); `/memberships/{m}/pause`, `/resume`, `/cancel` (`membership.pause_cancel`); `/memberships/sell` (opens a POS sale; `membership.sell`, Idempotency-Key); `/pos/orders/{o}/membership`, `/apply`, `/sell`.
+
 ---
 
 ## Dashboard (Inertia web routes), phases 1–6

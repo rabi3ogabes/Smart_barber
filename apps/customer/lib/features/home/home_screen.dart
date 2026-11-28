@@ -183,7 +183,25 @@ class _HomeContent extends ConsumerWidget {
         ],
         if (home.features.loyalty) ...[
           const SizedBox(height: SbSpace.lg),
-          _SoonCard(icon: Icons.card_giftcard_rounded, title: l.loyaltySoonTitle, body: l.loyaltySoonBody),
+          SbCard(
+            onTap: () => const LoyaltyRoute().go(context),
+            child: Row(
+              children: [
+                CircleAvatar(backgroundColor: c.accentSoft, child: Icon(Icons.card_giftcard_rounded, color: c.accent)),
+                const SizedBox(width: SbSpace.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.loyaltyTitle, style: context.sbText.titleSmall),
+                      Text(l.loyaltyHomeBody, style: context.sbText.bodySmall?.copyWith(color: c.textSecondary)),
+                    ],
+                  ),
+                ),
+                const SbDirectionalIcon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
         ],
       ],
     );

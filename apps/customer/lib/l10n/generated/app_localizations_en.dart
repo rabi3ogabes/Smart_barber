@@ -301,13 +301,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keepBooking => 'Keep it';
 
   @override
-  String get loyaltySoonBody =>
-      'Earn rewards on every visit. Coming to this salon soon.';
-
-  @override
-  String get loyaltySoonTitle => 'Rewards';
-
-  @override
   String get nameLabel => 'Your name';
 
   @override
@@ -630,4 +623,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cannotOpenLink => 'We couldn’t open this on your phone.';
+
+  @override
+  String get loyaltyTitle => 'My rewards';
+
+  @override
+  String get loyaltyHomeBody =>
+      'Your punch card, points and membership at this salon.';
+
+  @override
+  String get loyaltyEmptyTitle => 'No rewards yet';
+
+  @override
+  String get loyaltyEmptyBody =>
+      'This salon hasn’t started a loyalty program yet. Check back soon.';
+
+  @override
+  String get loyaltyRewardReady => 'Reward ready';
+
+  @override
+  String get loyaltyRewardReadyBody =>
+      'Your reward is ready. Ask at the till on your next visit.';
+
+  @override
+  String loyaltyPunchesOf(String n, String of) {
+    return '$n / $of';
+  }
+
+  @override
+  String loyaltyVisitsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more visits to your reward',
+      one: '1 more visit to your reward',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loyaltyPoints(String n) {
+    return '$n points';
+  }
+
+  @override
+  String loyaltyPointsWorth(String amount) {
+    return 'Worth $amount';
+  }
+
+  @override
+  String get loyaltyHistory => 'History';
+
+  @override
+  String get loyaltyEntryEarn => 'Earned';
+
+  @override
+  String get loyaltyEntryRedeem => 'Used';
+
+  @override
+  String get loyaltyEntryExpire => 'Expired';
+
+  @override
+  String get loyaltyEntryReverse => 'Refunded';
+
+  @override
+  String get loyaltyEntryAdjust => 'Adjusted';
+
+  @override
+  String get loyaltyFootnote =>
+      'Rewards are earned on paid visits and used at the salon.';
+
+  @override
+  String get membershipsTitle => 'Memberships';
+
+  @override
+  String get membershipActive => 'Active';
+
+  @override
+  String get membershipPaused => 'Paused';
+
+  @override
+  String get membershipCancelled => 'Cancelled';
+
+  @override
+  String get membershipExpired => 'Expired';
+
+  @override
+  String membershipPausedUntil(String date) {
+    return 'Paused until $date';
+  }
+
+  @override
+  String membershipEndsOn(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String membershipRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String membershipUsedOf(int used, int of) {
+    return '$used of $of used';
+  }
 }

@@ -23,7 +23,8 @@ use Illuminate\Support\Facades\DB;
  * reward) locked FOR UPDATE — two tills redeeming the same balance queue, and the second sees what
  * the first left. The spend is a `redeem` ledger row sourced from the discount it created, so
  * removing the discount or voiding the draft gives it back (ReleaseRedemption).
- * Loyalty discounts are earned value, so they don't count against the manual-discount threshold.
+ * Loyalty discounts are earned value, so they need no manager approval themselves (a manual discount
+ * added afterwards is still judged on the order's total discount).
  */
 final class RedeemAtPos
 {

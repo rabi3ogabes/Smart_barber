@@ -78,7 +78,7 @@ void main() {
       expect(find.text(l.bookAgain('Haircut')), findsOneWidget);
       await tester.scrollUntilVisible(find.text(l.aiSoonTitle), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text(l.popularServices), findsOneWidget);
-      expect(find.text(l.loyaltySoonTitle), findsNothing);
+      expect(find.text(l.loyaltyTitle), findsNothing);
     });
 
     testWidgets('shows an error with retry, never a raw exception', (tester) async {
@@ -197,6 +197,53 @@ void main() {
 
       expect(api.sent('POST', '/customer/me/deletion-request').single.idempotencyKey, isNotNull);
       expect(find.byType(TextField), findsOneWidget); // phone sign-in
+    });
+  });
+
+  group('rewards', () {
+    testWidgets('opens from Home and shows the punch card ring, points, history and the membership', (tester) async {
+      final api = salonApi()
+        ..json('GET /customer/home', {...homeJson(), 'features': {'ai_studio': false, 'loyalty': true}})
+        ..json('GET /customer/loyalty', loyaltyJson())
+        ..json('GET /customer/memberships', membershipsJson);
+      await pumpApp(tester, api: api);
+      await tester.scrollUntilVisible(find.text(l.loyaltyTitle), 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text(l.loyaltyTitle));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Buy 5, get 1 free'), findsOneWidget);
+      expect(find.text('4 / 5'), findsOneWidget);
+      expect(find.text(l.loyaltyVisitsToGo(1)), findsOneWidget);
+      expect(find.text(l.loyaltyRewardReady), findsNothing);
+      expect(find.text(l.loyaltyPoints('240')), findsOneWidget);
+      expect(find.text(l.loyaltyPointsWorth('QAR 24.00')), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Gentleman monthly'), 200, scrollable: find.byType(Scrollable).last);
+      expect(find.text(l.membershipUsedOf(1, 2)), findsOneWidget);
+      expect(api.sent('GET', '/customer/loyalty').single.query['salon'], 'elite');
+    });
+
+    testWidgets('shows the reward-ready badge when the card is full', (tester) async {
+      final api = salonApi()
+        ..json('GET /customer/loyalty', loyaltyJson(punches: 0, rewardReady: true))
+        ..json('GET /customer/memberships', {'enabled': true, 'memberships': <Object?>[]});
+      await pumpApp(tester, api: api, location: '/home/rewards');
+      expect(find.text(l.loyaltyRewardReady), findsOneWidget);
+      expect(find.text(l.loyaltyRewardReadyBody), findsOneWidget);
+    });
+
+    testWidgets('shows the empty state, and an error with retry instead of a raw exception', (tester) async {
+      var calls = 0;
+      final api = salonApi()
+        ..on('GET /customer/loyalty', (_) {
+          calls++;
+          return calls == 1 ? FakeResponse.error(500, 'SERVER_ERROR', message: 'SQLSTATE[HY000]') : FakeResponse.ok({'enabled': false, 'programs': <Object?>[]});
+        })
+        ..json('GET /customer/memberships', {'enabled': false, 'memberships': <Object?>[]});
+      await pumpApp(tester, api: api, location: '/home/rewards');
+      expect(find.textContaining('SQLSTATE'), findsNothing);
+      await tester.tap(find.text(sb.retry));
+      await tester.pumpAndSettle();
+      expect(find.text(l.loyaltyEmptyTitle), findsOneWidget);
     });
   });
 

@@ -620,18 +620,6 @@ abstract class AppLocalizations {
   /// **'Keep it'**
   String get keepBooking;
 
-  /// No description provided for @loyaltySoonBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Earn rewards on every visit. Coming to this salon soon.'**
-  String get loyaltySoonBody;
-
-  /// No description provided for @loyaltySoonTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Rewards'**
-  String get loyaltySoonTitle;
-
   /// No description provided for @nameLabel.
   ///
   /// In en, this message translates to:
@@ -1213,6 +1201,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn’t open this on your phone.'**
   String get cannotOpenLink;
+
+  /// No description provided for @loyaltyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My rewards'**
+  String get loyaltyTitle;
+
+  /// No description provided for @loyaltyHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your punch card, points and membership at this salon.'**
+  String get loyaltyHomeBody;
+
+  /// No description provided for @loyaltyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No rewards yet'**
+  String get loyaltyEmptyTitle;
+
+  /// No description provided for @loyaltyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This salon hasn’t started a loyalty program yet. Check back soon.'**
+  String get loyaltyEmptyBody;
+
+  /// No description provided for @loyaltyRewardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward ready'**
+  String get loyaltyRewardReady;
+
+  /// No description provided for @loyaltyRewardReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reward is ready. Ask at the till on your next visit.'**
+  String get loyaltyRewardReadyBody;
+
+  /// No description provided for @loyaltyPunchesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} / {of}'**
+  String loyaltyPunchesOf(String n, String of);
+
+  /// No description provided for @loyaltyVisitsToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more visit to your reward} other{{count} more visits to your reward}}'**
+  String loyaltyVisitsToGo(int count);
+
+  /// No description provided for @loyaltyPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} points'**
+  String loyaltyPoints(String n);
+
+  /// No description provided for @loyaltyPointsWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth {amount}'**
+  String loyaltyPointsWorth(String amount);
+
+  /// No description provided for @loyaltyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get loyaltyHistory;
+
+  /// No description provided for @loyaltyEntryEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get loyaltyEntryEarn;
+
+  /// No description provided for @loyaltyEntryRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get loyaltyEntryRedeem;
+
+  /// No description provided for @loyaltyEntryExpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get loyaltyEntryExpire;
+
+  /// No description provided for @loyaltyEntryReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get loyaltyEntryReverse;
+
+  /// No description provided for @loyaltyEntryAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted'**
+  String get loyaltyEntryAdjust;
+
+  /// No description provided for @loyaltyFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards are earned on paid visits and used at the salon.'**
+  String get loyaltyFootnote;
+
+  /// No description provided for @membershipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memberships'**
+  String get membershipsTitle;
+
+  /// No description provided for @membershipActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get membershipActive;
+
+  /// No description provided for @membershipPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get membershipPaused;
+
+  /// No description provided for @membershipCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get membershipCancelled;
+
+  /// No description provided for @membershipExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get membershipExpired;
+
+  /// No description provided for @membershipPausedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused until {date}'**
+  String membershipPausedUntil(String date);
+
+  /// No description provided for @membershipEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String membershipEndsOn(String date);
+
+  /// No description provided for @membershipRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String membershipRenewsOn(String date);
+
+  /// No description provided for @membershipUsedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {of} used'**
+  String membershipUsedOf(int used, int of);
 }
 
 class _AppLocalizationsDelegate

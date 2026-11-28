@@ -159,8 +159,6 @@
   },
   "editName": "Edit name",
   "keepBooking": "Keep it",
-  "loyaltySoonBody": "Earn rewards on every visit. Coming to this salon soon.",
-  "loyaltySoonTitle": "Rewards",
   "nameLabel": "Your name",
   "nextAppointment": "Next appointment",
   "noBranchesBody": "This salon has no open branch right now.",
@@ -305,5 +303,93 @@
   "upcoming": "Upcoming",
   "viewBooking": "View appointment",
   "yourRating": "Your rating",
-  "cannotOpenLink": "We couldn’t open this on your phone."
+  "cannotOpenLink": "We couldn’t open this on your phone.",
+  "loyaltyTitle": "My rewards",
+  "loyaltyHomeBody": "Your punch card, points and membership at this salon.",
+  "loyaltyEmptyTitle": "No rewards yet",
+  "loyaltyEmptyBody": "This salon hasn’t started a loyalty program yet. Check back soon.",
+  "loyaltyRewardReady": "Reward ready",
+  "loyaltyRewardReadyBody": "Your reward is ready. Ask at the till on your next visit.",
+  "loyaltyPunchesOf": "{n} / {of}",
+  "loyaltyVisitsToGo": "{count, plural, =1{1 more visit to your reward} other{{count} more visits to your reward}}",
+  "loyaltyPoints": "{n} points",
+  "loyaltyPointsWorth": "Worth {amount}",
+  "loyaltyHistory": "History",
+  "loyaltyEntryEarn": "Earned",
+  "loyaltyEntryRedeem": "Used",
+  "loyaltyEntryExpire": "Expired",
+  "loyaltyEntryReverse": "Refunded",
+  "loyaltyEntryAdjust": "Adjusted",
+  "loyaltyFootnote": "Rewards are earned on paid visits and used at the salon.",
+  "membershipsTitle": "Memberships",
+  "membershipActive": "Active",
+  "membershipPaused": "Paused",
+  "membershipCancelled": "Cancelled",
+  "membershipExpired": "Expired",
+  "membershipPausedUntil": "Paused until {date}",
+  "membershipEndsOn": "Ends {date}",
+  "membershipRenewsOn": "Renews {date}",
+  "membershipUsedOf": "{used} of {of} used",
+  "@loyaltyPunchesOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "@loyaltyVisitsToGo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@loyaltyPoints": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@loyaltyPointsWorth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@membershipPausedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@membershipEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@membershipRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@membershipUsedOf": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  }
 }

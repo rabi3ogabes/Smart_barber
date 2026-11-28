@@ -7,6 +7,7 @@ import 'package:smartbarber_customer/features/auth/otp_screen.dart';
 import 'package:smartbarber_customer/features/auth/phone_screen.dart';
 import 'package:smartbarber_customer/features/booking/booking_stepper_screen.dart';
 import 'package:smartbarber_customer/features/home/home_screen.dart';
+import 'package:smartbarber_customer/features/loyalty/loyalty_screen.dart';
 import 'package:smartbarber_customer/features/onboarding/language_screen.dart';
 import 'package:smartbarber_customer/features/profile/notification_settings_screen.dart';
 import 'package:smartbarber_customer/features/profile/profile_screen.dart';
@@ -106,7 +107,11 @@ class RescheduleRoute extends GoRouteData with $RescheduleRoute {
 
 @TypedStatefulShellRoute<CustomerShellRoute>(
   branches: [
-    TypedStatefulShellBranch<HomeBranch>(routes: [TypedGoRoute<HomeRoute>(path: '/home')]),
+    TypedStatefulShellBranch<HomeBranch>(
+      routes: [
+        TypedGoRoute<HomeRoute>(path: '/home', routes: [TypedGoRoute<LoyaltyRoute>(path: 'rewards')]),
+      ],
+    ),
     TypedStatefulShellBranch<BookBranch>(routes: [TypedGoRoute<BookRoute>(path: '/book')]),
     TypedStatefulShellBranch<AiStudioBranch>(routes: [TypedGoRoute<AiStudioRoute>(path: '/ai-studio')]),
     TypedStatefulShellBranch<AppointmentsBranch>(routes: [TypedGoRoute<AppointmentsRoute>(path: '/appointments')]),
@@ -153,6 +158,14 @@ class HomeRoute extends GoRouteData with $HomeRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const HomeScreen();
+}
+
+/// "My rewards": loyalty card and memberships for the current salon.
+class LoyaltyRoute extends GoRouteData with $LoyaltyRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const LoyaltyScreen();
 }
 
 class BookRoute extends GoRouteData with $BookRoute {

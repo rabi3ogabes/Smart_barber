@@ -29,10 +29,14 @@ final class PosMembershipController
     {
         $user = $this->editor($request, $order);
 
+        // Plans the customer could buy now: on sale here, and not one they already hold.
+        $held = $order->customer_id === null ? collect() : CustomerMembership::query()->where('customer_id', $order->customer_id)
+            ->whereIn('status', [CustomerMembership::ACTIVE, CustomerMembership::PAUSED])->pluck('plan_id');
+
         return ApiResponse::success([
             'memberships' => $order->customer_id === null ? [] : MembershipSummary::forCustomer($order->customer_id),
             'plans' => PosAccess::allows($user, 'membership.sell', $order->branch_id)
-                ? MembershipPlan::query()->where('is_active', true)->orderBy('price')->get()->filter(fn (MembershipPlan $p) => $p->appliesAt($order->branch_id))
+                ? MembershipPlan::query()->where('is_active', true)->whereNotIn('id', $held)->orderBy('price')->get()->filter(fn (MembershipPlan $p) => $p->appliesAt($order->branch_id))
                     ->map(fn (MembershipPlan $p) => ['id' => $p->public_id, 'name' => $p->getTranslations('name'), 'period' => $p->period, 'price' => $p->priceIn($order->currency)])->values()->all()
                 : [],
         ]);

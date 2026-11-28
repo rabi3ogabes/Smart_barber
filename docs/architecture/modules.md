@@ -156,18 +156,18 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Listens:** `BookingCompleted` (opens a pending history capture for the barber).
 **Depends on:** Booking, Catalog, Customer, Staff.
 
-### Loyalty (L6)
-**Responsibility:** programs, the ledger, cached accounts, rewards, expiry, and a PriceAdjuster for redemptions.
-**Public actions:** `EarnForPayment`, `RedeemPoints`, `RedeemReward`, `AdjustBalance`, `ExpirePoints` (scheduled).
-**Listens:** `PaymentSucceeded` → earn; `PaymentRefunded` → reverse.
-**Emits:** `LoyaltyRewardReady`, `LoyaltyPointsExpiring`.
+### Loyalty (L6) — as built in Phase 7 (ADR-012)
+**Responsibility:** programs (punch card, points), the append-only ledger and cached accounts, rewards, FIFO expiry, and a read-only `PriceAdjuster` that shows a ready reward in booking quotes.
+**Public actions:** `EarnForOrder`, `ReverseForRefund`, `RedeemAtPos::points / ::reward`, `ReleaseRedemption`, `AdjustBalance`, `SaveProgram`, `ExpireLoyalty` (scheduled `loyalty:expire`).
+**Listens:** `PaymentSucceeded` and `PosOrderCompleted` → earn (idempotent); `PosOrderRefunded` → reverse; `PosDiscountRemoved`, `PosOrderVoided` → give back; `PosOrderOpened` → apply the quoted reward.
+**Emits:** `LoyaltyRewardReady` (`LoyaltyPointsExpiring` arrives with notifications, Phase 11).
 **Depends on:** Pos, Payment, Catalog, Customer.
 
-### Membership (L6)
-**Responsibility:** plans, customer memberships, the usage ledger, renewals, pause and cancel, and a PriceAdjuster that covers included services inside the booking and POS transaction.
-**Public actions:** `SellMembership`, `RenewMembership` (scheduled), `PauseMembership`, `ResumeMembership`, `CancelMembership`, `RecordUsage`, `ReverseUsage`.
-**Listens:** `PaymentSucceeded` (activate or renew), `PosOrderRefunded` (reverse usage).
-**Emits:** `MembershipActivated`, `MembershipRenewed`, `MembershipExpiring`, `MembershipRenewalFailed`.
+### Membership (L6) — as built in Phase 7 (ADR-012)
+**Responsibility:** plans, customer memberships, the usage ledger, term charges, pause and cancel, renewals, and a read-only `PriceAdjuster` that shows cover in booking quotes. Usage is checked and recorded at checkout, inside the POS transaction.
+**Public actions:** `SavePlan`, `SellAtPos::plan / ::renewal`, `FulfilMembershipSale`, `ApplyMembership`, `ReleaseUsage`, `ManageMembership::pause / ::resume / ::cancel`, `RunRenewals` (scheduled `memberships:run`), job `ChargeRenewal`.
+**Listens:** `PosOrderCompleting` (sync, in the checkout transaction: start or renew); `PosDiscountRemoved`, `PosOrderVoided`, `PosOrderRefunded` (give uses back; a refunded membership line ends it); `PosOrderOpened` (apply cover); `PaymentSucceeded` / `PaymentFailed` (recurring renewal charges).
+**Emits:** none yet; `MembershipRenewed`, `MembershipExpiring` and `MembershipRenewalFailed` arrive with notifications (Phase 11).
 **Depends on:** Pos, Payment, Catalog, Customer.
 
 ### Commission (L6)

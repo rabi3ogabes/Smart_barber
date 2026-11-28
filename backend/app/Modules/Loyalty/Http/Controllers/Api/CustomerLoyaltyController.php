@@ -30,7 +30,9 @@ final class CustomerLoyaltyController
         if (! $account instanceof CustomerAccount) {
             throw new AppException(ErrorCode::Unauthenticated);
         }
-        $salon = Salon::query()->where('public_id', (string) $request->query('salon'))->first() ?? throw new AppException(ErrorCode::NotFound);
+        $key = (string) $request->query('salon');
+        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))->where('status', Salon::STATUS_ACTIVE)->first()
+            ?? throw new AppException(ErrorCode::NotFound);
 
         return Tenancy::runAs($salon, function () use ($salon, $account) {
             $customer = Customer::query()->where('customer_account_id', $account->id)->first();

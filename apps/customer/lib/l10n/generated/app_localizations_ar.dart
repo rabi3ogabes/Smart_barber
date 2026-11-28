@@ -295,13 +295,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get keepBooking => 'إبقاء الموعد';
 
   @override
-  String get loyaltySoonBody =>
-      'اكسب مكافآت مع كل زيارة. قريبًا في هذا الصالون.';
-
-  @override
-  String get loyaltySoonTitle => 'المكافآت';
-
-  @override
   String get nameLabel => 'اسمك';
 
   @override
@@ -625,4 +618,110 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cannotOpenLink => 'تعذّر فتح هذا على هاتفك.';
+
+  @override
+  String get loyaltyTitle => 'مكافآتي';
+
+  @override
+  String get loyaltyHomeBody =>
+      'بطاقة الأختام والنقاط والعضوية في هذا الصالون.';
+
+  @override
+  String get loyaltyEmptyTitle => 'لا توجد مكافآت بعد';
+
+  @override
+  String get loyaltyEmptyBody =>
+      'لم يبدأ هذا الصالون برنامج ولاء بعد. تفقّد لاحقاً.';
+
+  @override
+  String get loyaltyRewardReady => 'المكافأة جاهزة';
+
+  @override
+  String get loyaltyRewardReadyBody =>
+      'مكافأتك جاهزة. اطلبها عند الدفع في زيارتك القادمة.';
+
+  @override
+  String loyaltyPunchesOf(String n, String of) {
+    return '$n / $of';
+  }
+
+  @override
+  String loyaltyVisitsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count زيارة متبقية للمكافأة',
+      few: '$count زيارات متبقية للمكافأة',
+      two: 'زيارتان متبقيتان للمكافأة',
+      one: 'زيارة واحدة متبقية للمكافأة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loyaltyPoints(String n) {
+    return '$n نقطة';
+  }
+
+  @override
+  String loyaltyPointsWorth(String amount) {
+    return 'بقيمة $amount';
+  }
+
+  @override
+  String get loyaltyHistory => 'السجل';
+
+  @override
+  String get loyaltyEntryEarn => 'مكتسبة';
+
+  @override
+  String get loyaltyEntryRedeem => 'مستخدمة';
+
+  @override
+  String get loyaltyEntryExpire => 'منتهية';
+
+  @override
+  String get loyaltyEntryReverse => 'مستردة';
+
+  @override
+  String get loyaltyEntryAdjust => 'تعديل';
+
+  @override
+  String get loyaltyFootnote =>
+      'تُكتسب المكافآت من الزيارات المدفوعة وتُستخدم في الصالون.';
+
+  @override
+  String get membershipsTitle => 'العضويات';
+
+  @override
+  String get membershipActive => 'فعّالة';
+
+  @override
+  String get membershipPaused => 'موقوفة مؤقتاً';
+
+  @override
+  String get membershipCancelled => 'ملغاة';
+
+  @override
+  String get membershipExpired => 'منتهية';
+
+  @override
+  String membershipPausedUntil(String date) {
+    return 'موقوفة حتى $date';
+  }
+
+  @override
+  String membershipEndsOn(String date) {
+    return 'تنتهي في $date';
+  }
+
+  @override
+  String membershipRenewsOn(String date) {
+    return 'تتجدد في $date';
+  }
+
+  @override
+  String membershipUsedOf(int used, int of) {
+    return 'استُخدم $used من $of';
+  }
 }

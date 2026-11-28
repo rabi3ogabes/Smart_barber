@@ -158,7 +158,15 @@ const redeemPoints = (): void => {
             </div>
 
             <div v-if="draft && plans.length > 0 && !hasMembershipLine" class="flex items-end gap-2">
-                <SbSelect v-model="plan" compact :label="t('ui.pos.perks.sell_plan')" :options="plans.map((p) => ({ value: p.id, label: `${tr(p.name)} · ${p.price.formatted}` }))" />
+                <div class="min-w-0 flex-1">
+                    <SbSelect
+                        v-model="plan"
+                        compact
+                        :label="t('ui.pos.perks.sell_plan')"
+                        :placeholder="t('ui.pos.perks.choose_plan')"
+                        :options="plans.map((p) => ({ value: p.id, label: `${tr(p.name)} · ${p.price.formatted}` }))"
+                    />
+                </div>
                 <SbButton size="sm" variant="secondary" :disabled="!plan" :loading="busy" @click="send('membership/sell', { plan }, 'ui.pos.perks.plan_added')">{{ t('ui.pos.perks.add') }}</SbButton>
             </div>
             <p v-if="programs.length === 0 && memberships.length === 0 && plans.length === 0" class="text-caption text-text-secondary">{{ t('ui.pos.perks.none') }}</p>

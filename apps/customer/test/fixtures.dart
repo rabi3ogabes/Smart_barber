@@ -215,3 +215,60 @@ Future<Widget> appWith(FakeApi api, {Locale locale = const Locale('ar'), bool sa
 
 /// The router of the app under test.
 GoRouter routerOf(WidgetTester tester) => ProviderScope.containerOf(tester.element(find.byType(MaterialApp))).read(routerProvider);
+
+/// GET /customer/loyalty: a 4/5 punch card and a points balance.
+Map<String, Object?> loyaltyJson({int punches = 4, bool rewardReady = false}) => {
+  'enabled': true,
+  'programs': [
+    {
+      'id': '01LOYALTYPUNCHCARD00000000',
+      'type': 'punch_card',
+      'name': {'ar': 'اشترِ 5 واحصل على 1', 'en': 'Buy 5, get 1 free'},
+      'punches': punches,
+      'required': 5,
+      'rules': <String, Object?>{},
+      'rewards': rewardReady ? [{'id': '01LOYALTYREWARD00000000000', 'expires_at': '2027-01-15T00:00:00Z'}] : <Object?>[],
+      'reward_ready': rewardReady,
+      'history': [
+        {'id': 2, 'type': 'earn', 'points': 0, 'punches': 1, 'reason': null, 'source': 'pos_order', 'at': '2026-11-20T09:00:00Z'},
+        {'id': 1, 'type': 'earn', 'points': 0, 'punches': 1, 'reason': null, 'source': 'pos_order', 'at': '2026-11-02T09:00:00Z'},
+      ],
+    },
+    {
+      'id': '01LOYALTYPOINTS00000000000',
+      'type': 'points',
+      'name': {'ar': 'نقاط', 'en': 'Points'},
+      'points': 240,
+      'points_value': {'amount': 2400, 'currency': 'QAR', 'formatted': 'QAR 24.00'},
+      'can_redeem': true,
+      'rules': <String, Object?>{},
+      'history': [
+        {'id': 3, 'type': 'earn', 'points': 60, 'punches': 0, 'reason': null, 'source': 'pos_order', 'at': '2026-11-20T09:00:00Z'},
+      ],
+    },
+  ],
+};
+
+/// GET /customer/memberships: one active monthly membership.
+final Map<String, Object?> membershipsJson = {
+  'enabled': true,
+  'memberships': [
+    {
+      'id': '01MEMBERSHIP00000000000000',
+      'plan': {'id': '01PLAN00000000000000000000', 'name': {'ar': 'عضوية شهرية', 'en': 'Gentleman monthly'}, 'period': 'monthly'},
+      'status': 'active',
+      'starts_on': '2026-11-10',
+      'period_starts_on': '2026-11-10',
+      'ends_on': '2026-12-09',
+      'renew_at': '2026-12-10',
+      'auto_renew': true,
+      'cancelling': false,
+      'paused_until': null,
+      'uses_today': 0,
+      'max_uses_per_day': 1,
+      'services': [
+        {'name': {'ar': 'قص', 'en': 'Haircut'}, 'unlimited': false, 'allowance': 2, 'used': 1},
+      ],
+    },
+  ],
+};

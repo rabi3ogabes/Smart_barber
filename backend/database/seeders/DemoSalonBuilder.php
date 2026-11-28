@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Core\Authorization\PermissionCatalog;
 use App\Core\Exceptions\AppException;
+use App\Core\Features\Feature;
 use App\Core\Identity\Models\User;
 use App\Core\Tenancy\Actions\AddMember;
 use App\Core\Tenancy\Actions\CreateSalon;
@@ -27,6 +28,11 @@ use App\Modules\Customer\Actions\FindOrCreateCustomer;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Inventory\Models\Product;
 use App\Modules\Inventory\Models\ProductCategory;
+use App\Modules\Loyalty\Actions\AdjustBalance;
+use App\Modules\Loyalty\Actions\SaveProgram;
+use App\Modules\Loyalty\Models\LoyaltyProgram;
+use App\Modules\Membership\Actions\SavePlan;
+use App\Modules\Membership\Actions\SellAtPos;
 use App\Modules\Payment\Support\PaymentMethods;
 use App\Modules\Pos\Actions\AddOrderItem;
 use App\Modules\Pos\Actions\CashShifts;
@@ -34,7 +40,6 @@ use App\Modules\Pos\Actions\CompletePosOrder;
 use App\Modules\Pos\Actions\OpenOrder;
 use App\Modules\Pos\Actions\RefundOrderItems;
 use App\Modules\Pos\Enums\ItemType;
-use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Salon\Actions\SetOpeningHours;
 use App\Modules\Staff\Actions\SetWeeklySchedule;
 use App\Modules\Staff\Models\Barber;
@@ -82,6 +87,7 @@ final class DemoSalonBuilder
         $this->seedCatalog($salon, $branch, $barber);
         $this->seedBookings($salon, $branch);
         $this->seedReviews($salon, $branch);
+        $this->seedPerks($salon, $branch, $manager);
         $this->seedSales($salon, $branch, $manager);
 
         return $accounts;
@@ -235,10 +241,47 @@ final class DemoSalonBuilder
      * Products, an open cash shift and a few of today's sales through the real POS actions
      * (Phase 6), so the POS, invoices, shift and sales report have real numbers.
      */
+    /** Phase 7: loyalty (punch card + points) and a membership plan with one member, sold at the POS. */
+    private function seedPerks(Salon $salon, Branch $branch, User $owner): void
+    {
+        Feature::enable($salon, Feature::LOYALTY);
+        Feature::enable($salon, Feature::MEMBERSHIP);
+        Tenancy::runAs($salon, function () use ($salon, $branch, $owner): void {
+            if (LoyaltyProgram::query()->exists()) {
+                return;
+            }
+            PaymentMethods::for($salon);
+            $haircut = Service::query()->get()->first(fn (Service $s) => $s->getTranslation('name', 'en') === 'Haircut');
+            $customers = Customer::query()->orderBy('id')->get();
+            if ($haircut === null || $customers->count() < 4) {
+                return;
+            }
+            $card = app(SaveProgram::class)(null, [
+                'type' => LoyaltyProgram::PUNCH_CARD, 'name' => ['ar' => 'اشترِ 5 واحصل على 1 مجاناً', 'en' => 'Buy 5, get 1 free'], 'is_active' => true,
+                'rules' => ['required_count' => 5, 'eligible_service_ids' => [$haircut->id], 'reward_type' => 'free_service', 'reward_service_id' => $haircut->id, 'min_spend_amount' => 0, 'expiry_days' => 90],
+            ]);
+            app(SaveProgram::class)(null, [
+                'type' => LoyaltyProgram::POINTS, 'name' => ['ar' => 'نقاط النخبة', 'en' => 'Elite points'], 'is_active' => true,
+                'rules' => ['earn_per_unit' => 1, 'point_value' => 10, 'min_redeem' => 100, 'expiry_days' => 365],
+            ]);
+            app(AdjustBalance::class)($card, $customers[0], $owner, 0, 4, 'Stamps carried over from the paper card');
+
+            $plan = app(SavePlan::class)(null, [
+                'name' => ['ar' => 'عضوية الجنتلمان الشهرية', 'en' => 'Gentleman monthly'],
+                'description' => ['ar' => 'قصّتان شهرياً وخصم 10٪ على كل ما سواهما.', 'en' => 'Two haircuts a month and 10% off everything else.'],
+                'price' => 25000, 'period' => 'monthly', 'extras_discount_bp' => 1000, 'max_uses_per_day' => 1, 'max_pauses_per_term' => 1, 'max_pause_days' => 14,
+                'is_active' => true, 'services' => [['service_id' => $haircut->id, 'quantity' => 2, 'fair_use_cap' => null]],
+            ]);
+            $order = app(OpenOrder::class)($branch, $owner, $customers[3]);
+            app(SellAtPos::class)->plan($order, $plan);
+            app(CompletePosOrder::class)($order->refresh(), $owner, [['method' => 'card', 'amount' => $order->refresh()->total_amount]]);
+        });
+    }
+
     private function seedSales(Salon $salon, Branch $branch, User $owner): void
     {
         Tenancy::runAs($salon, function () use ($salon, $branch, $owner): void {
-            if (PosOrder::query()->exists()) {
+            if (Product::query()->exists()) {
                 return;
             }
             PaymentMethods::for($salon);
