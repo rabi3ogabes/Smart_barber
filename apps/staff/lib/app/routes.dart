@@ -3,10 +3,16 @@ import 'package:go_router/go_router.dart';
 import 'package:smartbarber_staff/features/auth/login_screen.dart';
 import 'package:smartbarber_staff/features/auth/salon_picker_screen.dart';
 import 'package:smartbarber_staff/features/auth/two_factor_screen.dart';
+import 'package:smartbarber_staff/features/booking/booking_screen.dart';
+import 'package:smartbarber_staff/features/booking/sale_screen.dart';
+import 'package:smartbarber_staff/features/customers/customer_card_screen.dart';
+import 'package:smartbarber_staff/features/customers/customers_screen.dart';
 import 'package:smartbarber_staff/features/me/me_screen.dart';
+import 'package:smartbarber_staff/features/schedule/schedule_screen.dart';
 import 'package:smartbarber_staff/features/shell/placeholder_tabs.dart';
 import 'package:smartbarber_staff/features/shell/staff_shell.dart';
 import 'package:smartbarber_staff/features/splash/splash_screen.dart';
+import 'package:smartbarber_staff/features/today/today_screen.dart';
 
 part 'routes.g.dart';
 
@@ -45,11 +51,29 @@ class SalonPickerRoute extends GoRouteData with $SalonPickerRoute {
 
 @TypedStatefulShellRoute<StaffShellRoute>(
   branches: [
-    TypedStatefulShellBranch<TodayBranch>(routes: [TypedGoRoute<TodayRoute>(path: '/today')]),
+    TypedStatefulShellBranch<TodayBranch>(
+      routes: [
+        TypedGoRoute<TodayRoute>(
+          path: '/today',
+          routes: [
+            TypedGoRoute<BookingRoute>(path: 'booking/:id', routes: [TypedGoRoute<SaleRoute>(path: 'sale')]),
+            TypedGoRoute<TodayCustomerRoute>(path: 'customer/:id'),
+          ],
+        ),
+      ],
+    ),
     TypedStatefulShellBranch<QueueBranch>(routes: [TypedGoRoute<QueueRoute>(path: '/queue')]),
-    TypedStatefulShellBranch<CustomersBranch>(routes: [TypedGoRoute<CustomersRoute>(path: '/customers')]),
+    TypedStatefulShellBranch<CustomersBranch>(
+      routes: [
+        TypedGoRoute<CustomersRoute>(path: '/customers', routes: [TypedGoRoute<CustomerCardRoute>(path: ':id')]),
+      ],
+    ),
     TypedStatefulShellBranch<PosBranch>(routes: [TypedGoRoute<PosRoute>(path: '/pos')]),
-    TypedStatefulShellBranch<MeBranch>(routes: [TypedGoRoute<MeRoute>(path: '/me')]),
+    TypedStatefulShellBranch<MeBranch>(
+      routes: [
+        TypedGoRoute<MeRoute>(path: '/me', routes: [TypedGoRoute<ScheduleRoute>(path: 'schedule'), TypedGoRoute<TimeOffRoute>(path: 'time-off')]),
+      ],
+    ),
   ],
 )
 class StaffShellRoute extends StatefulShellRouteData {
@@ -87,7 +111,7 @@ class TodayRoute extends GoRouteData with $TodayRoute {
   const new();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const TodayTab();
+  Widget build(BuildContext context, GoRouterState state) => const TodayScreen();
 }
 
 class QueueRoute extends GoRouteData with $QueueRoute {
@@ -101,7 +125,7 @@ class CustomersRoute extends GoRouteData with $CustomersRoute {
   const new();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const CustomersTab();
+  Widget build(BuildContext context, GoRouterState state) => const CustomersScreen();
 }
 
 class PosRoute extends GoRouteData with $PosRoute {
@@ -116,4 +140,54 @@ class MeRoute extends GoRouteData with $MeRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const MeScreen();
+}
+
+class BookingRoute extends GoRouteData with $BookingRoute {
+  const new({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BookingScreen(id: id);
+}
+
+class SaleRoute extends GoRouteData with $SaleRoute {
+  const new({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => SaleScreen(booking: id);
+}
+
+class TodayCustomerRoute extends GoRouteData with $TodayCustomerRoute {
+  const new({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => CustomerCardScreen(id: id);
+}
+
+class CustomerCardRoute extends GoRouteData with $CustomerCardRoute {
+  const new({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => CustomerCardScreen(id: id);
+}
+
+class ScheduleRoute extends GoRouteData with $ScheduleRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const ScheduleScreen();
+}
+
+class TimeOffRoute extends GoRouteData with $TimeOffRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const TimeOffScreen();
 }

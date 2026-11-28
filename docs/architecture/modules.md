@@ -150,11 +150,11 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 - **Listener:** `CompleteWhenPaidOnline` (on `PaymentSucceeded`).
 - **Events:** `PosOrderCompleted`, `PosOrderRefunded`. `InvoiceIssued` is not emitted yet; nothing listens until Notification (Phase 11).
 
-### HairHistory (L5)
-**Responsibility:** haircut style catalog, hair history records, photo consent, favourites, the "Same as last time" draft.
-**Public actions:** `RecordHairHistory`, `GrantPhotoConsent`, `RevokePhotoConsent`, `BuildSameAsLastTimeDraft`.
-**Listens:** `BookingCompleted` (opens a pending history capture for the barber).
-**Depends on:** Booking, Catalog, Customer, Staff.
+### HairHistory (L5) — as built in Phase 8 (ADR-013)
+**Responsibility:** haircut styles (salon + platform defaults via `BelongsToSalonOrPlatform`), one visit record per booking, consented private photos, the append-only photo-consent ledger per salon, favourite styles, the staff customer card and "Same as last time" (with suggested slots).
+**Public actions:** `RecordHairHistory`, `AddHistoryPhoto`, `RecordPhotoConsent` (a revoke purges photos via the queued `PurgeCustomerPhotos`), `ToggleFavouriteStyle`, `SameAsLastTime`; support `HairAccess`, `CustomerCard`, `HistoryPresenter`.
+**Listens:** nothing — the barber records the visit from the staff app after completing it (the capture sheet opens on "Complete").
+**Depends on:** Booking (`LastVisit`, availability), Catalog, Customer, Staff, Core (`StorageService`).
 
 ### Loyalty (L6) — as built in Phase 7 (ADR-012)
 **Responsibility:** programs (punch card, points), the append-only ledger and cached accounts, rewards, FIFO expiry, and a read-only `PriceAdjuster` that shows a ready reward in booking quotes.

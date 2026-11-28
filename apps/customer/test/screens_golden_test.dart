@@ -16,7 +16,12 @@ void main() {
       ..json('GET /customer/bookings/$bookingId', bookingJson(status: 'completed', canChange: false, canReview: true))
       ..json('GET /customer/me/notification-preferences', {'booking_updates': true, 'reminders': true, 'offers': false})
       ..json('GET /customer/loyalty', loyaltyJson())
-      ..json('GET /customer/memberships', membershipsJson);
+      ..json('GET /customer/memberships', membershipsJson)
+      ..json('GET /customer/hair-history', hairHistoryJson)
+      ..json('GET /customer/hair-history/01HAIRREC00000000000000000', hairHistoryJson.first)
+      ..json('GET /customer/same-as-last-time', sameAsLastTimeJson)
+      ..json('GET /customer/photo-consent', {'granted': true, 'policy_version': '2026-11'})
+      ..json('GET /customer/haircut-styles', <Object?>[]);
     await tester.pumpWidget(await appWith(api, locale: locale, salonChosen: salonChosen));
     await tester.pumpAndSettle();
     if (location != null) {
@@ -33,5 +38,7 @@ void main() {
   testWidgets('booking detail ar', (t) => capture(t, 'booking_detail_ar', locale: const Locale('ar'), location: '/booking/$bookingId'));
   testWidgets('rewards en', (t) => capture(t, 'rewards_en', locale: const Locale('en'), location: '/home/rewards'));
   testWidgets('rewards ar', (t) => capture(t, 'rewards_ar', locale: const Locale('ar'), location: '/home/rewards'));
+  testWidgets('visit detail en', (t) => capture(t, 'hair_record_en', locale: const Locale('en'), location: '/appointments/style/01HAIRREC00000000000000000'));
+  testWidgets('visit detail ar', (t) => capture(t, 'hair_record_ar', locale: const Locale('ar'), location: '/appointments/style/01HAIRREC00000000000000000'));
   testWidgets('profile en', (t) => capture(t, 'profile_en', locale: const Locale('en'), location: '/profile'));
 }

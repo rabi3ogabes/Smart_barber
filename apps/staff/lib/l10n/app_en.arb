@@ -26,12 +26,8 @@
   "tabCustomers": "Customers",
   "tabPos": "POS",
   "tabMe": "Me",
-  "todaySoonTitle": "Your chair, live",
-  "todaySoonBody": "Today’s bookings, the next customer and your takings will appear here.",
   "queueSoonTitle": "Walk-in queue",
   "queueSoonBody": "Call the next customer and see live wait times.",
-  "customersSoonTitle": "Customer cards",
-  "customersSoonBody": "Visit history, favourite styles and notes for every client.",
   "posSoonTitle": "Checkout",
   "posSoonBody": "Take payments and tips right from your phone.",
   "meTitle": "Me",
@@ -48,5 +44,231 @@
   "roleMarketingManager": "Marketing manager",
   "roleInventoryManager": "Inventory manager",
   "signOutConfirmTitle": "Sign out?",
-  "signOutConfirmBody": "You’ll need your password to sign in again."
+  "signOutConfirmBody": "You’ll need your password to sign in again.",
+  "actionArrived": "Customer arrived",
+  "actionStart": "Start service",
+  "actionComplete": "Complete",
+  "addService": "Add a service or add-on",
+  "addServiceTitle": "Add to this visit",
+  "addedToSale": "Added. Total now {total}",
+  "askPhotoConsent": "Customer agrees to photos",
+  "backToToday": "Back to today",
+  "beardStyle": "Beard",
+  "bookingTitle": "Booking",
+  "cancelRequest": "Cancel request",
+  "consentAgreed": "They agree",
+  "consentBody": "Ask {name}: may we keep photos of their cut here, privately, to repeat it next time? They can withdraw this any time in their app.",
+  "consentTitle": "Photo consent",
+  "customerCardTitle": "Customer",
+  "customerNote": "Customer note: {note}",
+  "customersHintTitle": "Find a customer",
+  "customersHintBody": "Search by name or phone to open their card and history.",
+  "decrease": "Less",
+  "increase": "More",
+  "discount": "Discount",
+  "favouriteStyles": "Favourite styles",
+  "fromDate": "From",
+  "toDate": "To",
+  "guardNumbers": "Guard numbers",
+  "guardSides": "Sides",
+  "guardTop": "Top",
+  "guardBack": "Back",
+  "hairStyle": "Hair",
+  "inTheChair": "In the chair",
+  "nextUp": "Next up",
+  "timelineToday": "Today’s timeline",
+  "lastStyle": "Last style",
+  "lastVisitOn": "Last visit {date}: {services}",
+  "loyalty": "Loyalty",
+  "minutes": "{count} min",
+  "mySchedule": "My schedule",
+  "myTakingsToday": "My takings today",
+  "noBookingsToday": "No bookings today",
+  "noBookingsTodayBody": "New bookings appear here as they come in.",
+  "noCustomersFound": "No customers found",
+  "noHistoryYet": "No visits recorded yet.",
+  "noPhotoConsent": "No photo consent at this salon yet.",
+  "noShifts": "No working hours",
+  "noShiftsBody": "Your manager hasn’t set your hours for the next two weeks.",
+  "noShowsCount": "{count} no-shows",
+  "noTimeOff": "No time-off requests",
+  "noTimeOffBody": "Request days off here; your manager approves them.",
+  "noteForCustomer": "Note for the customer",
+  "noteForCustomerHint": "Shown in their app, e.g. styling tips.",
+  "privateNote": "Private note",
+  "privateNoteHint": "Staff only. Never shown to the customer.",
+  "notesLabel": "Notes: {notes}",
+  "owes": "Owes {amount}",
+  "photoAngle": "Photo: {angle}",
+  "photosAllowed": "Photos allowed",
+  "photosNotAllowed": "No photos",
+  "pickValidDates": "Choose a start and an end date.",
+  "pointsCount": "{count} pts",
+  "prefersBarber": "Prefers {name}",
+  "privateNoteLine": "Private: {note}",
+  "productsHint": "Comma-separated, e.g. matte wax",
+  "productsLine": "Products: {products}",
+  "productsUsed": "Products used",
+  "reasonOptional": "Reason (optional)",
+  "recordStyle": "Record the style",
+  "requestTimeOff": "Request time off",
+  "rewardReady": "Reward ready",
+  "salePaid": "Paid. Thank you!",
+  "saleReadyForYou": "Ready to take payment at the till.",
+  "saleSentToReception": "Sent to reception — the customer pays at the till.",
+  "saleTitle": "Sale",
+  "saveAndContinue": "Save and continue",
+  "searchCustomers": "Search",
+  "searchCustomersHint": "Name or phone",
+  "sendRequest": "Send request",
+  "servicesCount": "{count, plural, =1{1 service} other{{count} services}}",
+  "statusPending": "Pending",
+  "statusConfirmed": "Confirmed",
+  "statusArrived": "Arrived",
+  "statusInService": "In service",
+  "statusCompleted": "Completed",
+  "statusCancelled": "Cancelled",
+  "statusNoShow": "No-show",
+  "stylesUnavailable": "Styles couldn’t load. Pull to retry.",
+  "takePhoto": "Take a photo",
+  "takeAnotherPhoto": "Take another photo ({count} saved)",
+  "takingsUnavailable": "Takings couldn’t load right now.",
+  "timeOff": "Time off",
+  "timeOffAnnual": "Annual",
+  "timeOffSick": "Sick",
+  "timeOffPersonal": "Personal",
+  "timeOffOther": "Other",
+  "timeOffApproved": "Approved",
+  "timeOffRejected": "Rejected",
+  "timeOffCancelled": "Cancelled",
+  "timeOffPending": "Pending",
+  "tipsAmount": "Tips {amount}",
+  "toTheTill": "To the till",
+  "total": "Total",
+  "visitHistory": "Visit history",
+  "visitsCount": "{count, plural, =0{New customer} =1{1 visit} other{{count} visits}}",
+  "walkIn": "Walk-in",
+  "captureTitle": "What did you do?",
+  "@addedToSale": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@consentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@customerNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastVisitOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@noShowsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notesLabel": {
+    "placeholders": {
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "@owes": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@photoAngle": {
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      }
+    }
+  },
+  "@pointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@prefersBarber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@privateNoteLine": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "@productsLine": {
+    "placeholders": {
+      "products": {
+        "type": "String"
+      }
+    }
+  },
+  "@servicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@takeAnotherPhoto": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tipsAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@visitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

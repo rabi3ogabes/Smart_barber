@@ -91,24 +91,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMe => 'Me';
 
   @override
-  String get todaySoonTitle => 'Your chair, live';
-
-  @override
-  String get todaySoonBody =>
-      'Today’s bookings, the next customer and your takings will appear here.';
-
-  @override
   String get queueSoonTitle => 'Walk-in queue';
 
   @override
   String get queueSoonBody => 'Call the next customer and see live wait times.';
-
-  @override
-  String get customersSoonTitle => 'Customer cards';
-
-  @override
-  String get customersSoonBody =>
-      'Visit history, favourite styles and notes for every client.';
 
   @override
   String get posSoonTitle => 'Checkout';
@@ -161,4 +147,367 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signOutConfirmBody =>
       'You’ll need your password to sign in again.';
+
+  @override
+  String get actionArrived => 'Customer arrived';
+
+  @override
+  String get actionStart => 'Start service';
+
+  @override
+  String get actionComplete => 'Complete';
+
+  @override
+  String get addService => 'Add a service or add-on';
+
+  @override
+  String get addServiceTitle => 'Add to this visit';
+
+  @override
+  String addedToSale(String total) {
+    return 'Added. Total now $total';
+  }
+
+  @override
+  String get askPhotoConsent => 'Customer agrees to photos';
+
+  @override
+  String get backToToday => 'Back to today';
+
+  @override
+  String get beardStyle => 'Beard';
+
+  @override
+  String get bookingTitle => 'Booking';
+
+  @override
+  String get cancelRequest => 'Cancel request';
+
+  @override
+  String get consentAgreed => 'They agree';
+
+  @override
+  String consentBody(String name) {
+    return 'Ask $name: may we keep photos of their cut here, privately, to repeat it next time? They can withdraw this any time in their app.';
+  }
+
+  @override
+  String get consentTitle => 'Photo consent';
+
+  @override
+  String get customerCardTitle => 'Customer';
+
+  @override
+  String customerNote(String note) {
+    return 'Customer note: $note';
+  }
+
+  @override
+  String get customersHintTitle => 'Find a customer';
+
+  @override
+  String get customersHintBody =>
+      'Search by name or phone to open their card and history.';
+
+  @override
+  String get decrease => 'Less';
+
+  @override
+  String get increase => 'More';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get favouriteStyles => 'Favourite styles';
+
+  @override
+  String get fromDate => 'From';
+
+  @override
+  String get toDate => 'To';
+
+  @override
+  String get guardNumbers => 'Guard numbers';
+
+  @override
+  String get guardSides => 'Sides';
+
+  @override
+  String get guardTop => 'Top';
+
+  @override
+  String get guardBack => 'Back';
+
+  @override
+  String get hairStyle => 'Hair';
+
+  @override
+  String get inTheChair => 'In the chair';
+
+  @override
+  String get nextUp => 'Next up';
+
+  @override
+  String get timelineToday => 'Today’s timeline';
+
+  @override
+  String get lastStyle => 'Last style';
+
+  @override
+  String lastVisitOn(String date, String services) {
+    return 'Last visit $date: $services';
+  }
+
+  @override
+  String get loyalty => 'Loyalty';
+
+  @override
+  String minutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get mySchedule => 'My schedule';
+
+  @override
+  String get myTakingsToday => 'My takings today';
+
+  @override
+  String get noBookingsToday => 'No bookings today';
+
+  @override
+  String get noBookingsTodayBody => 'New bookings appear here as they come in.';
+
+  @override
+  String get noCustomersFound => 'No customers found';
+
+  @override
+  String get noHistoryYet => 'No visits recorded yet.';
+
+  @override
+  String get noPhotoConsent => 'No photo consent at this salon yet.';
+
+  @override
+  String get noShifts => 'No working hours';
+
+  @override
+  String get noShiftsBody =>
+      'Your manager hasn’t set your hours for the next two weeks.';
+
+  @override
+  String noShowsCount(int count) {
+    return '$count no-shows';
+  }
+
+  @override
+  String get noTimeOff => 'No time-off requests';
+
+  @override
+  String get noTimeOffBody =>
+      'Request days off here; your manager approves them.';
+
+  @override
+  String get noteForCustomer => 'Note for the customer';
+
+  @override
+  String get noteForCustomerHint => 'Shown in their app, e.g. styling tips.';
+
+  @override
+  String get privateNote => 'Private note';
+
+  @override
+  String get privateNoteHint => 'Staff only. Never shown to the customer.';
+
+  @override
+  String notesLabel(String notes) {
+    return 'Notes: $notes';
+  }
+
+  @override
+  String owes(String amount) {
+    return 'Owes $amount';
+  }
+
+  @override
+  String photoAngle(String angle) {
+    return 'Photo: $angle';
+  }
+
+  @override
+  String get photosAllowed => 'Photos allowed';
+
+  @override
+  String get photosNotAllowed => 'No photos';
+
+  @override
+  String get pickValidDates => 'Choose a start and an end date.';
+
+  @override
+  String pointsCount(int count) {
+    return '$count pts';
+  }
+
+  @override
+  String prefersBarber(String name) {
+    return 'Prefers $name';
+  }
+
+  @override
+  String privateNoteLine(String note) {
+    return 'Private: $note';
+  }
+
+  @override
+  String get productsHint => 'Comma-separated, e.g. matte wax';
+
+  @override
+  String productsLine(String products) {
+    return 'Products: $products';
+  }
+
+  @override
+  String get productsUsed => 'Products used';
+
+  @override
+  String get reasonOptional => 'Reason (optional)';
+
+  @override
+  String get recordStyle => 'Record the style';
+
+  @override
+  String get requestTimeOff => 'Request time off';
+
+  @override
+  String get rewardReady => 'Reward ready';
+
+  @override
+  String get salePaid => 'Paid. Thank you!';
+
+  @override
+  String get saleReadyForYou => 'Ready to take payment at the till.';
+
+  @override
+  String get saleSentToReception =>
+      'Sent to reception — the customer pays at the till.';
+
+  @override
+  String get saleTitle => 'Sale';
+
+  @override
+  String get saveAndContinue => 'Save and continue';
+
+  @override
+  String get searchCustomers => 'Search';
+
+  @override
+  String get searchCustomersHint => 'Name or phone';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String servicesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services',
+      one: '1 service',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusConfirmed => 'Confirmed';
+
+  @override
+  String get statusArrived => 'Arrived';
+
+  @override
+  String get statusInService => 'In service';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusNoShow => 'No-show';
+
+  @override
+  String get stylesUnavailable => 'Styles couldn’t load. Pull to retry.';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String takeAnotherPhoto(int count) {
+    return 'Take another photo ($count saved)';
+  }
+
+  @override
+  String get takingsUnavailable => 'Takings couldn’t load right now.';
+
+  @override
+  String get timeOff => 'Time off';
+
+  @override
+  String get timeOffAnnual => 'Annual';
+
+  @override
+  String get timeOffSick => 'Sick';
+
+  @override
+  String get timeOffPersonal => 'Personal';
+
+  @override
+  String get timeOffOther => 'Other';
+
+  @override
+  String get timeOffApproved => 'Approved';
+
+  @override
+  String get timeOffRejected => 'Rejected';
+
+  @override
+  String get timeOffCancelled => 'Cancelled';
+
+  @override
+  String get timeOffPending => 'Pending';
+
+  @override
+  String tipsAmount(String amount) {
+    return 'Tips $amount';
+  }
+
+  @override
+  String get toTheTill => 'To the till';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get visitHistory => 'Visit history';
+
+  @override
+  String visitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visits',
+      one: '1 visit',
+      zero: 'New customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get walkIn => 'Walk-in';
+
+  @override
+  String get captureTitle => 'What did you do?';
 }

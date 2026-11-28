@@ -20,7 +20,7 @@ void main() {
 
         final overrides = [...await baseOverrides(locale: locale.languageCode), staffSessionProvider.overrideWith(SignedInStaffSession.new)];
         final router = GoRouter(
-          routes: [GoRoute(path: '/', builder: (_, _) => StaffShell(currentIndex: 0, onSelect: (_) {}, child: const TodayTab()))],
+          routes: [GoRoute(path: '/', builder: (_, _) => StaffShell(currentIndex: 1, onSelect: (_) {}, child: const QueueTab()))],
         );
         await tester.pumpWidget(testApp(overrides: overrides, router: router, locale: locale, brightness: brightness));
         await tester.pumpAndSettle();

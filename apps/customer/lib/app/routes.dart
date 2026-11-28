@@ -6,6 +6,7 @@ import 'package:smartbarber_customer/features/appointments/reschedule_screen.dar
 import 'package:smartbarber_customer/features/auth/otp_screen.dart';
 import 'package:smartbarber_customer/features/auth/phone_screen.dart';
 import 'package:smartbarber_customer/features/booking/booking_stepper_screen.dart';
+import 'package:smartbarber_customer/features/history/hair_record_screen.dart';
 import 'package:smartbarber_customer/features/home/home_screen.dart';
 import 'package:smartbarber_customer/features/loyalty/loyalty_screen.dart';
 import 'package:smartbarber_customer/features/onboarding/language_screen.dart';
@@ -114,7 +115,11 @@ class RescheduleRoute extends GoRouteData with $RescheduleRoute {
     ),
     TypedStatefulShellBranch<BookBranch>(routes: [TypedGoRoute<BookRoute>(path: '/book')]),
     TypedStatefulShellBranch<AiStudioBranch>(routes: [TypedGoRoute<AiStudioRoute>(path: '/ai-studio')]),
-    TypedStatefulShellBranch<AppointmentsBranch>(routes: [TypedGoRoute<AppointmentsRoute>(path: '/appointments')]),
+    TypedStatefulShellBranch<AppointmentsBranch>(
+      routes: [
+        TypedGoRoute<AppointmentsRoute>(path: '/appointments', routes: [TypedGoRoute<HairRecordRoute>(path: 'style/:id')]),
+      ],
+    ),
     TypedStatefulShellBranch<ProfileBranch>(
       routes: [
         TypedGoRoute<ProfileRoute>(path: '/profile', routes: [TypedGoRoute<NotificationSettingsRoute>(path: 'notifications')]),
@@ -187,6 +192,16 @@ class AppointmentsRoute extends GoRouteData with $AppointmentsRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const AppointmentsScreen();
+}
+
+/// One haircut-history visit.
+class HairRecordRoute extends GoRouteData with $HairRecordRoute {
+  const new({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => HairRecordScreen(id: id);
 }
 
 class ProfileRoute extends GoRouteData with $ProfileRoute {

@@ -272,3 +272,52 @@ final Map<String, Object?> membershipsJson = {
     },
   ],
 };
+
+/// GET /customer/hair-history: one recorded visit with a photo.
+final List<Map<String, Object?>> hairHistoryJson = [
+  {
+    'id': '01HAIRREC00000000000000000',
+    'at': '2026-11-20T09:00:00Z',
+    'barber': {'id': barberAId, 'name': {'ar': 'يوسف', 'en': 'Yousef'}},
+    'hair_style': {'id': '01STYLELOWFADE000000000000', 'name': {'ar': 'تدريج منخفض', 'en': 'Low fade'}, 'kind': 'hair', 'category': 'fade'},
+    'beard_style': {'id': '01STYLESTUBBLE000000000000', 'name': {'ar': 'لحية خفيفة', 'en': 'Stubble'}, 'kind': 'beard', 'category': 'beard_trim'},
+    'guard_numbers': {'sides': 1, 'top': 4},
+    'length_notes': null,
+    'products_used': ['Matte wax'],
+    'notes_visible': 'Grow the top for two weeks, then we can texture it.',
+    'photos': <Object?>[],
+    'photo_count': 0,
+    'booking': bookingId,
+    'services': [{'ar': 'قص شعر', 'en': 'Haircut'}],
+    'price': {'amount': 6000, 'currency': 'QAR', 'formatted': 'QAR 60.00'},
+  },
+];
+
+/// GET /customer/same-as-last-time.
+final Map<String, Object?> sameAsLastTimeJson = {
+  'booking': bookingId,
+  'branch': branchId,
+  'timezone': 'Asia/Qatar',
+  'last_visit_at': '2026-11-20T09:00:00Z',
+  'barber': {'id': barberAId, 'name': {'ar': 'يوسف', 'en': 'Yousef'}},
+  'services': [haircutId],
+  'addons': <Object?>[],
+  'bundles': <Object?>[],
+  'names': [{'ar': 'قص شعر', 'en': 'Haircut'}],
+  'same_barber_available': true,
+  'hair_style': null,
+  'beard_style': null,
+  'suggested_slots': [
+    {'starts_at': '2026-12-01T11:00:00Z', 'date': '2026-12-01', 'time': '14:00', 'barbers': [barberAId]},
+    {'starts_at': '2026-12-01T12:00:00Z', 'date': '2026-12-01', 'time': '15:00', 'barbers': [barberAId]},
+  ],
+};
+
+FakeApi historyApi() => salonApi()
+  ..json('GET /customer/hair-history', hairHistoryJson)
+  ..json('GET /customer/hair-history/01HAIRREC00000000000000000', hairHistoryJson.first)
+  ..json('GET /customer/same-as-last-time', sameAsLastTimeJson)
+  ..json('GET /customer/photo-consent', {'granted': true, 'policy_version': '2026-11'})
+  ..json('GET /customer/haircut-styles', [
+    {'id': '01STYLELOWFADE000000000000', 'name': {'ar': 'تدريج منخفض', 'en': 'Low fade'}, 'kind': 'hair', 'category': 'fade', 'favourite': false},
+  ]);

@@ -25,10 +25,11 @@ final class BookingPresenter
      */
     public static function forStaff(Booking $b, User $viewer, bool $withHistory = false): array
     {
-        $b->loadMissing(['customer', 'barber', 'items']);
+        $b->loadMissing(['customer', 'barber', 'items', 'branch']);
         $canSeeContact = Access::scope($viewer, 'customer.contact.view') !== null;
 
         return self::base($b) + [
+            'branch' => $b->branch?->public_id,
             'customer' => $b->customer === null ? null : [
                 'id' => $b->customer->public_id,
                 'name' => $b->customer->name,

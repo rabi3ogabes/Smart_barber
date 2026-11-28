@@ -82,6 +82,7 @@ Future<List<Override>> baseOverrides({StaffAuthRepository? repo, String locale =
 
 Widget testApp({required List<Override> overrides, required GoRouter router, Locale locale = const Locale('ar'), Brightness brightness = Brightness.light}) =>
     ProviderScope(
+      retry: noProviderRetry,
       overrides: overrides,
       child: MaterialApp.router(
         routerConfig: router,
@@ -95,6 +96,7 @@ Widget testApp({required List<Override> overrides, required GoRouter router, Loc
 
 /// The real app router and redirects inside one provider scope.
 Widget routedApp({required List<Override> overrides, Locale locale = const Locale('ar')}) => ProviderScope(
+  retry: noProviderRetry,
   overrides: overrides,
   child: Consumer(
     builder: (context, ref, _) => MaterialApp.router(

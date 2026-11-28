@@ -8,9 +8,10 @@ import 'package:smartbarber_customer/app/routes.dart';
 import 'package:smartbarber_customer/features/appointments/appointments_providers.dart';
 import 'package:smartbarber_customer/features/common/async_view.dart';
 import 'package:smartbarber_customer/features/common/display.dart';
+import 'package:smartbarber_customer/features/history/history_tab.dart';
 import 'package:smartbarber_customer/l10n/generated/app_localizations.dart';
 
-/// Upcoming and past visits across every salon the customer uses.
+/// Upcoming and past visits across every salon the customer uses, and my haircut history here.
 class AppointmentsScreen extends StatelessWidget {
   const new({super.key});
 
@@ -18,13 +19,13 @@ class AppointmentsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.tabAppointments),
-          bottom: TabBar(tabs: [Tab(text: l.upcoming), Tab(text: l.past)]),
+          bottom: TabBar(tabs: [Tab(text: l.upcoming), Tab(text: l.past), Tab(text: l.styleHistory)]),
         ),
-        body: const TabBarView(children: [_BookingTab(upcoming: true), _BookingTab(upcoming: false)]),
+        body: const TabBarView(children: [_BookingTab(upcoming: true), _BookingTab(upcoming: false), HistoryTab()]),
       ),
     );
   }

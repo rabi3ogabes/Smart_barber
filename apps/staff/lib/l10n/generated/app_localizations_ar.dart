@@ -90,23 +90,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabMe => 'أنا';
 
   @override
-  String get todaySoonTitle => 'كرسيك مباشرة';
-
-  @override
-  String get todaySoonBody => 'ستظهر هنا حجوزات اليوم والعميل التالي ودخلك.';
-
-  @override
   String get queueSoonTitle => 'طابور الانتظار';
 
   @override
   String get queueSoonBody => 'نادِ العميل التالي وتابع أوقات الانتظار مباشرة.';
-
-  @override
-  String get customersSoonTitle => 'بطاقات العملاء';
-
-  @override
-  String get customersSoonBody =>
-      'سجل الزيارات والقصات المفضلة والملاحظات لكل عميل.';
 
   @override
   String get posSoonTitle => 'الدفع';
@@ -159,4 +146,369 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get signOutConfirmBody =>
       'ستحتاج إلى كلمة المرور لتسجيل الدخول مرة أخرى.';
+
+  @override
+  String get actionArrived => 'وصل العميل';
+
+  @override
+  String get actionStart => 'ابدأ الخدمة';
+
+  @override
+  String get actionComplete => 'إنهاء';
+
+  @override
+  String get addService => 'إضافة خدمة أو إضافة';
+
+  @override
+  String get addServiceTitle => 'إضافة إلى هذه الزيارة';
+
+  @override
+  String addedToSale(String total) {
+    return 'تمت الإضافة. الإجمالي الآن $total';
+  }
+
+  @override
+  String get askPhotoConsent => 'العميل يوافق على التصوير';
+
+  @override
+  String get backToToday => 'العودة إلى اليوم';
+
+  @override
+  String get beardStyle => 'اللحية';
+
+  @override
+  String get bookingTitle => 'الحجز';
+
+  @override
+  String get cancelRequest => 'إلغاء الطلب';
+
+  @override
+  String get consentAgreed => 'يوافق';
+
+  @override
+  String consentBody(String name) {
+    return 'اسأل $name: هل نحتفظ بصور قصته هنا بشكل خاص لتكرارها في المرة القادمة؟ يمكنه سحب الموافقة في أي وقت من تطبيقه.';
+  }
+
+  @override
+  String get consentTitle => 'الموافقة على التصوير';
+
+  @override
+  String get customerCardTitle => 'العميل';
+
+  @override
+  String customerNote(String note) {
+    return 'ملاحظة العميل: $note';
+  }
+
+  @override
+  String get customersHintTitle => 'ابحث عن عميل';
+
+  @override
+  String get customersHintBody => 'ابحث بالاسم أو الهاتف لفتح بطاقته وسجله.';
+
+  @override
+  String get decrease => 'أقل';
+
+  @override
+  String get increase => 'أكثر';
+
+  @override
+  String get discount => 'الخصم';
+
+  @override
+  String get favouriteStyles => 'القصات المفضلة';
+
+  @override
+  String get fromDate => 'من';
+
+  @override
+  String get toDate => 'إلى';
+
+  @override
+  String get guardNumbers => 'أرقام الماكينة';
+
+  @override
+  String get guardSides => 'الجانبان';
+
+  @override
+  String get guardTop => 'الأعلى';
+
+  @override
+  String get guardBack => 'الخلف';
+
+  @override
+  String get hairStyle => 'الشعر';
+
+  @override
+  String get inTheChair => 'على الكرسي';
+
+  @override
+  String get nextUp => 'التالي';
+
+  @override
+  String get timelineToday => 'جدول اليوم';
+
+  @override
+  String get lastStyle => 'آخر قصة';
+
+  @override
+  String lastVisitOn(String date, String services) {
+    return 'آخر زيارة $date: $services';
+  }
+
+  @override
+  String get loyalty => 'الولاء';
+
+  @override
+  String minutes(int count) {
+    return '$count د';
+  }
+
+  @override
+  String get mySchedule => 'جدولي';
+
+  @override
+  String get myTakingsToday => 'دخلي اليوم';
+
+  @override
+  String get noBookingsToday => 'لا توجد حجوزات اليوم';
+
+  @override
+  String get noBookingsTodayBody => 'تظهر الحجوزات الجديدة هنا فور وصولها.';
+
+  @override
+  String get noCustomersFound => 'لم يُعثر على عملاء';
+
+  @override
+  String get noHistoryYet => 'لا توجد زيارات مسجّلة بعد.';
+
+  @override
+  String get noPhotoConsent => 'لا توجد موافقة على التصوير في هذا الصالون بعد.';
+
+  @override
+  String get noShifts => 'لا توجد ساعات عمل';
+
+  @override
+  String get noShiftsBody => 'لم يحدّد مديرك ساعات عملك للأسبوعين القادمين.';
+
+  @override
+  String noShowsCount(int count) {
+    return '$count غياب';
+  }
+
+  @override
+  String get noTimeOff => 'لا توجد طلبات إجازة';
+
+  @override
+  String get noTimeOffBody => 'اطلب أيام إجازة من هنا؛ يوافق عليها مديرك.';
+
+  @override
+  String get noteForCustomer => 'ملاحظة للعميل';
+
+  @override
+  String get noteForCustomerHint => 'تظهر في تطبيقه، مثل نصائح التصفيف.';
+
+  @override
+  String get privateNote => 'ملاحظة خاصة';
+
+  @override
+  String get privateNoteHint => 'للفريق فقط. لا تظهر للعميل أبداً.';
+
+  @override
+  String notesLabel(String notes) {
+    return 'ملاحظات: $notes';
+  }
+
+  @override
+  String owes(String amount) {
+    return 'عليه $amount';
+  }
+
+  @override
+  String photoAngle(String angle) {
+    return 'صورة: $angle';
+  }
+
+  @override
+  String get photosAllowed => 'التصوير مسموح';
+
+  @override
+  String get photosNotAllowed => 'بدون صور';
+
+  @override
+  String get pickValidDates => 'اختر تاريخ البداية والنهاية.';
+
+  @override
+  String pointsCount(int count) {
+    return '$count نقطة';
+  }
+
+  @override
+  String prefersBarber(String name) {
+    return 'يفضّل $name';
+  }
+
+  @override
+  String privateNoteLine(String note) {
+    return 'خاص: $note';
+  }
+
+  @override
+  String get productsHint => 'مفصولة بفواصل، مثل شمع مطفي';
+
+  @override
+  String productsLine(String products) {
+    return 'المنتجات: $products';
+  }
+
+  @override
+  String get productsUsed => 'المنتجات المستخدمة';
+
+  @override
+  String get reasonOptional => 'السبب (اختياري)';
+
+  @override
+  String get recordStyle => 'تسجيل القصة';
+
+  @override
+  String get requestTimeOff => 'طلب إجازة';
+
+  @override
+  String get rewardReady => 'المكافأة جاهزة';
+
+  @override
+  String get salePaid => 'تم الدفع. شكراً!';
+
+  @override
+  String get saleReadyForYou => 'جاهزة للدفع عند الكاشير.';
+
+  @override
+  String get saleSentToReception =>
+      'أُرسلت إلى الاستقبال — يدفع العميل عند الكاشير.';
+
+  @override
+  String get saleTitle => 'عملية البيع';
+
+  @override
+  String get saveAndContinue => 'حفظ ومتابعة';
+
+  @override
+  String get searchCustomers => 'بحث';
+
+  @override
+  String get searchCustomersHint => 'الاسم أو الهاتف';
+
+  @override
+  String get sendRequest => 'إرسال الطلب';
+
+  @override
+  String servicesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خدمة',
+      few: '$count خدمات',
+      two: 'خدمتان',
+      one: 'خدمة واحدة',
+      zero: 'لا خدمات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusPending => 'قيد الانتظار';
+
+  @override
+  String get statusConfirmed => 'مؤكد';
+
+  @override
+  String get statusArrived => 'وصل';
+
+  @override
+  String get statusInService => 'قيد الخدمة';
+
+  @override
+  String get statusCompleted => 'مكتمل';
+
+  @override
+  String get statusCancelled => 'ملغى';
+
+  @override
+  String get statusNoShow => 'لم يحضر';
+
+  @override
+  String get stylesUnavailable => 'تعذّر تحميل القصات. اسحب لإعادة المحاولة.';
+
+  @override
+  String get takePhoto => 'التقط صورة';
+
+  @override
+  String takeAnotherPhoto(int count) {
+    return 'التقط صورة أخرى ($count محفوظة)';
+  }
+
+  @override
+  String get takingsUnavailable => 'تعذّر تحميل الدخل الآن.';
+
+  @override
+  String get timeOff => 'الإجازات';
+
+  @override
+  String get timeOffAnnual => 'سنوية';
+
+  @override
+  String get timeOffSick => 'مرضية';
+
+  @override
+  String get timeOffPersonal => 'شخصية';
+
+  @override
+  String get timeOffOther => 'أخرى';
+
+  @override
+  String get timeOffApproved => 'موافق عليها';
+
+  @override
+  String get timeOffRejected => 'مرفوضة';
+
+  @override
+  String get timeOffCancelled => 'ملغاة';
+
+  @override
+  String get timeOffPending => 'قيد المراجعة';
+
+  @override
+  String tipsAmount(String amount) {
+    return 'إكراميات $amount';
+  }
+
+  @override
+  String get toTheTill => 'إلى الكاشير';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get visitHistory => 'سجل الزيارات';
+
+  @override
+  String visitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count زيارة',
+      few: '$count زيارات',
+      two: 'زيارتان',
+      one: 'زيارة واحدة',
+      zero: 'عميل جديد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get walkIn => 'بدون حجز';
+
+  @override
+  String get captureTitle => 'ماذا فعلت؟';
 }

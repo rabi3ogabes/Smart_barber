@@ -10,7 +10,16 @@ abstract class AppConfig with _$AppConfig {
     required bool maintenance,
     required List<String> locales,
     required String defaultLocale,
+    RealtimeConfig? realtime,
   }) = _AppConfig;
 
   factory fromJson(Map<String, Object?> json) => _$AppConfigFromJson(json);
+}
+
+/// Public Reverb settings for live updates (null when the server has no realtime driver).
+@freezed
+abstract class RealtimeConfig with _$RealtimeConfig {
+  const factory({required String key, required String host, required int port, required String scheme}) = _RealtimeConfig;
+
+  factory fromJson(Map<String, Object?> json) => _$RealtimeConfigFromJson(json);
 }

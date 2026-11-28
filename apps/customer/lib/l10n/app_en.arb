@@ -391,5 +391,46 @@
         "type": "int"
       }
     }
+  },
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "barberBusySoon": "Your barber has no free time soon — these are with another barber.",
+  "beard": "Beard",
+  "hair": "Hair",
+  "chooseAnotherTime": "Choose another time",
+  "guardNumbersLabel": "Guards",
+  "guardSides": "Sides",
+  "guardTop": "Top",
+  "guardBack": "Back",
+  "historyEmptyTitle": "No haircut history yet",
+  "historyEmptyBody": "After each visit your barber records the style here, so you can ask for the same next time.",
+  "noTimesSoon": "No free times in the next two weeks.",
+  "nothingRecorded": "Your barber didn’t record a style for this visit.",
+  "nothingToRepeat": "There’s no completed visit to repeat yet.",
+  "photoConsentTitle": "Keep photos of my cuts here",
+  "photoConsentBody": "Private to you and the salon’s barbers, so they can repeat your cut. Turn off to delete them.",
+  "photoOf": "Photo: {angle}",
+  "productsLabel": "Products",
+  "servicesLabel": "Services",
+  "sameAsLastTime": "Same as last time",
+  "styleHistory": "History",
+  "visitDetail": "Your visit",
+  "withBarber": "with {name}",
+  "withdraw": "Turn off and delete",
+  "withdrawPhotosTitle": "Delete my photos?",
+  "withdrawPhotosBody": "The salon will stop taking photos of your cuts and the ones it has will be deleted. You can turn this on again any time.",
+  "@photoOf": {
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      }
+    }
+  },
+  "@withBarber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

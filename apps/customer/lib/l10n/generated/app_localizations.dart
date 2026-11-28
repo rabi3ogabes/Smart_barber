@@ -1357,6 +1357,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{used} of {of} used'**
   String membershipUsedOf(int used, int of);
+
+  /// No description provided for @addFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get addFavourite;
+
+  /// No description provided for @removeFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get removeFavourite;
+
+  /// No description provided for @barberBusySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your barber has no free time soon — these are with another barber.'**
+  String get barberBusySoon;
+
+  /// No description provided for @beard.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get beard;
+
+  /// No description provided for @hair.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair'**
+  String get hair;
+
+  /// No description provided for @chooseAnotherTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another time'**
+  String get chooseAnotherTime;
+
+  /// No description provided for @guardNumbersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guards'**
+  String get guardNumbersLabel;
+
+  /// No description provided for @guardSides.
+  ///
+  /// In en, this message translates to:
+  /// **'Sides'**
+  String get guardSides;
+
+  /// No description provided for @guardTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get guardTop;
+
+  /// No description provided for @guardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get guardBack;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No haircut history yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'After each visit your barber records the style here, so you can ask for the same next time.'**
+  String get historyEmptyBody;
+
+  /// No description provided for @noTimesSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times in the next two weeks.'**
+  String get noTimesSoon;
+
+  /// No description provided for @nothingRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your barber didn’t record a style for this visit.'**
+  String get nothingRecorded;
+
+  /// No description provided for @nothingToRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s no completed visit to repeat yet.'**
+  String get nothingToRepeat;
+
+  /// No description provided for @photoConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep photos of my cuts here'**
+  String get photoConsentTitle;
+
+  /// No description provided for @photoConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Private to you and the salon’s barbers, so they can repeat your cut. Turn off to delete them.'**
+  String get photoConsentBody;
+
+  /// No description provided for @photoOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {angle}'**
+  String photoOf(String angle);
+
+  /// No description provided for @productsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get productsLabel;
+
+  /// No description provided for @servicesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get servicesLabel;
+
+  /// No description provided for @sameAsLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as last time'**
+  String get sameAsLastTime;
+
+  /// No description provided for @styleHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get styleHistory;
+
+  /// No description provided for @visitDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit'**
+  String get visitDetail;
+
+  /// No description provided for @withBarber.
+  ///
+  /// In en, this message translates to:
+  /// **'with {name}'**
+  String withBarber(String name);
+
+  /// No description provided for @withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off and delete'**
+  String get withdraw;
+
+  /// No description provided for @withdrawPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my photos?'**
+  String get withdrawPhotosTitle;
+
+  /// No description provided for @withdrawPhotosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The salon will stop taking photos of your cuts and the ones it has will be deleted. You can turn this on again any time.'**
+  String get withdrawPhotosBody;
 }
 
 class _AppLocalizationsDelegate

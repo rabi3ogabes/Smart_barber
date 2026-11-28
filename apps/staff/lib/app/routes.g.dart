@@ -123,6 +123,25 @@ RouteBase get $staffShellRoute => StatefulShellRouteData.$route(
           path: '/today',
           hasOverriddenOnExit: false,
           factory: $TodayRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'booking/:id',
+              hasOverriddenOnExit: false,
+              factory: $BookingRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: 'sale',
+                  hasOverriddenOnExit: false,
+                  factory: $SaleRoute._fromState,
+                ),
+              ],
+            ),
+            GoRouteData.$route(
+              path: 'customer/:id',
+              hasOverriddenOnExit: false,
+              factory: $TodayCustomerRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -141,6 +160,13 @@ RouteBase get $staffShellRoute => StatefulShellRouteData.$route(
           path: '/customers',
           hasOverriddenOnExit: false,
           factory: $CustomersRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: ':id',
+              hasOverriddenOnExit: false,
+              factory: $CustomerCardRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -159,6 +185,18 @@ RouteBase get $staffShellRoute => StatefulShellRouteData.$route(
           path: '/me',
           hasOverriddenOnExit: false,
           factory: $MeRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'schedule',
+              hasOverriddenOnExit: false,
+              factory: $ScheduleRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'time-off',
+              hasOverriddenOnExit: false,
+              factory: $TimeOffRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -175,6 +213,79 @@ mixin $TodayRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/today');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $BookingRoute on GoRouteData {
+  static BookingRoute _fromState(GoRouterState state) =>
+      BookingRoute(id: state.pathParameters['id']!);
+
+  BookingRoute get _self => this as BookingRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/today/booking/${Uri.encodeComponent(_self.id)}');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $SaleRoute on GoRouteData {
+  static SaleRoute _fromState(GoRouterState state) =>
+      SaleRoute(id: state.pathParameters['id']!);
+
+  SaleRoute get _self => this as SaleRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/today/booking/${Uri.encodeComponent(_self.id)}/sale',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $TodayCustomerRoute on GoRouteData {
+  static TodayCustomerRoute _fromState(GoRouterState state) =>
+      TodayCustomerRoute(id: state.pathParameters['id']!);
+
+  TodayCustomerRoute get _self => this as TodayCustomerRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/today/customer/${Uri.encodeComponent(_self.id)}');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -231,6 +342,30 @@ mixin $CustomersRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+mixin $CustomerCardRoute on GoRouteData {
+  static CustomerCardRoute _fromState(GoRouterState state) =>
+      CustomerCardRoute(id: state.pathParameters['id']!);
+
+  CustomerCardRoute get _self => this as CustomerCardRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/customers/${Uri.encodeComponent(_self.id)}');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 mixin $PosRoute on GoRouteData {
   static PosRoute _fromState(GoRouterState state) => const PosRoute();
 
@@ -256,6 +391,46 @@ mixin $MeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/me');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ScheduleRoute on GoRouteData {
+  static ScheduleRoute _fromState(GoRouterState state) => const ScheduleRoute();
+
+  @override
+  String get location => GoRouteData.$location('/me/schedule');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $TimeOffRoute on GoRouteData {
+  static TimeOffRoute _fromState(GoRouterState state) => const TimeOffRoute();
+
+  @override
+  String get location => GoRouteData.$location('/me/time-off');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -8,6 +8,8 @@ abstract final class ApiErrorCode {
   static const rateLimited = 'RATE_LIMITED';
   static const serverError = 'SERVER_ERROR';
   static const serviceUnavailable = 'SERVICE_UNAVAILABLE';
+  static const photoConsentRequired = 'PHOTO_CONSENT_REQUIRED';
+  static const nothingToRepeat = 'NOTHING_TO_REPEAT';
   static const otpInvalid = 'OTP_INVALID';
   static const otpExpired = 'OTP_EXPIRED';
   static const otpTooManyAttempts = 'OTP_TOO_MANY_ATTEMPTS';

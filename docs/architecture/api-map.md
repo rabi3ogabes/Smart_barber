@@ -160,6 +160,33 @@ Error codes: `CUSTOMER_REQUIRED`, `LOYALTY_RULES_INVALID`, `LOYALTY_INSUFFICIENT
 - **Loyalty:** `/loyalty` page (`loyalty.view`); `/loyalty/programs` store and `{p}` update (`loyalty.manage`); JSON `/loyalty/customers/{c}` (`loyalty.view`); `/loyalty/customers/{c}/adjust` (`loyalty.adjust`, reason required, Idempotency-Key); `/pos/orders/{o}/loyalty`, `/points`, `/rewards/{r}`.
 - **Memberships:** `/memberships` page with status tabs (`membership.view`); `/membership-plans` store and `{p}` update (`membership.manage`); JSON `/memberships/{m}` (detail, usage timeline, charges); `/memberships/{m}/pause`, `/resume`, `/cancel` (`membership.pause_cancel`); `/memberships/sell` (opens a POS sale; `membership.sell`, Idempotency-Key); `/pos/orders/{o}/membership`, `/apply`, `/sell`.
 
+## Phase 8 — Staff app and haircut history
+
+As built. Barbers reach only their own bookings and the customers they serve ("own" scope); anything else is 404. Photos are private media behind 10-minute signed URLs.
+
+| Method | Path | Auth | Perm | Idem | Notes |
+|---|---|---|---|---|---|
+| GET | `/staff/bookings?date=` | staff | `booking.view` | | (Phase 4) now includes `branch`; a barber sees only their own |
+| POST | `/staff/bookings/{b}/sale` | staff | booking access | ○ | Opens (or returns) the booking's POS draft; `handoff.can_checkout` says if this user may take payment |
+| POST | `/staff/bookings/{b}/sale/items` | staff | booking access | ✓ | `{type: service\|addon, ref}`; priced by the server |
+| GET | `/staff/me/revenue` | staff | own | | Today's own sales (net of refunds), tips, services |
+| GET | `/staff/haircut-styles` | staff | — | | Salon + platform styles |
+| GET | `/staff/customers/{c}/card` | staff | `customer.view` + `hair_history.view` | | Visits, last visit and style (photos with `hair_history.photos.view`), favourites, preferred barber, notes (`customer.notes.private`), consent |
+| GET | `/staff/customers/{c}/hair-history` | staff | `hair_history.view` | | Cursor pages; private notes for staff |
+| GET | `/staff/customers/{c}/loyalty` | staff | `loyalty.view` | | Loyalty status for the card (feature `loyalty`) |
+| POST | `/staff/customers/{c}/photo-consent` | staff | `hair_history.view` | ○ | `{granted}` given in person (channel `staff_device`) |
+| POST | `/staff/bookings/{b}/hair-history` | staff | `hair_history.record` | ○ | One record per booking (in service or completed): styles, guard numbers (`sides, top, back, neckline, beard`), products, notes |
+| POST | `/staff/hair-history/{h}/photos` | staff | `hair_history.record` | ○ | multipart `photo`, `angle`; 409 `PHOTO_CONSENT_REQUIRED` without current consent; max 6 |
+| POST | `/staff/broadcasting/auth`, `/customer/broadcasting/auth` | bearer | channel rules | | Private Reverb channels for the apps |
+| GET | `/meta/app-config` | — | — | | now includes `realtime` (public Reverb settings) |
+| GET | `/customer/hair-history?salon=`, `/customer/hair-history/{h}` | customer | own | | Date, styles, barber, services, price, visible note, photos — never private notes |
+| GET | `/customer/haircut-styles?salon=` | customer | — | | With `favourite` |
+| PUT / DELETE | `/customer/favourite-styles/{s}?salon=` | customer | own | | |
+| GET / PUT | `/customer/photo-consent` | customer | own | | `{salon, granted}`; revoking deletes this salon's photos |
+| GET | `/customer/same-as-last-time?salon=` | customer | own | | Last visit's selection and barber, up to 6 suggested slots (14 days); 404 `NOTHING_TO_REPEAT` |
+
+Error codes: `PHOTO_CONSENT_REQUIRED`, `HAIR_HISTORY_NOT_OPEN` (409); `HAIR_STYLE_INVALID`, `HAIR_PHOTO_LIMIT` (422); `NOTHING_TO_REPEAT` (404).
+
 ---
 
 ## Dashboard (Inertia web routes), phases 1–6

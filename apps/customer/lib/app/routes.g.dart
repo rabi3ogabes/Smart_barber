@@ -344,6 +344,13 @@ RouteBase get $customerShellRoute => StatefulShellRouteData.$route(
           path: '/appointments',
           hasOverriddenOnExit: false,
           factory: $AppointmentsRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'style/:id',
+              hasOverriddenOnExit: false,
+              factory: $HairRecordRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -457,6 +464,31 @@ mixin $AppointmentsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/appointments');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $HairRecordRoute on GoRouteData {
+  static HairRecordRoute _fromState(GoRouterState state) =>
+      HairRecordRoute(id: state.pathParameters['id']!);
+
+  HairRecordRoute get _self => this as HairRecordRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/appointments/style/${Uri.encodeComponent(_self.id)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

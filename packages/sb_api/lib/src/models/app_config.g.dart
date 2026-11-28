@@ -11,6 +11,9 @@ _AppConfig _$AppConfigFromJson(Map<String, dynamic> json) => _AppConfig(
   maintenance: json['maintenance'] as bool,
   locales: (json['locales'] as List<dynamic>).map((e) => e as String).toList(),
   defaultLocale: json['default_locale'] as String,
+  realtime: json['realtime'] == null
+      ? null
+      : RealtimeConfig.fromJson(json['realtime'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$AppConfigToJson(_AppConfig instance) =>
@@ -19,4 +22,21 @@ Map<String, dynamic> _$AppConfigToJson(_AppConfig instance) =>
       'maintenance': instance.maintenance,
       'locales': instance.locales,
       'default_locale': instance.defaultLocale,
+      'realtime': instance.realtime?.toJson(),
+    };
+
+_RealtimeConfig _$RealtimeConfigFromJson(Map<String, dynamic> json) =>
+    _RealtimeConfig(
+      key: json['key'] as String,
+      host: json['host'] as String,
+      port: (json['port'] as num).toInt(),
+      scheme: json['scheme'] as String,
+    );
+
+Map<String, dynamic> _$RealtimeConfigToJson(_RealtimeConfig instance) =>
+    <String, dynamic>{
+      'key': instance.key,
+      'host': instance.host,
+      'port': instance.port,
+      'scheme': instance.scheme,
     };

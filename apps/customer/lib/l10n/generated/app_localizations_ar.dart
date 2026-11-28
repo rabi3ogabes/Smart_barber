@@ -642,7 +642,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String loyaltyPunchesOf(String n, String of) {
-    return '$n / $of';
+    return '⁦$n / $of⁩';
   }
 
   @override
@@ -724,4 +724,93 @@ class AppLocalizationsAr extends AppLocalizations {
   String membershipUsedOf(int used, int of) {
     return 'استُخدم $used من $of';
   }
+
+  @override
+  String get addFavourite => 'إضافة إلى المفضلة';
+
+  @override
+  String get removeFavourite => 'إزالة من المفضلة';
+
+  @override
+  String get barberBusySoon =>
+      'لا يتوفر وقت قريب لدى حلاقك — هذه المواعيد مع حلاق آخر.';
+
+  @override
+  String get beard => 'اللحية';
+
+  @override
+  String get hair => 'الشعر';
+
+  @override
+  String get chooseAnotherTime => 'اختر وقتاً آخر';
+
+  @override
+  String get guardNumbersLabel => 'أرقام الماكينة';
+
+  @override
+  String get guardSides => 'الجانبان';
+
+  @override
+  String get guardTop => 'الأعلى';
+
+  @override
+  String get guardBack => 'الخلف';
+
+  @override
+  String get historyEmptyTitle => 'لا يوجد سجل قصات بعد';
+
+  @override
+  String get historyEmptyBody =>
+      'بعد كل زيارة يسجّل حلاقك القصة هنا لتطلب نفسها في المرة القادمة.';
+
+  @override
+  String get noTimesSoon => 'لا توجد أوقات متاحة خلال الأسبوعين القادمين.';
+
+  @override
+  String get nothingRecorded => 'لم يسجّل حلاقك قصة لهذه الزيارة.';
+
+  @override
+  String get nothingToRepeat => 'لا توجد زيارة مكتملة لتكرارها بعد.';
+
+  @override
+  String get photoConsentTitle => 'احتفظ بصور قصاتي هنا';
+
+  @override
+  String get photoConsentBody =>
+      'خاصة بك وبحلاقي الصالون لتكرار قصتك. أوقفها لحذفها.';
+
+  @override
+  String photoOf(String angle) {
+    return 'صورة: $angle';
+  }
+
+  @override
+  String get productsLabel => 'المنتجات';
+
+  @override
+  String get servicesLabel => 'الخدمات';
+
+  @override
+  String get sameAsLastTime => 'نفس المرة الماضية';
+
+  @override
+  String get styleHistory => 'السجل';
+
+  @override
+  String get visitDetail => 'زيارتك';
+
+  @override
+  String withBarber(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String get withdraw => 'إيقاف وحذف';
+
+  @override
+  String get withdrawPhotosTitle => 'حذف صوري؟';
+
+  @override
+  String get withdrawPhotosBody =>
+      'سيتوقف الصالون عن تصوير قصاتك وستُحذف الصور الموجودة. يمكنك تفعيل ذلك مجدداً في أي وقت.';
 }

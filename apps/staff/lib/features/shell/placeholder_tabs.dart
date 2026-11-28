@@ -38,16 +38,6 @@ class _SoonTab extends ConsumerWidget {
   }
 }
 
-class TodayTab extends StatelessWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return _SoonTab(title: l.tabToday, heading: l.todaySoonTitle, body: l.todaySoonBody, icon: Icons.event_seat_outlined);
-  }
-}
-
 class QueueTab extends StatelessWidget {
   const new({super.key});
 
@@ -55,16 +45,6 @@ class QueueTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return _SoonTab(title: l.tabQueue, heading: l.queueSoonTitle, body: l.queueSoonBody, icon: Icons.groups_outlined);
-  }
-}
-
-class CustomersTab extends StatelessWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return _SoonTab(title: l.tabCustomers, heading: l.customersSoonTitle, body: l.customersSoonBody, icon: Icons.badge_outlined);
   }
 }
 

@@ -15,4 +15,5 @@ export 'src/network/auth_interceptor.dart';
 export 'src/network/idempotency.dart';
 export 'src/network/locale_interceptor.dart';
 export 'src/network/retry_interceptor.dart';
+export 'src/realtime/realtime_client.dart';
 export 'src/storage/app_preferences.dart';

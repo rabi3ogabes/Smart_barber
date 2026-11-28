@@ -138,6 +138,22 @@ class BookingDraft extends _$BookingDraft {
     step: BookingStep.barber,
   );
 
+  /// "Same as last time": the last visit's selection, the same barber when they have time, and —
+  /// when the customer picked one of the suggested times — that slot, straight to the summary.
+  /// The summary re-quotes and booking re-checks the slot under the lock (rule 1).
+  void repeat(SameAsLastTime last, {SuggestedSlot? slot}) => state = BookingDraftState(
+    branch: last.branch,
+    services: last.services.toSet(),
+    addons: last.addons.toSet(),
+    bundles: last.bundles.toSet(),
+    barber: slot != null && slot.barbers.isNotEmpty
+        ? (last.barber != null && slot.barbers.contains(last.barber!.id) ? last.barber!.id : slot.barbers.first)
+        : (last.sameBarberAvailable ? last.barber?.id : null),
+    date: slot?.date,
+    slot: slot == null ? null : Slot(startsAt: slot.startsAt, time: slot.time, barbers: slot.barbers),
+    step: slot == null ? BookingStep.time : BookingStep.summary,
+  );
+
   /// Starts with one service selected (popular service tap).
   void startWith(String branch, String service) => state = BookingDraftState(branch: branch, services: {service});
 

@@ -10,7 +10,7 @@ final class AppConfigController
     /**
      * App configuration
      *
-     * Minimum supported app versions, maintenance flag and supported locales.
+     * Minimum supported app versions, maintenance flag, supported locales and live-update settings.
      *
      * @group Meta
      *
@@ -26,6 +26,14 @@ final class AppConfigController
             'maintenance' => app()->isDownForMaintenance(),
             'locales' => config('smartbarber.locales'),
             'default_locale' => config('smartbarber.default_locale'),
+            // Public Reverb connection details (the app key is public in the Pusher protocol;
+            // private channels are authorised per user through /{staff|customer}/broadcasting/auth).
+            'realtime' => config('broadcasting.default') === 'reverb' ? [
+                'key' => (string) config('broadcasting.connections.reverb.key'),
+                'host' => (string) config('broadcasting.connections.reverb.options.host'),
+                'port' => (int) config('broadcasting.connections.reverb.options.port'),
+                'scheme' => (string) config('broadcasting.connections.reverb.options.scheme'),
+            ] : null,
         ]);
     }
 }

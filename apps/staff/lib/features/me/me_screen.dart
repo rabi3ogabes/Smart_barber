@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sb_api/sb_api.dart';
 import 'package:sb_ui/sb_ui.dart';
 import 'package:smartbarber_staff/app/preferences_controllers.dart';
+import 'package:smartbarber_staff/app/routes.dart';
 import 'package:smartbarber_staff/app/session.dart';
 import 'package:smartbarber_staff/l10n/generated/app_localizations.dart';
 
@@ -67,6 +68,27 @@ class MeScreen extends ConsumerWidget {
                       Text(l.meRoles, style: context.sbText.labelSmall),
                       const SizedBox(height: SbSpace.xxs),
                       Wrap(spacing: SbSpace.xs, children: [for (final r in me.roles) SbBadge(label: _role(l, r), tone: SbTone.accent)]),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: SbSpace.md),
+                SbCard(
+                  padding: EdgeInsetsDirectional.zero,
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.calendar_month_outlined),
+                        title: Text(l.mySchedule),
+                        trailing: const SbDirectionalIcon(Icons.chevron_right_rounded),
+                        onTap: () => const ScheduleRoute().go(context),
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const Icon(Icons.beach_access_outlined),
+                        title: Text(l.timeOff),
+                        trailing: const SbDirectionalIcon(Icons.chevron_right_rounded),
+                        onTap: () => const TimeOffRoute().go(context),
+                      ),
                     ],
                   ),
                 ),

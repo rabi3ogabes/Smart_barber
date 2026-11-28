@@ -394,3 +394,191 @@ final class OnlineProvider
 }
 
 String _$onlineHash() => r'f6f1d307f425ebd822e773411bec773c34eba0c9';
+
+@ProviderFor(staffWorkRepository)
+final staffWorkRepositoryProvider = StaffWorkRepositoryProvider._();
+
+final class StaffWorkRepositoryProvider
+    extends
+        $FunctionalProvider<
+          StaffWorkRepository,
+          StaffWorkRepository,
+          StaffWorkRepository
+        >
+    with $Provider<StaffWorkRepository> {
+  StaffWorkRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'staffWorkRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$staffWorkRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<StaffWorkRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  StaffWorkRepository create(Ref ref) {
+    return staffWorkRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(StaffWorkRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<StaffWorkRepository>(value),
+    );
+  }
+}
+
+String _$staffWorkRepositoryHash() =>
+    r'f408bb6e94511ddb09a1a466d759ea1fa0ae4a4c';
+
+@ProviderFor(catalogRepository)
+final catalogRepositoryProvider = CatalogRepositoryProvider._();
+
+final class CatalogRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CatalogRepository,
+          CatalogRepository,
+          CatalogRepository
+        >
+    with $Provider<CatalogRepository> {
+  CatalogRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'catalogRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$catalogRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CatalogRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CatalogRepository create(Ref ref) {
+    return catalogRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CatalogRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CatalogRepository>(value),
+    );
+  }
+}
+
+String _$catalogRepositoryHash() => r'e9647eb2032f5a125a61dfb7f7a0fb7256774262';
+
+@ProviderFor(metaRepository)
+final metaRepositoryProvider = MetaRepositoryProvider._();
+
+final class MetaRepositoryProvider
+    extends $FunctionalProvider<MetaRepository, MetaRepository, MetaRepository>
+    with $Provider<MetaRepository> {
+  MetaRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'metaRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$metaRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<MetaRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  MetaRepository create(Ref ref) {
+    return metaRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(MetaRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MetaRepository>(value),
+    );
+  }
+}
+
+String _$metaRepositoryHash() => r'b90bebf858eab067c5d7eac0dc505b88ec39dea8';
+
+/// Overridable clock for tests.
+
+@ProviderFor(clock)
+final clockProvider = ClockProvider._();
+
+/// Overridable clock for tests.
+
+final class ClockProvider
+    extends
+        $FunctionalProvider<
+          DateTime Function(),
+          DateTime Function(),
+          DateTime Function()
+        >
+    with $Provider<DateTime Function()> {
+  /// Overridable clock for tests.
+  ClockProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'clockProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$clockHash();
+
+  @$internal
+  @override
+  $ProviderElement<DateTime Function()> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DateTime Function() create(Ref ref) {
+    return clock(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DateTime Function() value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DateTime Function()>(value),
+    );
+  }
+}
+
+String _$clockHash() => r'3f65ad34ac6fcd532de9004042bdf2ed2bd85b13';

@@ -7,6 +7,8 @@ use App\Core\Identity\Http\Controllers\Api\DeviceController;
 use App\Core\Identity\Http\Controllers\Api\StaffAuthController;
 use App\Core\Identity\Http\Controllers\Api\StaffMeController;
 use App\Modules\Payment\Http\Controllers\GatewayWebhookController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,6 +17,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('meta/app-config', AppConfigController::class)->name('api.meta.app-config');
+
+// Private-channel authorisation for the apps' live updates (bearer tokens, not the web session).
+// The channel rules in routes/channels.php decide; payloads carry ids only.
+Route::post('staff/broadcasting/auth', fn (Request $request) => Broadcast::auth($request))->middleware(['auth:staff', 'throttle:api'])->name('api.staff.broadcasting.auth');
+Route::post('customer/broadcasting/auth', fn (Request $request) => Broadcast::auth($request))->middleware(['auth:customer', 'throttle:api'])->name('api.customer.broadcasting.auth');
 
 // Customer app -----------------------------------------------------------------------------
 Route::prefix('customer')->name('api.customer.')->group(function (): void {

@@ -200,6 +200,71 @@ void main() {
     });
   });
 
+  group('history', () {
+    testWidgets('shows the visit timeline and opens a visit with its style, guards and barber note', (tester) async {
+      final api = historyApi();
+      await pumpApp(tester, api: api, location: '/appointments');
+      await tester.tap(find.text(l.styleHistory));
+      await tester.pumpAndSettle();
+      expect(find.text('Low fade · Stubble'), findsOneWidget);
+      expect(find.text('Yousef · QAR 60.00'), findsOneWidget);
+      expect(find.text(l.sameAsLastTime), findsOneWidget);
+      expect(api.sent('GET', '/customer/hair-history').single.query['salon'], 'elite');
+
+      await tester.tap(find.text('Low fade · Stubble'));
+      await tester.pumpAndSettle();
+      expect(find.text('Grow the top for two weeks, then we can texture it.'), findsOneWidget);
+      expect(find.text('${l.guardSides} 1 · ${l.guardTop} 4'), findsOneWidget);
+    });
+
+    testWidgets('favourites a style for this salon', (tester) async {
+      final api = historyApi()..json('PUT /customer/favourite-styles/01STYLELOWFADE000000000000', {'favourite': true});
+      await pumpApp(tester, api: api, location: '/appointments/style/01HAIRREC00000000000000000');
+      await tester.tap(find.byTooltip(l.addFavourite).first);
+      await tester.pumpAndSettle();
+      expect(find.byTooltip(l.removeFavourite), findsOneWidget);
+      expect(api.sent('PUT', '/customer/favourite-styles/01STYLELOWFADE000000000000').single.query['salon'], 'elite');
+    });
+
+    testWidgets('"Same as last time" with a suggested time goes straight to the summary', (tester) async {
+      final api = historyApi();
+      await pumpApp(tester, api: api, location: '/appointments');
+      await tester.tap(find.text(l.styleHistory));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('14:00'));
+      await tester.pumpAndSettle();
+      expect(find.text(l.confirmBooking), findsOneWidget);
+      final quote = api.sent('POST', '/customer/quotes').last.body! as Map;
+      expect(quote['services'], [haircutId]);
+      expect(quote['barber'], barberAId);
+    });
+
+    testWidgets('withdrawing photo consent asks first, then tells the server', (tester) async {
+      final api = historyApi()..json('PUT /customer/photo-consent', {'granted': false, 'policy_version': '2026-11'});
+      await pumpApp(tester, api: api, location: '/appointments');
+      await tester.tap(find.text(l.styleHistory));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text(l.photoConsentTitle), 200, scrollable: find.byType(Scrollable).last);
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+      expect(find.text(l.withdrawPhotosTitle), findsOneWidget);
+      await tester.tap(find.text(l.withdraw));
+      await tester.pumpAndSettle();
+      expect((api.sent('PUT', '/customer/photo-consent').single.body! as Map)['granted'], false);
+    });
+
+    testWidgets('shows an empty history when nothing was recorded yet', (tester) async {
+      final api = historyApi()
+        ..json('GET /customer/hair-history', <Object?>[])
+        ..on('GET /customer/same-as-last-time', (_) => FakeResponse.error(404, 'NOTHING_TO_REPEAT'));
+      await pumpApp(tester, api: api, location: '/appointments');
+      await tester.tap(find.text(l.styleHistory));
+      await tester.pumpAndSettle();
+      expect(find.text(l.historyEmptyTitle), findsOneWidget);
+      expect(find.text(l.sameAsLastTime), findsNothing);
+    });
+  });
+
   group('rewards', () {
     testWidgets('opens from Home and shows the punch card ring, points, history and the membership', (tester) async {
       final api = salonApi()

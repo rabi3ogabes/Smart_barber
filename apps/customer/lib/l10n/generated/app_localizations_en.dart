@@ -727,4 +727,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String membershipUsedOf(int used, int of) {
     return '$used of $of used';
   }
+
+  @override
+  String get addFavourite => 'Add to favourites';
+
+  @override
+  String get removeFavourite => 'Remove from favourites';
+
+  @override
+  String get barberBusySoon =>
+      'Your barber has no free time soon — these are with another barber.';
+
+  @override
+  String get beard => 'Beard';
+
+  @override
+  String get hair => 'Hair';
+
+  @override
+  String get chooseAnotherTime => 'Choose another time';
+
+  @override
+  String get guardNumbersLabel => 'Guards';
+
+  @override
+  String get guardSides => 'Sides';
+
+  @override
+  String get guardTop => 'Top';
+
+  @override
+  String get guardBack => 'Back';
+
+  @override
+  String get historyEmptyTitle => 'No haircut history yet';
+
+  @override
+  String get historyEmptyBody =>
+      'After each visit your barber records the style here, so you can ask for the same next time.';
+
+  @override
+  String get noTimesSoon => 'No free times in the next two weeks.';
+
+  @override
+  String get nothingRecorded =>
+      'Your barber didn’t record a style for this visit.';
+
+  @override
+  String get nothingToRepeat => 'There’s no completed visit to repeat yet.';
+
+  @override
+  String get photoConsentTitle => 'Keep photos of my cuts here';
+
+  @override
+  String get photoConsentBody =>
+      'Private to you and the salon’s barbers, so they can repeat your cut. Turn off to delete them.';
+
+  @override
+  String photoOf(String angle) {
+    return 'Photo: $angle';
+  }
+
+  @override
+  String get productsLabel => 'Products';
+
+  @override
+  String get servicesLabel => 'Services';
+
+  @override
+  String get sameAsLastTime => 'Same as last time';
+
+  @override
+  String get styleHistory => 'History';
+
+  @override
+  String get visitDetail => 'Your visit';
+
+  @override
+  String withBarber(String name) {
+    return 'with $name';
+  }
+
+  @override
+  String get withdraw => 'Turn off and delete';
+
+  @override
+  String get withdrawPhotosTitle => 'Delete my photos?';
+
+  @override
+  String get withdrawPhotosBody =>
+      'The salon will stop taking photos of your cuts and the ones it has will be deleted. You can turn this on again any time.';
 }

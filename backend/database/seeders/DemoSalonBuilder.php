@@ -26,6 +26,9 @@ use App\Modules\Catalog\Models\ServiceBundle;
 use App\Modules\Catalog\Models\ServiceCategory;
 use App\Modules\Customer\Actions\FindOrCreateCustomer;
 use App\Modules\Customer\Models\Customer;
+use App\Modules\HairHistory\Actions\RecordPhotoConsent;
+use App\Modules\HairHistory\Models\HaircutStyle;
+use App\Modules\HairHistory\Models\HairHistory;
 use App\Modules\Inventory\Models\Product;
 use App\Modules\Inventory\Models\ProductCategory;
 use App\Modules\Loyalty\Actions\AdjustBalance;
@@ -87,6 +90,7 @@ final class DemoSalonBuilder
         $this->seedCatalog($salon, $branch, $barber);
         $this->seedBookings($salon, $branch);
         $this->seedReviews($salon, $branch);
+        $this->seedHairHistory($salon);
         $this->seedPerks($salon, $branch, $manager);
         $this->seedSales($salon, $branch, $manager);
 
@@ -233,6 +237,41 @@ final class DemoSalonBuilder
                     'status' => BookingStatus::Completed,
                 ])->save();
                 app(SubmitReview::class)($booking, $rating, $comment);
+            }
+        });
+    }
+
+    /** Phase 8: style records for the past visits, and one customer's photo consent (no files). */
+    private function seedHairHistory(Salon $salon): void
+    {
+        Tenancy::runAs($salon, function (): void {
+            if (HairHistory::query()->exists()) {
+                return;
+            }
+            $styles = HaircutStyle::query()->get()->keyBy(fn (HaircutStyle $s) => $s->getTranslation('name', 'en'));
+            $looks = [
+                ['Low fade', 'Short boxed beard', ['sides' => 1, 'top' => 4], 'Grow the top two more weeks before texturing.', 'Prefers scissors on top, no clippers.'],
+                ['French crop', null, ['sides' => 2, 'top' => 3], 'Use the matte paste, not gel.', null],
+                ['Skin fade', 'Stubble', ['sides' => 0, 'back' => 1], null, 'Sensitive skin on the neckline — use the trimmer gently.'],
+            ];
+            $bookings = Booking::query()->where('status', BookingStatus::Completed)->orderBy('starts_at')->get();
+            foreach ($bookings->take(count($looks)) as $i => $booking) {
+                [$hair, $beard, $guards, $visible, $private] = $looks[$i];
+                HairHistory::query()->create([
+                    'customer_id' => $booking->customer_id,
+                    'booking_id' => $booking->id,
+                    'barber_id' => $booking->barber_id,
+                    'hair_style_id' => $styles->get($hair)?->id,
+                    'beard_style_id' => $beard !== null ? $styles->get($beard)?->id : null,
+                    'guard_numbers' => $guards,
+                    'products_used' => ['Matte paste'],
+                    'notes_visible' => $visible,
+                    'notes_private' => $private,
+                ]);
+            }
+            $first = $bookings->first();
+            if ($first !== null) {
+                app(RecordPhotoConsent::class)(Customer::query()->findOrFail($first->customer_id), true, 'staff_device');
             }
         });
     }

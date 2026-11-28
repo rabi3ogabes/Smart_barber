@@ -7,6 +7,10 @@ import 'package:smartbarber_staff/app/session.dart';
 
 part 'providers.g.dart';
 
+/// Failed providers are not retried behind the user's back: screens show the error with a retry
+/// button (rule 11) and the network layer already retries safe requests once.
+Duration? noProviderRetry(int retryCount, Object error) => null;
+
 /// Overridden in bootstrap.
 @Riverpod(keepAlive: true)
 AppEnv env(Ref ref) => throw UnimplementedError('envProvider must be overridden');
@@ -48,3 +52,16 @@ Stream<bool> online(Ref ref) async* {
   yield await service.isOnline();
   yield* service.watch();
 }
+
+@Riverpod(keepAlive: true)
+StaffWorkRepository staffWorkRepository(Ref ref) => StaffWorkRepository(ref.watch(apiDioProvider));
+
+@Riverpod(keepAlive: true)
+CatalogRepository catalogRepository(Ref ref) => CatalogRepository(ref.watch(apiDioProvider));
+
+@Riverpod(keepAlive: true)
+MetaRepository metaRepository(Ref ref) => MetaRepository(ref.watch(bareDioProvider));
+
+/// Overridable clock for tests.
+@Riverpod(keepAlive: true)
+DateTime Function() clock(Ref ref) => DateTime.now;

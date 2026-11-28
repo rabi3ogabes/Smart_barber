@@ -38,7 +38,7 @@ void main() {
     await tester.tap(find.text('Pearl Grooming'));
     await tester.pumpAndSettle();
     expect(repo.calls.last, 'select:S2');
-    expect(find.text('Your chair, live'), findsOneWidget);
+    expect(find.text('Today'), findsWidgets); // the Today tab, live
     expect(find.text('Elite Barbers'), findsOneWidget); // salon from /staff/me in the app bar
   });
 

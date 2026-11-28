@@ -254,18 +254,6 @@ abstract class AppLocalizations {
   /// **'Me'**
   String get tabMe;
 
-  /// No description provided for @todaySoonTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your chair, live'**
-  String get todaySoonTitle;
-
-  /// No description provided for @todaySoonBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Today’s bookings, the next customer and your takings will appear here.'**
-  String get todaySoonBody;
-
   /// No description provided for @queueSoonTitle.
   ///
   /// In en, this message translates to:
@@ -277,18 +265,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Call the next customer and see live wait times.'**
   String get queueSoonBody;
-
-  /// No description provided for @customersSoonTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer cards'**
-  String get customersSoonTitle;
-
-  /// No description provided for @customersSoonBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Visit history, favourite styles and notes for every client.'**
-  String get customersSoonBody;
 
   /// No description provided for @posSoonTitle.
   ///
@@ -391,6 +367,630 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You’ll need your password to sign in again.'**
   String get signOutConfirmBody;
+
+  /// No description provided for @actionArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer arrived'**
+  String get actionArrived;
+
+  /// No description provided for @actionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start service'**
+  String get actionStart;
+
+  /// No description provided for @actionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get actionComplete;
+
+  /// No description provided for @addService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a service or add-on'**
+  String get addService;
+
+  /// No description provided for @addServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this visit'**
+  String get addServiceTitle;
+
+  /// No description provided for @addedToSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Added. Total now {total}'**
+  String addedToSale(String total);
+
+  /// No description provided for @askPhotoConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer agrees to photos'**
+  String get askPhotoConsent;
+
+  /// No description provided for @backToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to today'**
+  String get backToToday;
+
+  /// No description provided for @beardStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get beardStyle;
+
+  /// No description provided for @bookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get bookingTitle;
+
+  /// No description provided for @cancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get cancelRequest;
+
+  /// No description provided for @consentAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'They agree'**
+  String get consentAgreed;
+
+  /// No description provided for @consentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name}: may we keep photos of their cut here, privately, to repeat it next time? They can withdraw this any time in their app.'**
+  String consentBody(String name);
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo consent'**
+  String get consentTitle;
+
+  /// No description provided for @customerCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customerCardTitle;
+
+  /// No description provided for @customerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer note: {note}'**
+  String customerNote(String note);
+
+  /// No description provided for @customersHintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a customer'**
+  String get customersHintTitle;
+
+  /// No description provided for @customersHintBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone to open their card and history.'**
+  String get customersHintBody;
+
+  /// No description provided for @decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get decrease;
+
+  /// No description provided for @increase.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get increase;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @favouriteStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite styles'**
+  String get favouriteStyles;
+
+  /// No description provided for @fromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fromDate;
+
+  /// No description provided for @toDate.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get toDate;
+
+  /// No description provided for @guardNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Guard numbers'**
+  String get guardNumbers;
+
+  /// No description provided for @guardSides.
+  ///
+  /// In en, this message translates to:
+  /// **'Sides'**
+  String get guardSides;
+
+  /// No description provided for @guardTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get guardTop;
+
+  /// No description provided for @guardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get guardBack;
+
+  /// No description provided for @hairStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair'**
+  String get hairStyle;
+
+  /// No description provided for @inTheChair.
+  ///
+  /// In en, this message translates to:
+  /// **'In the chair'**
+  String get inTheChair;
+
+  /// No description provided for @nextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up'**
+  String get nextUp;
+
+  /// No description provided for @timelineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s timeline'**
+  String get timelineToday;
+
+  /// No description provided for @lastStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last style'**
+  String get lastStyle;
+
+  /// No description provided for @lastVisitOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last visit {date}: {services}'**
+  String lastVisitOn(String date, String services);
+
+  /// No description provided for @loyalty.
+  ///
+  /// In en, this message translates to:
+  /// **'Loyalty'**
+  String get loyalty;
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutes(int count);
+
+  /// No description provided for @mySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'My schedule'**
+  String get mySchedule;
+
+  /// No description provided for @myTakingsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'My takings today'**
+  String get myTakingsToday;
+
+  /// No description provided for @noBookingsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings today'**
+  String get noBookingsToday;
+
+  /// No description provided for @noBookingsTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New bookings appear here as they come in.'**
+  String get noBookingsTodayBody;
+
+  /// No description provided for @noCustomersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No customers found'**
+  String get noCustomersFound;
+
+  /// No description provided for @noHistoryYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits recorded yet.'**
+  String get noHistoryYet;
+
+  /// No description provided for @noPhotoConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo consent at this salon yet.'**
+  String get noPhotoConsent;
+
+  /// No description provided for @noShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'No working hours'**
+  String get noShifts;
+
+  /// No description provided for @noShiftsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your manager hasn’t set your hours for the next two weeks.'**
+  String get noShiftsBody;
+
+  /// No description provided for @noShowsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} no-shows'**
+  String noShowsCount(int count);
+
+  /// No description provided for @noTimeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No time-off requests'**
+  String get noTimeOff;
+
+  /// No description provided for @noTimeOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Request days off here; your manager approves them.'**
+  String get noTimeOffBody;
+
+  /// No description provided for @noteForCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the customer'**
+  String get noteForCustomer;
+
+  /// No description provided for @noteForCustomerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in their app, e.g. styling tips.'**
+  String get noteForCustomerHint;
+
+  /// No description provided for @privateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Private note'**
+  String get privateNote;
+
+  /// No description provided for @privateNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff only. Never shown to the customer.'**
+  String get privateNoteHint;
+
+  /// No description provided for @notesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes: {notes}'**
+  String notesLabel(String notes);
+
+  /// No description provided for @owes.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes {amount}'**
+  String owes(String amount);
+
+  /// No description provided for @photoAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {angle}'**
+  String photoAngle(String angle);
+
+  /// No description provided for @photosAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos allowed'**
+  String get photosAllowed;
+
+  /// No description provided for @photosNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos'**
+  String get photosNotAllowed;
+
+  /// No description provided for @pickValidDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a start and an end date.'**
+  String get pickValidDates;
+
+  /// No description provided for @pointsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pts'**
+  String pointsCount(int count);
+
+  /// No description provided for @prefersBarber.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefers {name}'**
+  String prefersBarber(String name);
+
+  /// No description provided for @privateNoteLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Private: {note}'**
+  String privateNoteLine(String note);
+
+  /// No description provided for @productsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Comma-separated, e.g. matte wax'**
+  String get productsHint;
+
+  /// No description provided for @productsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Products: {products}'**
+  String productsLine(String products);
+
+  /// No description provided for @productsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Products used'**
+  String get productsUsed;
+
+  /// No description provided for @reasonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get reasonOptional;
+
+  /// No description provided for @recordStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the style'**
+  String get recordStyle;
+
+  /// No description provided for @requestTimeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Request time off'**
+  String get requestTimeOff;
+
+  /// No description provided for @rewardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward ready'**
+  String get rewardReady;
+
+  /// No description provided for @salePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid. Thank you!'**
+  String get salePaid;
+
+  /// No description provided for @saleReadyForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to take payment at the till.'**
+  String get saleReadyForYou;
+
+  /// No description provided for @saleSentToReception.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to reception — the customer pays at the till.'**
+  String get saleSentToReception;
+
+  /// No description provided for @saleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get saleTitle;
+
+  /// No description provided for @saveAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get saveAndContinue;
+
+  /// No description provided for @searchCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchCustomers;
+
+  /// No description provided for @searchCustomersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or phone'**
+  String get searchCustomersHint;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @servicesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 service} other{{count} services}}'**
+  String servicesCount(int count);
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get statusConfirmed;
+
+  /// No description provided for @statusArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get statusArrived;
+
+  /// No description provided for @statusInService.
+  ///
+  /// In en, this message translates to:
+  /// **'In service'**
+  String get statusInService;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @statusNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'No-show'**
+  String get statusNoShow;
+
+  /// No description provided for @stylesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Styles couldn’t load. Pull to retry.'**
+  String get stylesUnavailable;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @takeAnotherPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take another photo ({count} saved)'**
+  String takeAnotherPhoto(int count);
+
+  /// No description provided for @takingsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Takings couldn’t load right now.'**
+  String get takingsUnavailable;
+
+  /// No description provided for @timeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Time off'**
+  String get timeOff;
+
+  /// No description provided for @timeOffAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get timeOffAnnual;
+
+  /// No description provided for @timeOffSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get timeOffSick;
+
+  /// No description provided for @timeOffPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get timeOffPersonal;
+
+  /// No description provided for @timeOffOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get timeOffOther;
+
+  /// No description provided for @timeOffApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get timeOffApproved;
+
+  /// No description provided for @timeOffRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get timeOffRejected;
+
+  /// No description provided for @timeOffCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get timeOffCancelled;
+
+  /// No description provided for @timeOffPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get timeOffPending;
+
+  /// No description provided for @tipsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips {amount}'**
+  String tipsAmount(String amount);
+
+  /// No description provided for @toTheTill.
+  ///
+  /// In en, this message translates to:
+  /// **'To the till'**
+  String get toTheTill;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @visitHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit history'**
+  String get visitHistory;
+
+  /// No description provided for @visitsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{New customer} =1{1 visit} other{{count} visits}}'**
+  String visitsCount(int count);
+
+  /// No description provided for @walkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in'**
+  String get walkIn;
+
+  /// No description provided for @captureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you do?'**
+  String get captureTitle;
 }
 
 class _AppLocalizationsDelegate
