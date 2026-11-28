@@ -14,7 +14,7 @@ use App\Core\Tenancy\Models\Salon;
 final class Menu
 {
     /** Phases already delivered; an item is clickable when its phase is in this list. */
-    private const SHIPPED_PHASES = [1, 2, 3, 4, 5, 6, 7, 9];
+    private const SHIPPED_PHASES = [1, 2, 3, 4, 5, 6, 7, 9, 10];
 
     /**
      * @return list<array{key: string, label: string, icon: string, items: list<array<string, mixed>>}>
@@ -59,6 +59,7 @@ final class Menu
                 ['key' => 'branches', 'label' => 'nav.branches', 'icon' => 'store', 'href' => '/branches', 'permission' => 'branch.view', 'phase' => 2],
                 ['key' => 'settings', 'label' => 'nav.settings', 'icon' => 'settings', 'href' => '/settings/salon', 'permission' => 'salon.settings.view', 'phase' => 2],
                 ['key' => 'pos_settings', 'label' => 'nav.pos_settings', 'icon' => 'credit-card', 'href' => '/settings/pos', 'permission' => 'salon.settings.view', 'phase' => 6],
+                ['key' => 'smart_settings', 'label' => 'nav.smart_settings', 'icon' => 'sparkles', 'href' => '/settings/smart', 'permission' => 'salon.settings.view', 'phase' => 10],
                 ['key' => 'audit_log', 'label' => 'nav.audit_log', 'icon' => 'shield', 'href' => '/audit-log', 'permission' => 'audit_log.view', 'phase' => 2],
                 ['key' => 'billing', 'label' => 'nav.billing', 'icon' => 'wallet', 'href' => '/billing', 'permission' => 'billing.view', 'phase' => 14],
             ]],

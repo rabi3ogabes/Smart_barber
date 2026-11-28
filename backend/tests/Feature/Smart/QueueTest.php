@@ -189,3 +189,28 @@ it('refuses joining when no barber has time left today, and without the feature'
     $account = CustomerAccount::query()->create(['phone' => '+97455000777', 'locale' => 'en']);
     $this->getJson('/api/v1/customer/queue?salon=salon-a', $this->customerHeaders($account))->assertForbidden();
 });
+
+it('shows the board in the dashboard and runs it on the session', function () {
+    [$f, , $reception] = queueSetup($this);
+    $this->actingAs($f->owner, 'web');
+    $this->get($this->salonUrl($f->salon, '/queue'))->assertInertia(fn (Inertia\Testing\AssertableInertia $p) => $p->component('Queue/Index')
+        ->where('branch', $f->branch->public_id)->has('services', 2)->where('priorities', ['appointment', 'vip', 'normal']));
+    $this->postJson($this->salonUrl($f->salon, '/queue/walk-ins'), ['branch' => $f->branch->public_id, 'name' => 'Xavi', 'phone' => '55100001', 'services' => [$f->haircut->public_id]])->assertCreated();
+    $this->getJson($this->salonUrl($f->salon, '/queue/board?branch='.$f->branch->public_id))->assertOk()
+        ->assertJsonPath('data.entries.0.customer.name', 'Xavi')->assertJsonPath('data.entries.0.customer.phone', '+97455100001')->assertJsonPath('data.can.manage', true);
+});
+
+it('lets managers tune reminders, match weights and the queue size', function () {
+    [$f] = queueSetup($this);
+    $this->actingAs($f->owner, 'web');
+    $this->get($this->salonUrl($f->salon, '/settings/smart'))->assertInertia(fn (Inertia\Testing\AssertableInertia $p) => $p->component('Settings/Smart')
+        ->where('rebooking.offset_days', 3)->where('weights.specialty', 25)->where('queueMax', 30)->where('stats.sent', 0));
+    $valid = ['rebooking' => ['offset_days' => 2, 'cap_days' => 21, 'late_days' => 10, 'quiet_start' => '22:00', 'quiet_end' => '09:00', 'snooze_days' => 14],
+        'weights' => ['specialty' => 40, 'history' => 30, 'preferred' => 10, 'rating' => 10, 'availability' => 10, 'load' => 0], 'queue_max' => 12];
+    $this->put($this->salonUrl($f->salon, '/settings/smart'), ['weights' => array_fill_keys(App\Modules\Smart\Support\MatchScorer::FACTORS, 0)] + $valid)->assertSessionHasErrors('weights');
+    $this->put($this->salonUrl($f->salon, '/settings/smart'), ['rebooking' => ['quiet_start' => '25:00'] + $valid['rebooking']] + $valid)->assertSessionHasErrors('rebooking.quiet_start');
+    $this->put($this->salonUrl($f->salon, '/settings/smart'), $valid)->assertSessionHasNoErrors();
+    expect($f->run(fn () => App\Modules\Smart\Support\RebookingSettings::for($f->salon)))->toMatchArray(['offset_days' => 2, 'cap_days' => 21, 'quiet_start' => '22:00'])
+        ->and($f->run(fn () => App\Core\Settings\Settings::get($f->salon, 'smart.matching.weights')))->toMatchArray(['specialty' => 40, 'load' => 0])
+        ->and($f->run(fn () => App\Core\Settings\Settings::get($f->salon, 'smart.queue.max_waiting')))->toBe(12);
+});
