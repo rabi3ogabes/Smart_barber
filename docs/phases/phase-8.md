@@ -132,7 +132,13 @@ States:
 
 ## 8. Tests and quality gates
 
-GATES_TABLE
+| Gate | Result |
+|---|---|
+| `vendor/bin/pint --test` | passed |
+| `phpstan analyse` (Larastan level 6) | **0 errors** |
+| `php artisan test` | **344 tests, 2,433 assertions, all passing** (17 new: 10 hair history, 3 broadcasting auth, 4 isolation cases) |
+| `npm run lint` (ESLint, RTL, i18n) / `vue-tsc --noEmit` / `npm run build` | passed (88 files, 1,060 keys) / 0 errors / passed (no dashboard changes this phase) |
+| `tool/flutter_check.sh --build` | `flutter analyze --fatal-infos` **0 issues** on all 5 members; **111 Flutter tests passing** (22 new: staff app flows and goldens, customer history, the realtime client); **both APKs build** |
 
 **The tests the prompt asked for:**
 - **Consent enforcement:**
