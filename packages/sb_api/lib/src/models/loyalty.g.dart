@@ -80,20 +80,20 @@ _LoyaltyEntry _$LoyaltyEntryFromJson(Map<String, dynamic> json) =>
     _LoyaltyEntry(
       id: (json['id'] as num).toInt(),
       type: json['type'] as String,
+      at: const UtcDateTimeConverter().fromJson(json['at'] as String),
       points: (json['points'] as num?)?.toInt() ?? 0,
       punches: (json['punches'] as num?)?.toInt() ?? 0,
       reason: json['reason'] as String?,
-      at: const UtcDateTimeConverter().fromJson(json['at'] as String),
     );
 
 Map<String, dynamic> _$LoyaltyEntryToJson(_LoyaltyEntry instance) =>
     <String, dynamic>{
       'id': instance.id,
       'type': instance.type,
+      'at': const UtcDateTimeConverter().toJson(instance.at),
       'points': instance.points,
       'punches': instance.punches,
       'reason': instance.reason,
-      'at': const UtcDateTimeConverter().toJson(instance.at),
     };
 
 _MembershipList _$MembershipListFromJson(Map<String, dynamic> json) =>

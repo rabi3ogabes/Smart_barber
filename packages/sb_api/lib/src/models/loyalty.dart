@@ -33,7 +33,7 @@ abstract class LoyaltyProgramCard with _$LoyaltyProgramCard {
     @Default([]) List<LoyaltyEntry> history,
   }) = _LoyaltyProgramCard;
 
-  const LoyaltyProgramCard._();
+  const new _();
 
   factory fromJson(Map<String, Object?> json) => _$LoyaltyProgramCardFromJson(json);
 
@@ -53,10 +53,10 @@ abstract class LoyaltyEntry with _$LoyaltyEntry {
   const factory({
     required int id,
     required String type,
+    @UtcDateTimeConverter() required DateTime at,
     @Default(0) int points,
     @Default(0) int punches,
     String? reason,
-    @UtcDateTimeConverter() required DateTime at,
   }) = _LoyaltyEntry;
 
   factory fromJson(Map<String, Object?> json) => _$LoyaltyEntryFromJson(json);

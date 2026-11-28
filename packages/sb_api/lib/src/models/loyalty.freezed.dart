@@ -912,7 +912,7 @@ as DateTime?,
 /// @nodoc
 mixin _$LoyaltyEntry {
 
- int get id; String get type; int get points; int get punches; String? get reason;@UtcDateTimeConverter() DateTime get at;
+ int get id; String get type;@UtcDateTimeConverter() DateTime get at; int get points; int get punches; String? get reason;
 /// Create a copy of LoyaltyEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -926,20 +926,20 @@ $LoyaltyEntryCopyWith<LoyaltyEntry> get copyWith => _$LoyaltyEntryCopyWithImpl<L
 @override
 bool operator ==(Object other) {
   final _this = this as LoyaltyEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoyaltyEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.points, _this.points) || other.points == _this.points)&&(identical(other.punches, _this.punches) || other.punches == _this.punches)&&(identical(other.reason, _this.reason) || other.reason == _this.reason)&&(identical(other.at, _this.at) || other.at == _this.at));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoyaltyEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.at, _this.at) || other.at == _this.at)&&(identical(other.points, _this.points) || other.points == _this.points)&&(identical(other.punches, _this.punches) || other.punches == _this.punches)&&(identical(other.reason, _this.reason) || other.reason == _this.reason));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LoyaltyEntry;
-  return Object.hash(runtimeType,_this.id,_this.type,_this.points,_this.punches,_this.reason,_this.at);
+  return Object.hash(runtimeType,_this.id,_this.type,_this.at,_this.points,_this.punches,_this.reason);
 }
 
 @override
 String toString() {
   final _this = this as LoyaltyEntry;
-  return 'LoyaltyEntry(id: ${_this.id}, type: ${_this.type}, points: ${_this.points}, punches: ${_this.punches}, reason: ${_this.reason}, at: ${_this.at})';
+  return 'LoyaltyEntry(id: ${_this.id}, type: ${_this.type}, at: ${_this.at}, points: ${_this.points}, punches: ${_this.punches}, reason: ${_this.reason})';
 }
 
 
@@ -950,7 +950,7 @@ abstract mixin class $LoyaltyEntryCopyWith<$Res>  {
   factory $LoyaltyEntryCopyWith(LoyaltyEntry value, $Res Function(LoyaltyEntry) _then) = _$LoyaltyEntryCopyWithImpl;
 @useResult
 $Res call({
- int id, String type, int points, int punches, String? reason,@UtcDateTimeConverter() DateTime at
+ int id, String type,@UtcDateTimeConverter() DateTime at, int points, int punches, String? reason
 });
 
 
@@ -967,15 +967,15 @@ class _$LoyaltyEntryCopyWithImpl<$Res>
 
 /// Create a copy of LoyaltyEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? points = null,Object? punches = null,Object? reason = freezed,Object? at = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? at = null,Object? points = null,Object? punches = null,Object? reason = freezed,}) {
   return _then(LoyaltyEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String,points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
+as String,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
+as DateTime,points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
 as int,punches: null == punches ? _self.punches : punches // ignore: cast_nullable_to_non_nullable
 as int,reason: freezed == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
-as String?,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as String?,
   ));
 }
 
@@ -1060,10 +1060,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String type,  int points,  int punches,  String? reason, @UtcDateTimeConverter()  DateTime at)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String type, @UtcDateTimeConverter()  DateTime at,  int points,  int punches,  String? reason)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoyaltyEntry() when $default != null:
-return $default(_that.id,_that.type,_that.points,_that.punches,_that.reason,_that.at);case _:
+return $default(_that.id,_that.type,_that.at,_that.points,_that.punches,_that.reason);case _:
   return orElse();
 
 }
@@ -1081,10 +1081,10 @@ return $default(_that.id,_that.type,_that.points,_that.punches,_that.reason,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String type,  int points,  int punches,  String? reason, @UtcDateTimeConverter()  DateTime at)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String type, @UtcDateTimeConverter()  DateTime at,  int points,  int punches,  String? reason)  $default,) {final _that = this;
 switch (_that) {
 case _LoyaltyEntry():
-return $default(_that.id,_that.type,_that.points,_that.punches,_that.reason,_that.at);case _:
+return $default(_that.id,_that.type,_that.at,_that.points,_that.punches,_that.reason);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1101,10 +1101,10 @@ return $default(_that.id,_that.type,_that.points,_that.punches,_that.reason,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String type,  int points,  int punches,  String? reason, @UtcDateTimeConverter()  DateTime at)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String type, @UtcDateTimeConverter()  DateTime at,  int points,  int punches,  String? reason)?  $default,) {final _that = this;
 switch (_that) {
 case _LoyaltyEntry() when $default != null:
-return $default(_that.id,_that.type,_that.points,_that.punches,_that.reason,_that.at);case _:
+return $default(_that.id,_that.type,_that.at,_that.points,_that.punches,_that.reason);case _:
   return null;
 
 }
@@ -1116,15 +1116,15 @@ return $default(_that.id,_that.type,_that.points,_that.punches,_that.reason,_tha
 @JsonSerializable()
 
 class _LoyaltyEntry implements LoyaltyEntry {
-  const _LoyaltyEntry({required this.id, required this.type, this.points = 0, this.punches = 0, this.reason, @UtcDateTimeConverter() required this.at});
+  const _LoyaltyEntry({required this.id, required this.type, @UtcDateTimeConverter() required this.at, this.points = 0, this.punches = 0, this.reason});
   factory _LoyaltyEntry.fromJson(Map<String, dynamic> json) => _$LoyaltyEntryFromJson(json);
 
 @override final  int id;
 @override final  String type;
+@override@UtcDateTimeConverter() final  DateTime at;
 @override@JsonKey() final  int points;
 @override@JsonKey() final  int punches;
 @override final  String? reason;
-@override@UtcDateTimeConverter() final  DateTime at;
 
 /// Create a copy of LoyaltyEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -1139,18 +1139,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoyaltyEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.points, points) || other.points == points)&&(identical(other.punches, punches) || other.punches == punches)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.at, at) || other.at == at));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoyaltyEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.at, at) || other.at == at)&&(identical(other.points, points) || other.points == points)&&(identical(other.punches, punches) || other.punches == punches)&&(identical(other.reason, reason) || other.reason == reason));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,type,points,punches,reason,at);
+    return Object.hash(runtimeType,id,type,at,points,punches,reason);
 }
 
 @override
 String toString() {
-    return 'LoyaltyEntry(id: $id, type: $type, points: $points, punches: $punches, reason: $reason, at: $at)';
+    return 'LoyaltyEntry(id: $id, type: $type, at: $at, points: $points, punches: $punches, reason: $reason)';
 }
 
 
@@ -1161,7 +1161,7 @@ abstract mixin class _$LoyaltyEntryCopyWith<$Res> implements $LoyaltyEntryCopyWi
   factory _$LoyaltyEntryCopyWith(_LoyaltyEntry value, $Res Function(_LoyaltyEntry) _then) = __$LoyaltyEntryCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String type, int points, int punches, String? reason,@UtcDateTimeConverter() DateTime at
+ int id, String type,@UtcDateTimeConverter() DateTime at, int points, int punches, String? reason
 });
 
 
@@ -1178,15 +1178,15 @@ class __$LoyaltyEntryCopyWithImpl<$Res>
 
 /// Create a copy of LoyaltyEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? points = null,Object? punches = null,Object? reason = freezed,Object? at = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? at = null,Object? points = null,Object? punches = null,Object? reason = freezed,}) {
   return _then(_LoyaltyEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String,points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
+as String,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
+as DateTime,points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
 as int,punches: null == punches ? _self.punches : punches // ignore: cast_nullable_to_non_nullable
 as int,reason: freezed == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
-as String?,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as String?,
   ));
 }
 
