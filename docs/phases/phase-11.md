@@ -148,7 +148,7 @@ States:
 | `phpstan analyse` (Larastan level 6) | **0 errors** |
 | `php artisan test` | **422 tests, all passing** (30 new: 10 hub and WhatsApp, 8 marketing, 12 isolation cases) |
 | `npm run lint` (ESLint, RTL, i18n) / `vue-tsc --noEmit` / `npm run build` | passed (101 files, 1,399 keys) / 0 errors / passed |
-| `tool/flutter_check.sh --build` | GATE_RESULT |
+| `tool/flutter_check.sh --build` | `flutter analyze --fatal-infos` **0 issues** on all 5 members; **160 Flutter tests passing** (13 new); **both APKs build** |
 
 **The tests the prompt asked for:**
 - **Consent and opt-out:**
