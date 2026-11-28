@@ -2,6 +2,7 @@
 
 namespace App\Modules\Smart\Http\Controllers\Api;
 
+use App\Core\Authorization\Access;
 use App\Core\Exceptions\AppException;
 use App\Core\Exceptions\ErrorCode;
 use App\Core\Features\Feature;
@@ -40,7 +41,9 @@ final class StaffQueueController
     public function board(Request $request, ScheduleService $schedules): JsonResponse
     {
         $user = $this->user($request);
-        $branch = $this->branch((string) $request->query('branch', ''));
+        $id = (string) $request->query('branch', '');
+        // Without a branch: the first one this user can see.
+        $branch = $id !== '' ? $this->branch($id) : (Access::visibleBranches($user)->first() ?? throw new AppException(ErrorCode::NotFound));
         QueueAccess::view($user, $branch);
 
         return ApiResponse::success(self::boardData($branch, $user, $this->estimator, $schedules));

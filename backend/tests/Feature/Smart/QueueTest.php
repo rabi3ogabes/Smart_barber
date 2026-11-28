@@ -7,6 +7,7 @@ use App\Core\Features\Feature;
 use App\Core\Identity\Models\CustomerAccount;
 use App\Core\Identity\Models\User;
 use App\Core\Providers\Fakes\LogNotificationChannel;
+use App\Core\Settings\Settings;
 use App\Modules\Booking\Actions\CancelBooking;
 use App\Modules\Booking\Actions\ChangeBookingStatus;
 use App\Modules\Booking\Actions\CreateBooking;
@@ -14,8 +15,11 @@ use App\Modules\Booking\Enums\BookingSource;
 use App\Modules\Booking\Models\Booking;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Smart\Models\QueueEntry;
+use App\Modules\Smart\Support\MatchScorer;
 use App\Modules\Smart\Support\QueueEstimator;
+use App\Modules\Smart\Support\RebookingSettings;
 use Carbon\CarbonImmutable;
+use Inertia\Testing\AssertableInertia;
 use Tests\Support\BookingFixture as F;
 
 /** Barbers A and B work 10:00–18:00 (break 13:00–13:30); a haircut takes 30 + 5 minutes. Now: 11:00 Qatar. */
@@ -193,7 +197,7 @@ it('refuses joining when no barber has time left today, and without the feature'
 it('shows the board in the dashboard and runs it on the session', function () {
     [$f, , $reception] = queueSetup($this);
     $this->actingAs($f->owner, 'web');
-    $this->get($this->salonUrl($f->salon, '/queue'))->assertInertia(fn (Inertia\Testing\AssertableInertia $p) => $p->component('Queue/Index')
+    $this->get($this->salonUrl($f->salon, '/queue'))->assertInertia(fn (AssertableInertia $p) => $p->component('Queue/Index')
         ->where('branch', $f->branch->public_id)->has('services', 2)->where('priorities', ['appointment', 'vip', 'normal']));
     $this->postJson($this->salonUrl($f->salon, '/queue/walk-ins'), ['branch' => $f->branch->public_id, 'name' => 'Xavi', 'phone' => '55100001', 'services' => [$f->haircut->public_id]])->assertCreated();
     $this->getJson($this->salonUrl($f->salon, '/queue/board?branch='.$f->branch->public_id))->assertOk()
@@ -203,14 +207,14 @@ it('shows the board in the dashboard and runs it on the session', function () {
 it('lets managers tune reminders, match weights and the queue size', function () {
     [$f] = queueSetup($this);
     $this->actingAs($f->owner, 'web');
-    $this->get($this->salonUrl($f->salon, '/settings/smart'))->assertInertia(fn (Inertia\Testing\AssertableInertia $p) => $p->component('Settings/Smart')
+    $this->get($this->salonUrl($f->salon, '/settings/smart'))->assertInertia(fn (AssertableInertia $p) => $p->component('Settings/Smart')
         ->where('rebooking.offset_days', 3)->where('weights.specialty', 25)->where('queueMax', 30)->where('stats.sent', 0));
     $valid = ['rebooking' => ['offset_days' => 2, 'cap_days' => 21, 'late_days' => 10, 'quiet_start' => '22:00', 'quiet_end' => '09:00', 'snooze_days' => 14],
         'weights' => ['specialty' => 40, 'history' => 30, 'preferred' => 10, 'rating' => 10, 'availability' => 10, 'load' => 0], 'queue_max' => 12];
-    $this->put($this->salonUrl($f->salon, '/settings/smart'), ['weights' => array_fill_keys(App\Modules\Smart\Support\MatchScorer::FACTORS, 0)] + $valid)->assertSessionHasErrors('weights');
+    $this->put($this->salonUrl($f->salon, '/settings/smart'), ['weights' => array_fill_keys(MatchScorer::FACTORS, 0)] + $valid)->assertSessionHasErrors('weights');
     $this->put($this->salonUrl($f->salon, '/settings/smart'), ['rebooking' => ['quiet_start' => '25:00'] + $valid['rebooking']] + $valid)->assertSessionHasErrors('rebooking.quiet_start');
     $this->put($this->salonUrl($f->salon, '/settings/smart'), $valid)->assertSessionHasNoErrors();
-    expect($f->run(fn () => App\Modules\Smart\Support\RebookingSettings::for($f->salon)))->toMatchArray(['offset_days' => 2, 'cap_days' => 21, 'quiet_start' => '22:00'])
-        ->and($f->run(fn () => App\Core\Settings\Settings::get($f->salon, 'smart.matching.weights')))->toMatchArray(['specialty' => 40, 'load' => 0])
-        ->and($f->run(fn () => App\Core\Settings\Settings::get($f->salon, 'smart.queue.max_waiting')))->toBe(12);
+    expect($f->run(fn () => RebookingSettings::for($f->salon)))->toMatchArray(['offset_days' => 2, 'cap_days' => 21, 'quiet_start' => '22:00'])
+        ->and($f->run(fn () => Settings::get($f->salon, 'smart.matching.weights')))->toMatchArray(['specialty' => 40, 'load' => 0])
+        ->and($f->run(fn () => Settings::get($f->salon, 'smart.queue.max_waiting')))->toBe(12);
 });

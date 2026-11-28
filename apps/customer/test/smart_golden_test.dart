@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smartbarber_customer/features/smart/smart_providers.dart';
 
-import 'fake_api.dart';
 import 'fixtures.dart';
 import 'smart_test.dart' show entryJson, insightJson, overviewJson;
 
