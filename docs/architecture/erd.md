@@ -455,71 +455,77 @@ Matching weights live in `settings` (key `smart.matching.weights`); reminder tim
 
 ---
 
-## 14. Notification and WhatsApp
+## 14. Notification and WhatsApp — as built in Phase 11 (ADR-016)
 
 ```mermaid
 erDiagram
-  notification_templates ||--o{ notification_logs : renders
-  whatsapp_accounts ||--o{ whatsapp_templates : approved
-  customers ||--o{ communication_consents : consents
-  customers ||--o| whatsapp_contacts : "wa contact"
+  notification_logs ||--o| notifications : "in-app copy"
+  whatsapp_accounts ||--o{ whatsapp_templates : synced
+  customers ||--o{ communication_consents : "consent ledger"
+  customers ||--o| whatsapp_contacts : "24 h window"
+  campaigns ||--o{ notification_logs : sends
 ```
 
-**notification_templates** · (`salon_id` null = platform default)
-`event_key` str(80) · `channel` enum(push, in_app, email, whatsapp, sms) · `locale` char(2) · `subject` · `body` text · `whatsapp_template_id` null · `is_active`
+**notification_templates** · T (the salon's own wording; defaults live in `lang/{ar,en}/notifications.php`)
+`event_key` str(80) · `channel` (push, in_app, email, whatsapp, sms) · `locale` char(2) · `subject` null · `body` text · `whatsapp_template` null (approved template name) · `is_active`
 UQ (`salon_id`, `event_key`, `channel`, `locale`)
 
-**notification_logs** · T
-`notifiable_type` · `notifiable_id` · `event_key` · `channel` · `template_id` null · `campaign_id` null · `status` enum(queued, sent, delivered, read, failed, suppressed) · `provider` · `provider_message_id` · `error` text · `payload` json · `sent_at` · `delivered_at` · `read_at`
-Index (`provider`, `provider_message_id`), (`salon_id`, `created_at`)
+**notification_logs** · T · one row per channel per attempt to notify
+`notifiable_type` · `notifiable_id` · `event_key` · `channel` · `locale` · `campaign_id` null · `status` (queued, sent, delivered, read, failed, suppressed) · `reason` null (why suppressed) · `provider` · `provider_message_id` · `error` text · `variables` json (incl. `dedupe`) · `rendered` json · `attempts` · `sent_at` · `delivered_at` · `read_at` · `failed_at`
+Index (`provider`, `provider_message_id`), (`salon_id`, `created_at`), (`notifiable_type`, `notifiable_id`, `event_key`), (`campaign_id`, `status`)
 
-**notifications** (Laravel database notifications, used by the in-app centre) plus the column `salon_id`.
+**notifications** · pid · T · the in-app centres (own table, not Laravel's database notifications)
+`notifiable_type` · `notifiable_id` · `event_key` · `title` · `body` · `data` json (link, ids) · `notification_log_id` null · `read_at` · `created_at`
 
-**notification_preferences** · T
-`owner_type` · `owner_id` · `category` enum(booking, reminders, loyalty, marketing, staff_alerts) · `channel` · `enabled` · `quiet_hours` json null
-UQ (`owner_type`, `owner_id`, `category`, `channel`)
+Customer notification preferences stay on `customer_accounts.notification_preferences` (Phase 5: `booking_updates`, `reminders`, `offers`).
 
 **communication_consents** · T · append-only
-`customer_id` · `channel` · `action` enum(opt_in, opt_out) · `source` (app, STOP keyword, staff, import) · `created_at`
+`customer_id` · `channel` (whatsapp, sms, email) · `scope` (all, marketing) · `action` (opt_in, opt_out) · `source` (app, keyword, staff, import) · `actor_type` · `actor_id` · `created_at` — the latest row per (customer, channel, scope) wins
 
 **whatsapp_accounts** · T
-`provider` · `waba_id` · `phone_number_id` · `display_number` · `credentials` text encrypted · `status` enum(pending, active, disabled) · UQ (`salon_id`)
+`provider` (cloud_api) · `waba_id` · `phone_number_id` UQ · `display_number` · `credentials` text encrypted · `status` (pending, active, disabled) · `templates_synced_at` · UQ (`salon_id`)
 
 **whatsapp_templates** · T
-`whatsapp_account_id` · `name` · `language` · `category` enum(utility, marketing, authentication) · `status` enum(approved, pending, rejected, paused) · `components` json · `synced_at` · UQ (`whatsapp_account_id`, `name`, `language`)
+`whatsapp_account_id` · `name` · `language` · `category` (utility, marketing, authentication) · `status` (approved, pending, rejected, paused) · `components` json · `body_params` · `synced_at` · UQ (`whatsapp_account_id`, `name`, `language`)
 
 **whatsapp_contacts** · T
-`customer_id` · `wa_id` · `last_inbound_at` (the 24 h service window) · `opted_out_at` null · UQ (`salon_id`, `customer_id`)
+`customer_id` · `wa_id` · `last_inbound_at` (opens the 24 h service window) · UQ (`salon_id`, `customer_id`). Opt-outs live in the consent ledger, not here.
+
+**whatsapp_webhook_events** · platform · `event_key` UQ · `created_at` — makes webhook processing idempotent
 
 ---
 
-## 15. Marketing
+## 15. Marketing — as built in Phase 11 (ADR-016)
 
 ```mermaid
 erDiagram
   segments ||--o{ campaigns : targets
   campaigns ||--o{ campaign_recipients : sends
+  automation_rules ||--o{ campaigns : creates
   offer_codes ||--o{ offer_code_redemptions : redeemed
   campaigns }o--o| offer_codes : offers
+  campaign_recipients }o--o| bookings : attributed
 ```
 
-**segments** · pid · T
-`name` · `rules` json (typed rule tree) · `cached_count` int · `counted_at`
+**segments** · pid · T · soft deletes
+`name` · `rules` json (`{match, rules: [{field, op, value}]}`) · `cached_count` · `counted_at`
 
 **campaigns** · pid · T
-`name` · `channel` · `template_ref` · `segment_id` · `offer_code_id` null · `variants` json null (A/B) · `scheduled_at` · `status` enum(draft, pending_approval, approved, sending, sent, cancelled) · `created_by` · `approved_by` null · `approved_at` · `frequency_cap_days` small · `stats` json cached
+`name` · `channel` · `content` json (`{ar|en: {title, body}}`) · `variant_b` json null (A/B) · `whatsapp_template` null · `whatsapp_params` json null · `segment_id` null · `rules` json (frozen at submit) · `offer_code_id` null · `automation_rule_id` null · `scheduled_at` · `status` (draft, pending_approval, approved, sending, sent, cancelled) · `created_by` · `submitted_at` · `approved_by` · `approved_at` · `rejection_reason` · `sending_started_at` · `sent_at` · `frequency_cap_days` (7) · `attribution_days` (7)
+Index (`salon_id`, `status`, `scheduled_at`)
 
 **campaign_recipients** · T
-`campaign_id` · `customer_id` · `variant` char(1) · `notification_log_id` null · `status` · `clicked_at` · `attributed_booking_id` null · UQ (`campaign_id`, `customer_id`)
+`campaign_id` · `customer_id` · `variant` (A, B) · `status` (queued, sent, suppressed, capped, failed) · `reason` · `notification_log_id` null · `token` UQ (click tracking) · `sent_at` · `clicked_at` · `attributed_booking_id` null · `attributed_at`
+UQ (`campaign_id`, `customer_id`) · Index (`customer_id`, `status`, `sent_at`) for the frequency cap
 
 **offer_codes** · pid · T
-`code` str(40) · `calc` enum(fixed, percent) · `value` int · `max_uses` int null · `per_customer_limit` small · `service_ids` json null · `starts_at` · `ends_at` · `is_active` · UQ (`salon_id`, `code`)
+`code` str(40) · `calc` (fixed: minor units, percent: basis points) · `value` · `max_uses` null · `per_customer_limit` (1) · `service_ids` json null (null = whole sale) · `starts_at` · `ends_at` · `is_active` · UQ (`salon_id`, `code`)
 
 **offer_code_redemptions** · T · append-only
-`offer_code_id` · `customer_id` · `pos_order_id` null · `booking_id` null · `created_at`
+`offer_code_id` · `customer_id` null · `pos_order_id` · `pos_order_discount_id` UQ · `amount` · `created_at`
 
-**automation_rules** · T
-`type` enum(reactivation, birthday, …) · `config` json (e.g. inactive_days 45) · `campaign_blueprint` json · `is_active` · `last_run_at`
+**automation_rules** · pid · T
+`type` (reactivation) · `name` · `config` json (`inactive_days`, `repeat_days`) · `blueprint` json (channel, content, WhatsApp template, offer code) · `is_active` · `created_by` · `approved_by` · `approved_at` · `last_run_at`
 
 ---
 
@@ -619,4 +625,4 @@ Every table above marked **T** must:
 2. appear in the TenantIsolation dataset (`tests/Feature/TenantIsolation`),
 3. resolve route bindings by `public_id` *through the scoped query*, so another salon's id returns 404, never 403.
 
-Tables with a nullable `salon_id` (platform defaults: `haircut_styles`, `notification_templates`, `roles`) use a `BelongsToSalonOrPlatform` variant. It reads `salon_id = current OR salon_id IS NULL` and writes only the current salon's rows.
+Tables with a nullable `salon_id` (platform defaults: `haircut_styles`, `roles`; `notification_templates` keeps its defaults in the lang files instead, ADR-016) use a `BelongsToSalonOrPlatform` variant. It reads `salon_id = current OR salon_id IS NULL` and writes only the current salon's rows.

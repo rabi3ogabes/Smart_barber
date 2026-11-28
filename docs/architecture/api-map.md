@@ -237,6 +237,38 @@ Error codes: `QUEUE_ALREADY_JOINED`, `QUEUE_CLOSED`, `QUEUE_FULL`, `QUEUE_INVALI
 
 ---
 
+## Phase 11 — Notifications, WhatsApp and marketing
+
+As built (ADR-016). Customer routes take `?salon=`; the customer comes from the signed-in account only. Staff routes use the token's salon.
+
+| Method | Path | Auth | Perm / feature | Idem | Notes |
+|---|---|---|---|---|---|
+| GET | `/customer/notifications?salon&cursor?` | customer | own | | My centre, newest first, 20 per page; `meta.next_cursor`, `meta.unread`. Items: `id, event, title, body, link, read, created_at` (text already rendered in my language) |
+| GET | `/customer/notifications/unread?salon` | customer | own | | `{unread}` for the bell |
+| POST | `/customer/notifications/{id}/read?salon` · `/read-all` | customer | own | | Another customer's id is 404 |
+| GET / PUT | `/customer/communication-consents?salon` | customer | own | | `{whatsapp_available, whatsapp_updates, whatsapp_offers, sms_offers}`; each change appends to the consent ledger (source `app`) |
+| GET | `/staff/notifications?cursor?` · `/unread` | staff | own | | Same shapes; links are app paths (`/booking/{id}`, `/me/schedule`, `/time-off`) |
+| POST | `/staff/notifications/{id}/read` · `/read-all` | staff | own | | |
+| POST | `/staff/customers/{customer}/communication-consent` | staff | CustomerPolicy `update` | | `{channel: whatsapp\|sms\|email, scope: all\|marketing, granted}` — consent given in person, recorded with the staff member |
+| GET | `/webhooks/whatsapp` | none | `hub.verify_token` | | Meta's verification handshake |
+| POST | `/webhooks/whatsapp` | `X-Hub-Signature-256` | | ✓ (event keys) | Statuses (sent / delivered / read / failed, forward only) and inbound messages (24 h window, STOP / START); 401 on a bad signature; processed in a queued job |
+| GET | `/c/{token}` (root domain, web) | none | | | Records the first click on a marketing link, then redirects to `smartbarber://salon/{slug}` |
+
+Dashboard (session, `feature:marketing` unless noted):
+- `/marketing` (campaigns), `/marketing/campaigns/{c}` (editor, report), `POST /marketing/campaigns`, `PUT …/{c}`, `POST …/{c}/{submit|approve|reject|cancel}`, `GET …/{c}/report` — `campaign.view` / `campaign.create` / `campaign.approve`.
+- `/marketing/segments` (+ `POST preview` for the live count and reachable-by-channel counts, `POST`, `PUT`, `DELETE`).
+- `/marketing/offer-codes` (`GET`, `POST`, `PUT`); POS: `POST /pos/orders/{order}/offer-code`.
+- `/marketing/automations` (`GET`, `POST`, `PUT`, `POST …/{rule}/approve`).
+- `/notifications/feed`, `POST /notifications/{id}/read`, `POST /notifications/read-all` — the bell (any signed-in user, their own).
+- `/settings/notifications` (`PUT …/channels`, `PUT …/templates`) — `notification.templates.manage`.
+- `/settings/whatsapp` (`PUT`, `POST …/sync`) — `feature:whatsapp`, `whatsapp.settings.manage`.
+
+Scheduled: `marketing:dispatch` (every minute), `marketing:automations` (daily 11:05), `notifications:membership-expiring` (daily 10:05).
+
+Error codes: `CAMPAIGN_INVALID_TRANSITION` (409), `CAMPAIGN_INCOMPLETE` (422), `CAMPAIGN_SELF_APPROVAL` (403), `OFFER_CODE_INVALID` (422), `OFFER_CODE_USED_UP` (409).
+
+---
+
 ## Dashboard (Inertia web routes), phases 1–6
 
 These routes call the same Actions as the API. They are listed so permissions get tested on them too. All live under `{slug}.smartbarber.app`.

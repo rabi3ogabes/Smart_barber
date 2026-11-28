@@ -160,6 +160,18 @@ it('sends WhatsApp only with the customer’s opt-in, from the salon’s number,
         ->and($wa->sent[0]['parameters'][0])->toBe('Ali')->and($wa->sent[0]['parameters'][2])->toBe('17:00');
 });
 
+it('isolates every WhatsApp template parameter for an Arabic customer', function () {
+    [$f, $account, , $wa] = hub($this, 'ar');
+    whatsappReady($f);
+    $f->run(fn () => ConsentLedger::record($f->customer, 'whatsapp', 'all', true, 'app', $account));
+    bookFor($f, '15:00');
+
+    expect($wa->sent)->toHaveCount(1)
+        ->and($wa->sent[0])->toMatchArray(['template' => 'booking_confirmed', 'language' => 'ar'])
+        ->and($wa->sent[0]['parameters'][0])->toBe(FSI.'Ali'.PDI)
+        ->and($wa->sent[0]['parameters'][2])->toBe(FSI.'15:00'.PDI);
+});
+
 it('updates delivery from signed webhooks, once, and honours STOP and START', function () {
     [$f, $account, , $wa] = hub($this);
     whatsappReady($f);

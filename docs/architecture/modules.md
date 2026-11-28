@@ -189,11 +189,12 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Emits:** `QueueChanged` (branch channel, `queue.changed`), `QueueEntryUpdated` (customer channel, `queue.updated`); notifications `smart.rebooking_due`, `queue.you_are_next`, `queue.called` through `NotificationChannel` (real delivery in Phase 11).
 **Depends on:** Booking (availability, CreateBooking, statuses), Catalog, Staff (schedules, barbers), Customer, HairHistory (style → specialty), Core.
 
-### Notification (L7)
-**Responsibility:** NotificationService routing, templates, the in-app centre, logs, preferences, consent, WhatsApp account, templates and webhooks, SMS, email and push sending (all queued).
-**Public actions:** `Notify` (implements `Core\Contracts\NotificationChannel`), `SyncWhatsAppTemplates`, `RecordConsent`, `ProcessWhatsAppWebhook`.
-**Listens:** the Booking*, Queue*, Membership*, LoyaltyRewardReady, InvoiceIssued, RebookingDue, LowStockReached and TimeOffRequested events.
-**Depends on:** Smart, Loyalty, Membership, Pos, Booking, Customer, Core.
+### Notification (L7) — as built in Phase 11 (ADR-016)
+**Responsibility:** routing every event to its channels (push, in-app, email, WhatsApp, SMS) by salon settings, customer preferences and consent; templates per event, channel and language; the in-app centres; `notification_logs`; the consent ledger; WhatsApp accounts, template sync and webhooks.
+**Public actions:** `NotificationService::send` (implements `Core\Contracts\NotificationChannel`), `NotifyExpiringMemberships` (daily `notifications:membership-expiring`); jobs `SendNotification` (one per channel), `SyncWhatsAppTemplates`, `ProcessWhatsAppWebhook`; support `NotificationCatalog`, `NotificationRouter`, `ConsentLedger`, `TemplateRenderer`, `VariableEnricher`, `Recipient`, `InAppPresenter`.
+**Providers:** `FcmPushProvider` (`PushProvider`), `CloudApiWhatsAppProvider` (`WhatsAppProvider`), Laravel mail (`NotificationMail`); SMS stays on the log provider. Bound in `NotificationServiceProvider` when configured, otherwise the fakes.
+**Listens:** `BookingConfirmed`, `BookingRescheduled`, `BookingCancelled`, `BookingCreated` (staff alert for app bookings), `LoyaltyRewardReady`, `PosOrderCompleted` (receipt). Earlier phases' direct calls (reminders, queue, rebooking, time off) go through the contract.
+**Depends on:** Booking, Customer, Staff, Loyalty, Membership, Pos (read for variables), Core.
 
 ### Analytics (L7)
 **Responsibility:** `metrics_daily` aggregation, KPI queries, CSV export.
@@ -201,11 +202,11 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Read services:** `KpiQuery::*`, which the Assistant tools use.
 **Depends on:** read-only access to Commission, Loyalty, Membership, Pos, Booking, Customer.
 
-### Marketing (L8)
-**Responsibility:** segments, campaigns with approval, recipients, offer codes (also a PriceAdjuster), automation rules, attribution.
-**Public actions:** `EvaluateSegment`, `SubmitCampaign`, `ApproveCampaign`, `SendCampaignBatch` (job), `RunAutomationRules` (scheduled), `RedeemOfferCode`.
-**Listens:** `BookingCreated` (attribution).
-**Depends on:** Notification, Customer, Catalog, Analytics (read).
+### Marketing (L8) — as built in Phase 11 (ADR-016)
+**Responsibility:** segments, campaigns with maker-checker approval, recipients, throttled sending with a frequency cap and A/B split, offer codes at the POS, reactivation automations, click tracking and booking attribution, reports.
+**Public actions:** `ManageCampaigns` (submit, approve, reject, cancel), `DispatchCampaigns` (every minute `marketing:dispatch`), job `SendCampaignBatch`, `OfferCodes` (apply at the till, redeem on completion), `RunAutomationRules` (daily `marketing:automations`); support `SegmentRules`, `Reachability`, `CampaignReport`, `CampaignPresenter`.
+**Listens:** `BookingCreated` (attribution), `PosOrderCompleted` (offer-code redemptions).
+**Depends on:** Notification (send, router, consent), Customer, Booking, Pos, Catalog, Staff, Membership, Loyalty (read for segments), Core.
 
 ### Assistant (L8)
 **Responsibility:** the safe tool library, LLM orchestration with function calling, conversations, the number-provenance check.
