@@ -10,6 +10,7 @@ use App\Core\Identity\Models\PlatformAdmin;
 use App\Core\Identity\Models\RefreshToken;
 use App\Core\Identity\Models\User;
 use App\Core\Tenancy\BelongsToSalon;
+use App\Core\Tenancy\BelongsToSalonOrPlatform;
 use App\Core\Tenancy\Models\Salon;
 use App\Modules\Payment\Models\GatewayWebhookEvent;
 use Illuminate\Database\Eloquent\Model;
@@ -50,9 +51,10 @@ function appModels(): array
 
 it('makes every model tenant-scoped or explicitly allow-listed', function () {
     foreach (appModels() as $class) {
-        $scoped = in_array(BelongsToSalon::class, class_uses_recursive($class), true);
+        $traits = class_uses_recursive($class);
+        $scoped = in_array(BelongsToSalon::class, $traits, true) || in_array(BelongsToSalonOrPlatform::class, $traits, true);
         expect($scoped || array_key_exists($class, NON_TENANT_MODELS))
-            ->toBeTrue("{$class} must use BelongsToSalon or be added to NON_TENANT_MODELS with a reason");
+            ->toBeTrue("{$class} must use BelongsToSalon (or BelongsToSalonOrPlatform) or be added to NON_TENANT_MODELS with a reason");
     }
 });
 

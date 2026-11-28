@@ -88,4 +88,9 @@ return [
     'MEMBERSHIP_QUOTA_USED' => 'The membership’s included uses for this term are used up.',
     'MEMBERSHIP_PAUSE_NOT_ALLOWED' => 'This pause isn’t allowed by the plan.',
     'MEMBERSHIP_INVALID_TRANSITION' => 'This membership can’t make that change in its current state.',
+    'PHOTO_CONSENT_REQUIRED' => 'The customer hasn’t agreed to photos at this salon. Ask them first.',
+    'HAIR_HISTORY_NOT_OPEN' => 'History can be recorded once the service has started.',
+    'HAIR_STYLE_INVALID' => 'Choose a style from the list.',
+    'HAIR_PHOTO_LIMIT' => 'This visit already has the maximum number of photos.',
+    'NOTHING_TO_REPEAT' => 'There’s no completed visit to repeat yet.',
 ];

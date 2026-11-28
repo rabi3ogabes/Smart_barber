@@ -66,6 +66,7 @@ require base_path('app/Modules/Catalog/routes/api.php');
 require base_path('app/Modules/Customer/routes/api.php');
 require base_path('app/Modules/Booking/routes/api.php');
 require base_path('app/Modules/Pos/routes/api.php');
+require base_path('app/Modules/HairHistory/routes/api.php');
 require base_path('app/Modules/Membership/routes/api.php');
 require base_path('app/Modules/Loyalty/routes/api.php');
 

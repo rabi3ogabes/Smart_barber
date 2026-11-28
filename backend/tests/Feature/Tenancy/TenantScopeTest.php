@@ -3,6 +3,7 @@
 use App\Core\Features\Feature;
 use App\Core\Features\SalonFeature;
 use App\Core\Identity\Models\User;
+use App\Core\Media\Media;
 use App\Core\Settings\Setting;
 use App\Core\Settings\Settings;
 use App\Core\Tenancy\Models\Branch;
@@ -19,6 +20,11 @@ use App\Modules\Catalog\Models\ServiceBundle;
 use App\Modules\Catalog\Models\ServiceCategory;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Customer\Models\CustomerDue;
+use App\Modules\HairHistory\Models\FavouriteStyle;
+use App\Modules\HairHistory\Models\HaircutStyle;
+use App\Modules\HairHistory\Models\HairHistory;
+use App\Modules\HairHistory\Models\HairHistoryPhoto;
+use App\Modules\HairHistory\Models\PhotoConsent;
 use App\Modules\Inventory\Models\Product;
 use App\Modules\Loyalty\Models\LoyaltyAccount;
 use App\Modules\Loyalty\Models\LoyaltyProgram;
@@ -146,6 +152,18 @@ dataset('tenant models', [
     'customer memberships' => [fn () => tenantMembership()],
     'membership usages' => [fn () => MembershipUsage::query()->create(['customer_membership_id' => tenantMembership()->id, 'service_id' => Service::factory()->create()->id, 'type' => 'use', 'quantity' => 1, 'used_at' => now()])],
     'membership charges' => [fn () => MembershipCharge::query()->create(['customer_membership_id' => tenantMembership()->id, 'period_start' => '2027-01-01', 'period_end' => '2027-01-31', 'status' => 'paid', 'kind' => 'purchase'])],
+    'hair history' => [fn () => HairHistory::query()->create(['customer_id' => Customer::query()->create(['name' => 'H', 'phone' => '+97455000081'])->id])],
+    'photo consents' => [fn () => PhotoConsent::query()->create(['customer_id' => Customer::query()->create(['name' => 'P', 'phone' => '+97455000082'])->id, 'action' => 'granted', 'policy_version' => 'v1', 'channel' => 'app'])],
+    'favourite styles' => [fn () => FavouriteStyle::query()->create(['customer_id' => Customer::query()->create(['name' => 'F', 'phone' => '+97455000083'])->id, 'haircut_style_id' => HaircutStyle::query()->create(['name' => ['ar' => 'x', 'en' => 'x'], 'kind' => 'hair', 'category' => 'other'])->id])],
+    'hair history photos' => [function () {
+        $customer = Customer::query()->create(['name' => 'Q', 'phone' => '+97455000084']);
+        $history = HairHistory::query()->create(['customer_id' => $customer->id]);
+        $consent = PhotoConsent::query()->create(['customer_id' => $customer->id, 'action' => 'granted', 'policy_version' => 'v1', 'channel' => 'app']);
+        $media = new Media(['collection' => 'hair-history', 'disk' => 'media', 'path' => 'x.jpg', 'mime' => 'image/jpeg', 'size_bytes' => 1, 'visibility' => 'private', 'contains_pii' => true]);
+        $media->save();
+
+        return HairHistoryPhoto::query()->create(['hair_history_id' => $history->id, 'media_id' => $media->id, 'angle' => 'front', 'consent_id' => $consent->id]);
+    }],
 ]);
 
 function tenantMembership(): CustomerMembership

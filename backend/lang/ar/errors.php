@@ -88,4 +88,9 @@ return [
     'MEMBERSHIP_QUOTA_USED' => 'استُنفدت الاستخدامات المشمولة في هذه الفترة.',
     'MEMBERSHIP_PAUSE_NOT_ALLOWED' => 'هذا الإيقاف المؤقت غير مسموح في الخطة.',
     'MEMBERSHIP_INVALID_TRANSITION' => 'لا يمكن إجراء هذا التغيير على العضوية في حالتها الحالية.',
+    'PHOTO_CONSENT_REQUIRED' => 'لم يوافق العميل على التصوير في هذا الصالون. اسأله أولاً.',
+    'HAIR_HISTORY_NOT_OPEN' => 'يمكن تسجيل السجل بعد بدء الخدمة.',
+    'HAIR_STYLE_INVALID' => 'اختر قصة من القائمة.',
+    'HAIR_PHOTO_LIMIT' => 'لهذه الزيارة الحد الأقصى من الصور.',
+    'NOTHING_TO_REPEAT' => 'لا توجد زيارة مكتملة لتكرارها بعد.',
 ];

@@ -4,6 +4,7 @@ use App\Core\CoreServiceProvider;
 use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
 use App\Modules\Customer\CustomerServiceProvider;
+use App\Modules\HairHistory\HairHistoryServiceProvider;
 use App\Modules\Inventory\InventoryServiceProvider;
 use App\Modules\Loyalty\LoyaltyServiceProvider;
 use App\Modules\Membership\MembershipServiceProvider;
@@ -25,6 +26,7 @@ return [
     BookingServiceProvider::class,
     InventoryServiceProvider::class,
     PosServiceProvider::class,
+    HairHistoryServiceProvider::class,
     MembershipServiceProvider::class,
     LoyaltyServiceProvider::class,
     HorizonServiceProvider::class,

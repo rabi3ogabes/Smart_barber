@@ -13,9 +13,8 @@ use App\Modules\Booking\Models\BookingItem;
 use App\Modules\Booking\Models\BookingReview;
 use App\Modules\Booking\Support\BookingPresenter;
 use App\Modules\Booking\Support\CustomerBookings;
+use App\Modules\Booking\Support\LastVisit;
 use App\Modules\Catalog\Models\Service;
-use App\Modules\Catalog\Models\ServiceAddon;
-use App\Modules\Catalog\Models\ServiceBundle;
 use App\Modules\Catalog\Pricing\PricingService;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Salon\Http\Controllers\Api\PublicSalonController;
@@ -81,7 +80,7 @@ final class CustomerHomeController
             ],
             'branch' => $branch?->public_id,
             'next_appointment' => $customer === null ? null : $this->next($customer),
-            'book_again' => $customer === null ? null : $this->bookAgain($customer),
+            'book_again' => $customer === null ? null : LastVisit::draft($customer),
             'review_prompt' => $customer === null ? null : $this->reviewPrompt($customer),
             'popular_services' => $branch === null ? [] : $this->popular($branch),
             'features' => [
@@ -102,42 +101,6 @@ final class CustomerHomeController
             ->orderBy('starts_at')->first();
 
         return $booking === null ? null : BookingPresenter::forCustomer($booking);
-    }
-
-    /**
-     * "Book again": the last completed visit as a ready selection. The app pre-fills the stepper;
-     * the server re-prices and re-checks everything when the customer books.
-     *
-     * @return array<string, mixed>|null
-     */
-    private function bookAgain(Customer $customer): ?array
-    {
-        $last = Booking::query()->where('customer_id', $customer->id)->where('status', BookingStatus::Completed)
-            ->with(['items', 'barber', 'branch'])->latest('starts_at')->first();
-        if ($last === null || $last->branch === null || ! $last->branch->is_active) {
-            return null;
-        }
-
-        $ids = fn (string $type, string $column, string $model) => $last->items->where('type', $type)->pluck($column)->filter()
-            ->map(fn ($id) => $model::query()->whereKey($id)->value('public_id'))->filter()->values()->all();
-        $services = $ids('service', 'service_id', Service::class);
-        $addons = $ids('addon', 'addon_id', ServiceAddon::class);
-        $bundles = $ids('bundle', 'bundle_id', ServiceBundle::class);
-        if ($services === [] && $bundles === []) {
-            return null;
-        }
-        $barber = $last->barber !== null && $last->barber->is_bookable && $last->barber->trashed() === false ? $last->barber : null;
-
-        return [
-            'booking' => $last->public_id,
-            'branch' => $last->branch->public_id,
-            'barber' => $barber === null ? null : ['id' => $barber->public_id, 'name' => $barber->getTranslations('display_name')],
-            'services' => $services,
-            'addons' => $addons,
-            'bundles' => $bundles,
-            'names' => $last->items->map(fn (BookingItem $i) => $i->getTranslations('name'))->values(),
-            'last_visit_at' => $last->starts_at->toIso8601ZuluString(),
-        ];
     }
 
     /**

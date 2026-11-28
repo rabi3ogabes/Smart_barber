@@ -95,6 +95,11 @@ enum ErrorCode: string
     case MembershipQuotaUsed = 'MEMBERSHIP_QUOTA_USED';
     case MembershipPauseNotAllowed = 'MEMBERSHIP_PAUSE_NOT_ALLOWED';
     case MembershipInvalidTransition = 'MEMBERSHIP_INVALID_TRANSITION';
+    case PhotoConsentRequired = 'PHOTO_CONSENT_REQUIRED';
+    case HairHistoryNotOpen = 'HAIR_HISTORY_NOT_OPEN';
+    case HairStyleInvalid = 'HAIR_STYLE_INVALID';
+    case HairPhotoLimit = 'HAIR_PHOTO_LIMIT';
+    case NothingToRepeat = 'NOTHING_TO_REPEAT';
 
     public function status(): int
     {
@@ -123,6 +128,9 @@ enum ErrorCode: string
             self::MembershipQuotaUsed, self::MembershipPauseNotAllowed => 422,
             self::LoyaltyRulesLocked, self::LoyaltyNotAvailable, self::LoyaltyAlreadyApplied, self::LoyaltyRewardUnavailable,
             self::MembershipAlreadyActive, self::MembershipNotUsable, self::MembershipInvalidTransition => 409,
+            self::PhotoConsentRequired, self::HairHistoryNotOpen => 409,
+            self::HairStyleInvalid, self::HairPhotoLimit => 422,
+            self::NothingToRepeat => 404,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,

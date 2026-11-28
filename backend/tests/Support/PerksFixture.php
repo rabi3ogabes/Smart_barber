@@ -116,6 +116,11 @@ final class PerksFixture
 
     public function addon(): ServiceAddon
     {
-        return $this->p->run(fn () => $this->p->b->haircut->addons()->create(['name' => ['ar' => 'غسيل', 'en' => 'Wash'], 'price' => 1500, 'extra_minutes' => 10]));
+        return $this->p->run(function () {
+            $addon = ServiceAddon::query()->create(['name' => ['ar' => 'غسيل', 'en' => 'Wash'], 'price' => 1500, 'extra_minutes' => 10]);
+            $addon->syncServices([$this->p->b->haircut->id]);
+
+            return $addon;
+        });
     }
 }

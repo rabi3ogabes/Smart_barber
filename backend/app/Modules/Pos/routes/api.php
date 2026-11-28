@@ -1,6 +1,8 @@
 <?php
 
 use App\Modules\Pos\Http\Controllers\Api\CustomerInvoiceController;
+use App\Modules\Pos\Http\Controllers\Api\StaffBookingSaleController;
+use App\Modules\Pos\Http\Controllers\Api\StaffRevenueController;
 use App\Modules\Pos\Http\Controllers\PosOrderController;
 use App\Modules\Pos\Http\Controllers\Web\InvoiceController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +19,10 @@ Route::prefix('staff')->name('api.staff.')->middleware(['auth:staff', 'tenant.to
     Route::post('pos/orders/{order}/complete', [PosOrderController::class, 'complete'])->middleware('idempotent')->name('pos.orders.complete');
     Route::post('pos/orders/{order}/refunds', [PosOrderController::class, 'refund'])->middleware('idempotent')->name('pos.orders.refunds');
     Route::post('pos/orders/{order}/void', [PosOrderController::class, 'void'])->name('pos.orders.void');
+    // Phase 8: the barber's handoff to the till and their own revenue today.
+    Route::post('bookings/{booking}/sale', [StaffBookingSaleController::class, 'open'])->middleware('idempotent:optional')->name('bookings.sale');
+    Route::post('bookings/{booking}/sale/items', [StaffBookingSaleController::class, 'addItem'])->middleware('idempotent')->name('bookings.sale.items');
+    Route::get('me/revenue', StaffRevenueController::class)->name('me.revenue');
     Route::post('invoices/{invoice}/send', [InvoiceController::class, 'send'])->middleware('idempotent:optional')->name('invoices.send');
 });
 
