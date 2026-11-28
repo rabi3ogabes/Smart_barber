@@ -47,7 +47,6 @@ const fmt = (m: number): string =>
     new Intl.NumberFormat(locale.value === 'ar' ? 'ar-QA' : 'en-GB', {
         style: 'currency',
         currency: props.due.currency,
-        numberingSystem: 'latn',
     }).format(m / 10 ** props.scale);
 const changeFor = (r: Row): number | null => {
     if (methodOf(r.method)?.type !== 'cash' || r.tendered === '') return null;

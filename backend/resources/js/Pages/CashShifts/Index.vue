@@ -45,7 +45,6 @@ const when = (iso: string | null): string =>
               timeZone: props.branch.timezone,
               dateStyle: 'medium',
               timeStyle: 'short',
-              numberingSystem: 'latn',
           }).format(new Date(iso))
         : '—';
 
@@ -83,7 +82,6 @@ const fmt = (minor: number): string =>
     new Intl.NumberFormat(locale.value === 'ar' ? 'ar-QA' : 'en-GB', {
         style: 'currency',
         currency: props.currency,
-        numberingSystem: 'latn',
     }).format(minor / 10 ** scale);
 const close = (): void => {
     closeError.value = amountError(closeForm.counted_cash);

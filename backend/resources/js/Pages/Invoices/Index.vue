@@ -37,7 +37,6 @@ const fmt = (iso: string): string =>
         timeZone: props.timezone,
         dateStyle: 'medium',
         timeStyle: 'short',
-        numberingSystem: 'latn',
     }).format(new Date(iso));
 const drawer = ref(false);
 const orderId = ref<string | null>(null);

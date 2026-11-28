@@ -49,7 +49,6 @@ const when = (iso: string): string =>
         timeZone: props.timezone,
         dateStyle: 'medium',
         timeStyle: 'short',
-        numberingSystem: 'latn',
     }).format(new Date(iso));
 
 // Refund

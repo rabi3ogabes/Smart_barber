@@ -7,7 +7,7 @@
 <style>
     body { font-family: plex, 'IBM Plex Sans Arabic', sans-serif; color: #1c1917; font-size: 10.5pt; margin: 0; }
     .wrap { max-width: 760px; margin: 0 auto; padding: {{ $pdf ? '0' : '24px 16px' }}; }
-    .ar { font-family: plex, 'IBM Plex Sans Arabic', sans-serif; direction: rtl; }
+    .ar { font-family: plex, 'IBM Plex Sans Arabic', sans-serif; {{ $pdf ? '' : 'direction: rtl;' }} }
     .muted { color: #6b645c; }
     h1 { font-size: 16pt; margin: 0 0 4px; }
     table { width: 100%; border-collapse: collapse; }

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $invoice->number }}</title>
 <style>
-    @page { size: 80mm auto; margin: 3mm; }
+    @if (! $pdf) @page { size: 80mm auto; margin: 3mm; } @endif
     body { font-family: plex, 'IBM Plex Sans Arabic', monospace, sans-serif; color: #000; font-size: 8.5pt; margin: 0; }
     .wrap { width: {{ $pdf ? 'auto' : '72mm' }}; margin: 0 auto; padding: {{ $pdf ? '0' : '8px 0' }}; }
     .c { text-align: center; }
-    .ar { direction: rtl; }
+    .ar { {{ $pdf ? '' : 'direction: rtl;' }} }
     table { width: 100%; border-collapse: collapse; }
     td { padding: 1px 0; vertical-align: top; }
     .num { text-align: right; white-space: nowrap; }

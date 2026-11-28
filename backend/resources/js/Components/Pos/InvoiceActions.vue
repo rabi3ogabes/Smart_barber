@@ -8,7 +8,7 @@ import { json } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
 
 /** Print the 80 mm receipt, open the A4 PDF, or send a signed link by email / WhatsApp. */
-const props = defineProps<{ invoiceId: string; canSend?: boolean }>();
+const props = withDefaults(defineProps<{ invoiceId: string; canSend?: boolean }>(), { canSend: true });
 const { t } = useI18n();
 const toast = useToast();
 const email = ref('');
@@ -43,7 +43,7 @@ const send = async (channel: 'email' | 'whatsapp'): Promise<void> => {
             <!-- Plain links: the receipt and PDF are documents, not Inertia pages. -->
             <a :class="linkClass" :href="`/invoices/${invoiceId}/receipt`" target="_blank" rel="noopener"><Printer class="h-4 w-4" aria-hidden="true" />{{ t('ui.pos.print_receipt') }}</a>
             <a :class="linkClass" :href="`/invoices/${invoiceId}/pdf`" target="_blank" rel="noopener"><FileText class="h-4 w-4" aria-hidden="true" />{{ t('ui.pos.pdf') }}</a>
-            <template v-if="canSend !== false">
+            <template v-if="canSend">
                 <SbButton variant="secondary" size="sm" @click="showEmail = !showEmail">
                     <Mail class="h-4 w-4" aria-hidden="true" />{{ t('ui.pos.email') }}
                 </SbButton>

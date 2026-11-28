@@ -39,7 +39,6 @@ const when = (iso: string): string =>
     new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-QA' : 'en-GB', {
         dateStyle: 'medium',
         timeStyle: 'short',
-        numberingSystem: 'latn',
     }).format(new Date(iso));
 const card = 'rounded-card border border-border bg-surface p-4 shadow-sm';
 </script>

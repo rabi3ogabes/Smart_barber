@@ -365,7 +365,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                         {{ tr(c.name) }}
                     </button>
                 </div>
-                <div class="min-h-0 flex-1 overflow-y-auto pb-24 lg:pb-0">
+                <div class="min-h-0 flex-1 overflow-y-auto pb-40 md:pb-24 lg:pb-0">
                     <SbEmptyState
                         v-if="tiles.length === 0"
                         :icon="ShoppingBag"
@@ -579,7 +579,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
         </div>
 
         <!-- Phone: cart bar opens the same cart in a sheet -->
-        <div class="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface p-3 lg:hidden">
+        <div class="fixed inset-x-0 bottom-16 z-20 border-t border-border bg-surface p-3 md:bottom-0 lg:hidden">
             <SbButton block size="lg" variant="accent" @click="cartOpen = true">
                 <ShoppingBag class="h-5 w-5" aria-hidden="true" />{{ t('ui.pos.view_cart', { n: count }) }} ·
                 <span dir="ltr">{{ order?.totals.total.formatted ?? '—' }}</span>

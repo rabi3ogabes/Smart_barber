@@ -25,6 +25,16 @@ use App\Modules\Catalog\Models\ServiceBundle;
 use App\Modules\Catalog\Models\ServiceCategory;
 use App\Modules\Customer\Actions\FindOrCreateCustomer;
 use App\Modules\Customer\Models\Customer;
+use App\Modules\Inventory\Models\Product;
+use App\Modules\Inventory\Models\ProductCategory;
+use App\Modules\Payment\Support\PaymentMethods;
+use App\Modules\Pos\Actions\AddOrderItem;
+use App\Modules\Pos\Actions\CashShifts;
+use App\Modules\Pos\Actions\CompletePosOrder;
+use App\Modules\Pos\Actions\OpenOrder;
+use App\Modules\Pos\Actions\RefundOrderItems;
+use App\Modules\Pos\Enums\ItemType;
+use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Salon\Actions\SetOpeningHours;
 use App\Modules\Staff\Actions\SetWeeklySchedule;
 use App\Modules\Staff\Models\Barber;
@@ -72,6 +82,7 @@ final class DemoSalonBuilder
         $this->seedCatalog($salon, $branch, $barber);
         $this->seedBookings($salon, $branch);
         $this->seedReviews($salon, $branch);
+        $this->seedSales($salon, $branch, $manager);
 
         return $accounts;
     }
@@ -216,6 +227,52 @@ final class DemoSalonBuilder
                     'status' => BookingStatus::Completed,
                 ])->save();
                 app(SubmitReview::class)($booking, $rating, $comment);
+            }
+        });
+    }
+
+    /**
+     * Products, an open cash shift and a few of today's sales through the real POS actions
+     * (Phase 6), so the POS, invoices, shift and sales report have real numbers.
+     */
+    private function seedSales(Salon $salon, Branch $branch, User $owner): void
+    {
+        Tenancy::runAs($salon, function () use ($salon, $branch, $owner): void {
+            if (PosOrder::query()->exists()) {
+                return;
+            }
+            PaymentMethods::for($salon);
+            $grooming = ProductCategory::query()->create(['name' => ['ar' => 'العناية', 'en' => 'Grooming'], 'sort_order' => 1]);
+            $wax = Product::query()->create(['category_id' => $grooming->id, 'sku' => 'WAX-100', 'name' => ['ar' => 'شمع تصفيف', 'en' => 'Styling wax'], 'retail_price' => 6500]);
+            Product::query()->create(['category_id' => $grooming->id, 'sku' => 'OIL-030', 'name' => ['ar' => 'زيت اللحية', 'en' => 'Beard oil'], 'retail_price' => 8500]);
+            Product::query()->create(['category_id' => $grooming->id, 'sku' => 'SHP-250', 'name' => ['ar' => 'شامبو', 'en' => 'Shampoo'], 'retail_price' => 5500]);
+
+            app(CashShifts::class)->open($branch, $owner, 20000, null);
+            $customers = Customer::query()->orderBy('id')->get();
+            $haircut = Service::query()->get()->first(fn (Service $s) => $s->getTranslation('name', 'en') === 'Haircut');
+            $barber = Barber::query()->orderBy('sort_order')->orderBy('id')->first();
+            if ($haircut === null || $customers->isEmpty()) {
+                return;
+            }
+            $sell = function (int $i, callable $payments, bool $withWax = false, int $tip = 0) use ($branch, $owner, $customers, $haircut, $barber, $wax) {
+                $order = app(OpenOrder::class)($branch, $owner, $customers[$i % $customers->count()]);
+                app(AddOrderItem::class)($order, ItemType::Service, $haircut->public_id, 1, $barber);
+                if ($withWax) {
+                    app(AddOrderItem::class)($order, ItemType::Product, $wax->public_id, 1);
+                }
+                if ($tip > 0) {
+                    app(AddOrderItem::class)($order, ItemType::Tip, null, 1, $barber, $tip);
+                }
+                $order->refresh();
+
+                return app(CompletePosOrder::class)($order, $owner, $payments($order->total_amount));
+            };
+            $sell(0, fn (int $t) => [['method' => 'cash', 'amount' => $t, 'tendered' => (int) (ceil($t / 10000) * 10000)]], true);
+            $sell(1, fn (int $t) => [['method' => 'card', 'amount' => $t]], false, 1000);
+            $split = $sell(2, fn (int $t) => [['method' => 'card', 'amount' => intdiv($t, 2)], ['method' => 'cash', 'amount' => $t - intdiv($t, 2)]], true);
+            $item = $split->items()->where('type', 'product')->first();
+            if ($item !== null) {
+                app(RefundOrderItems::class)($split, $owner, [['item' => $item, 'quantity' => 1]], 'cash', 'Product returned unopened');
             }
         });
     }
