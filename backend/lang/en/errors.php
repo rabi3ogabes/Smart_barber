@@ -93,4 +93,10 @@ return [
     'HAIR_STYLE_INVALID' => 'Choose a style from the list.',
     'HAIR_PHOTO_LIMIT' => 'This visit already has the maximum number of photos.',
     'NOTHING_TO_REPEAT' => 'There’s no completed visit to repeat yet.',
+    'AI_PHOTO_INVALID' => 'Use a clear photo of your face (JPEG, PNG or WebP, at least 320 pixels, up to 8 MB).',
+    'AI_SESSION_EXPIRED' => 'This photo has been deleted. Take a new one to keep trying styles.',
+    'AI_GENERATION_NOT_READY' => 'This preview isn’t ready yet.',
+    'AI_STUDIO_DAILY_LIMIT' => 'You’ve tried all your styles for today. Come back tomorrow for more.',
+    'AI_STUDIO_MONTHLY_LIMIT' => 'AI Studio has reached its limit for this month at this salon. Please try again next month.',
+    'AI_STUDIO_UNAVAILABLE' => 'AI Studio isn’t available right now. Please try again later.',
 ];

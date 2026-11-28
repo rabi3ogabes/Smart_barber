@@ -197,9 +197,10 @@ return [
     */
 
     'defaults' => [
+        // Every queue the app dispatches to (webhooks first: payment settlement must not wait).
         'supervisor-1' => [
             'connection' => 'redis',
-            'queue' => ['default'],
+            'queue' => ['webhooks', 'payments', 'notifications', 'default', 'media'],
             'balance' => 'auto',
             'autoScalingStrategy' => 'time',
             'maxProcesses' => 1,
@@ -210,6 +211,20 @@ return [
             'timeout' => 60,
             'nice' => 0,
         ],
+        // AI Studio generations (Phase 9): slow provider calls on their own workers, so they never
+        // hold up payments or notifications. Timeout above the job's own 120 s.
+        'supervisor-ai' => [
+            'connection' => 'redis',
+            'queue' => ['ai'],
+            'balance' => 'simple',
+            'maxProcesses' => 1,
+            'maxTime' => 0,
+            'maxJobs' => 0,
+            'memory' => 256,
+            'tries' => 3,
+            'timeout' => 150,
+            'nice' => 0,
+        ],
     ],
 
     'environments' => [
@@ -218,6 +233,9 @@ return [
                 'maxProcesses' => 10,
                 'balanceMaxShift' => 1,
                 'balanceCooldown' => 3,
+            ],
+            'supervisor-ai' => [
+                'maxProcesses' => 3,
             ],
         ],
 

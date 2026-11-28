@@ -2,7 +2,6 @@
 
 namespace App\Core;
 
-use App\Core\Contracts\AiImageProvider;
 use App\Core\Contracts\AiTextProvider;
 use App\Core\Contracts\NotificationChannel;
 use App\Core\Contracts\OtpProvider;
@@ -19,7 +18,6 @@ use App\Core\Identity\Models\User;
 use App\Core\Media\DiskStorageService;
 use App\Core\Media\Media;
 use App\Core\Providers\DatabaseUsageMeter;
-use App\Core\Providers\Fakes\FakeAiImageProvider;
 use App\Core\Providers\Fakes\FakeAiTextProvider;
 use App\Core\Providers\Fakes\FakePaymentGateway;
 use App\Core\Providers\Fakes\FakeWhatsAppProvider;
@@ -59,7 +57,6 @@ final class CoreServiceProvider extends ServiceProvider
         $this->app->singleton(NotificationChannel::class, LogNotificationChannel::class);
         $this->app->singleton(PaymentGateway::class, FakePaymentGateway::class);
         $this->app->singleton(WhatsAppProvider::class, FakeWhatsAppProvider::class);
-        $this->app->singleton(AiImageProvider::class, FakeAiImageProvider::class);
         $this->app->singleton(AiTextProvider::class, FakeAiTextProvider::class);
         $this->app->singleton(UsageMeter::class, DatabaseUsageMeter::class);
         $this->app->singleton(StorageService::class, DiskStorageService::class);

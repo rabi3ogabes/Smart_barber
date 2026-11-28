@@ -17,6 +17,7 @@ use Spatie\Translatable\HasTranslations;
  * @property int $id
  * @property string $public_id
  * @property int|null $salon_id
+ * @property array<string, string>|null $traits
  * @property string $kind
  * @property string $category
  * @property int|null $image_media_id
@@ -35,11 +36,11 @@ class HaircutStyle extends Model
     /** @var list<string> */
     public array $translatable = ['name'];
 
-    protected $fillable = ['name', 'kind', 'category', 'service_id', 'is_active', 'sort_order'];
+    protected $fillable = ['name', 'kind', 'category', 'traits', 'service_id', 'is_active', 'sort_order'];
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean', 'sort_order' => 'integer'];
+        return ['is_active' => 'boolean', 'sort_order' => 'integer', 'traits' => 'array'];
     }
 
     /** @return BelongsTo<Media, $this> */

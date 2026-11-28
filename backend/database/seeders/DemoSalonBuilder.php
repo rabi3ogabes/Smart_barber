@@ -248,7 +248,7 @@ final class DemoSalonBuilder
             if (HairHistory::query()->exists()) {
                 return;
             }
-            $styles = HaircutStyle::query()->get()->keyBy(fn (HaircutStyle $s) => $s->getTranslation('name', 'en'));
+            $styles = HaircutStyle::query()->get()->keyBy(fn (HaircutStyle $s): string => (string) $s->getTranslation('name', 'en'));
             $looks = [
                 ['Low fade', 'Short boxed beard', ['sides' => 1, 'top' => 4], 'Grow the top two more weeks before texturing.', 'Prefers scissors on top, no clippers.'],
                 ['French crop', null, ['sides' => 2, 'top' => 3], 'Use the matte paste, not gel.', null],

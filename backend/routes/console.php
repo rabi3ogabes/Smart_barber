@@ -4,6 +4,7 @@ use App\Core\Authorization\SyncRolesAndPermissions;
 use App\Core\Features\Feature;
 use App\Core\Tenancy\Models\Salon;
 use App\Core\Tenancy\Tenancy;
+use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
 use App\Modules\Loyalty\Actions\ExpireLoyalty;
 use App\Modules\Membership\Actions\RunRenewals;
 use Database\Seeders\DemoSalonBuilder;
@@ -64,8 +65,17 @@ Artisan::command('memberships:run', function (): void {
     }
 })->purpose('Resume paused memberships, bill renewals, roll terms and expire lapsed memberships');
 
+Artisan::command('ai-studio:purge', function (): void {
+    $total = 0;
+    foreach (Salon::query()->get() as $salon) {
+        $total += Tenancy::runAs($salon, fn () => app(PurgeExpiredOriginals::class)());
+    }
+    $this->info("Purged {$total} AI Studio originals past their retention date.");
+})->purpose('Delete AI Studio original photos older than each salon’s retention setting');
+
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
 Schedule::command('memberships:run')->dailyAt('00:20')->onOneServer();
 Schedule::command('loyalty:expire')->dailyAt('00:40')->onOneServer();
+Schedule::command('ai-studio:purge')->dailyAt('01:10')->onOneServer();

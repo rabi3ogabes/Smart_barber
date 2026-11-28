@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\CoreServiceProvider;
+use App\Modules\AiStudio\AiStudioServiceProvider;
 use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
 use App\Modules\Customer\CustomerServiceProvider;
@@ -29,5 +30,6 @@ return [
     HairHistoryServiceProvider::class,
     MembershipServiceProvider::class,
     LoyaltyServiceProvider::class,
+    AiStudioServiceProvider::class,
     HorizonServiceProvider::class,
 ];

@@ -100,6 +100,12 @@ enum ErrorCode: string
     case HairStyleInvalid = 'HAIR_STYLE_INVALID';
     case HairPhotoLimit = 'HAIR_PHOTO_LIMIT';
     case NothingToRepeat = 'NOTHING_TO_REPEAT';
+    case AiPhotoInvalid = 'AI_PHOTO_INVALID';
+    case AiSessionExpired = 'AI_SESSION_EXPIRED';
+    case AiGenerationNotReady = 'AI_GENERATION_NOT_READY';
+    case AiStudioDailyLimit = 'AI_STUDIO_DAILY_LIMIT';
+    case AiStudioMonthlyLimit = 'AI_STUDIO_MONTHLY_LIMIT';
+    case AiStudioUnavailable = 'AI_STUDIO_UNAVAILABLE';
 
     public function status(): int
     {
@@ -131,6 +137,10 @@ enum ErrorCode: string
             self::PhotoConsentRequired, self::HairHistoryNotOpen => 409,
             self::HairStyleInvalid, self::HairPhotoLimit => 422,
             self::NothingToRepeat => 404,
+            self::AiPhotoInvalid => 422,
+            self::AiSessionExpired, self::AiGenerationNotReady => 409,
+            self::AiStudioDailyLimit, self::AiStudioMonthlyLimit => 429,
+            self::AiStudioUnavailable => 503,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,

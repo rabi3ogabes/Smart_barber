@@ -31,6 +31,17 @@ return [
     // Roles that must use TOTP two-factor authentication.
     'two_factor_required_roles' => ['owner', 'general_manager'],
 
+    // AI Hair Studio (ADR-014). "fake" (returns the photo unchanged) works locally and in tests only;
+    // "openai" needs OPENAI_API_KEY. Keys live only on the server.
+    'ai' => [
+        'image_provider' => env('AI_IMAGE_PROVIDER', 'fake'),
+        'openai' => [
+            'key' => env('OPENAI_API_KEY'),
+            'image_model' => env('OPENAI_IMAGE_MODEL', 'gpt-image-1'),
+            'cost_units' => (int) env('OPENAI_IMAGE_COST_UNITS', 1),
+        ],
+    ],
+
     // Online payments (ADR-011). "fake" works locally and in tests only; "tap" needs TAP_SECRET_KEY.
     'payments' => [
         'gateway' => env('PAYMENT_GATEWAY', 'fake'),

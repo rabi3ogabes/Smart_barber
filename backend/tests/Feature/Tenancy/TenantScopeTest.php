@@ -10,6 +10,10 @@ use App\Core\Tenancy\Models\Branch;
 use App\Core\Tenancy\Models\SalonMembership;
 use App\Core\Tenancy\Tenancy;
 use App\Core\Tenancy\TenantNotResolved;
+use App\Modules\AiStudio\Models\Generation as AiGeneration;
+use App\Modules\AiStudio\Models\Recommendation as AiRecommendation;
+use App\Modules\AiStudio\Models\SavedStyle as AiSavedStyle;
+use App\Modules\AiStudio\Models\StudioSession;
 use App\Modules\Booking\Models\Booking;
 use App\Modules\Booking\Models\BookingReview;
 use App\Modules\Catalog\Models\BarberService;
@@ -164,7 +168,23 @@ dataset('tenant models', [
 
         return HairHistoryPhoto::query()->create(['hair_history_id' => $history->id, 'media_id' => $media->id, 'angle' => 'front', 'consent_id' => $consent->id]);
     }],
+    'ai studio sessions' => [fn () => tenantStudioSession()],
+    'ai generations' => [fn () => tenantGeneration()],
+    'ai saved styles' => [fn () => AiSavedStyle::query()->create(['customer_id' => ($g = tenantGeneration())->customer_id, 'generation_id' => $g->id])],
+    'ai recommendations' => [fn () => AiRecommendation::query()->create(['customer_id' => Customer::query()->create(['name' => 'R', 'phone' => '+97455000085'])->id, 'inputs' => [], 'outputs' => [], 'provider' => 'rules'])],
 ]);
+
+function tenantStudioSession(): StudioSession
+{
+    return StudioSession::query()->create(['customer_id' => Customer::query()->create(['name' => 'S', 'phone' => '+9745501'.random_int(1000, 9999)])->id, 'delete_after' => now()->addDays(30)]);
+}
+
+function tenantGeneration(): AiGeneration
+{
+    $session = tenantStudioSession();
+
+    return AiGeneration::query()->create(['session_id' => $session->id, 'customer_id' => $session->customer_id, 'params' => ['length' => 'short']]);
+}
 
 function tenantMembership(): CustomerMembership
 {
