@@ -335,6 +335,13 @@ RouteBase get $customerShellRoute => StatefulShellRouteData.$route(
           path: '/ai-studio',
           hasOverriddenOnExit: false,
           factory: $AiStudioRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'suits-me',
+              hasOverriddenOnExit: false,
+              factory: $StyleQuizRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -443,6 +450,27 @@ mixin $AiStudioRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/ai-studio');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $StyleQuizRoute on GoRouteData {
+  static StyleQuizRoute _fromState(GoRouterState state) =>
+      const StyleQuizRoute();
+
+  @override
+  String get location => GoRouteData.$location('/ai-studio/suits-me');
 
   @override
   void go(BuildContext context) => context.go(location);

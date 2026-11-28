@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smartbarber_customer/features/ai_studio/ai_studio_tab.dart';
+import 'package:smartbarber_customer/features/ai_studio/style_quiz_screen.dart';
 import 'package:smartbarber_customer/features/appointments/appointments_screen.dart';
 import 'package:smartbarber_customer/features/appointments/booking_detail_screen.dart';
 import 'package:smartbarber_customer/features/appointments/reschedule_screen.dart';
@@ -16,7 +18,6 @@ import 'package:smartbarber_customer/features/salon/qr_scan_screen.dart';
 import 'package:smartbarber_customer/features/salon/salon_entry_screen.dart';
 import 'package:smartbarber_customer/features/salon/salon_link_screen.dart';
 import 'package:smartbarber_customer/features/shell/customer_shell.dart';
-import 'package:smartbarber_customer/features/shell/placeholder_tabs.dart';
 import 'package:smartbarber_customer/features/splash/splash_screen.dart';
 
 part 'routes.g.dart';
@@ -114,7 +115,11 @@ class RescheduleRoute extends GoRouteData with $RescheduleRoute {
       ],
     ),
     TypedStatefulShellBranch<BookBranch>(routes: [TypedGoRoute<BookRoute>(path: '/book')]),
-    TypedStatefulShellBranch<AiStudioBranch>(routes: [TypedGoRoute<AiStudioRoute>(path: '/ai-studio')]),
+    TypedStatefulShellBranch<AiStudioBranch>(
+      routes: [
+        TypedGoRoute<AiStudioRoute>(path: '/ai-studio', routes: [TypedGoRoute<StyleQuizRoute>(path: 'suits-me')]),
+      ],
+    ),
     TypedStatefulShellBranch<AppointmentsBranch>(
       routes: [
         TypedGoRoute<AppointmentsRoute>(path: '/appointments', routes: [TypedGoRoute<HairRecordRoute>(path: 'style/:id')]),
@@ -185,6 +190,14 @@ class AiStudioRoute extends GoRouteData with $AiStudioRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const AiStudioTab();
+}
+
+/// "Which style suits me?"
+class StyleQuizRoute extends GoRouteData with $StyleQuizRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const StyleQuizScreen();
 }
 
 class AppointmentsRoute extends GoRouteData with $AppointmentsRoute {

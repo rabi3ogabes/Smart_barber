@@ -154,6 +154,15 @@ class BookingDraft extends _$BookingDraft {
     step: slot == null ? BookingStep.time : BookingStep.summary,
   );
 
+  /// "Book this style" from AI Studio: the service the style maps to and a barber who lists that
+  /// specialty, when the salon has them. The customer still picks the time; the server quotes.
+  void bookStyle(String branch, StyleBooking booking) => state = BookingDraftState(
+    branch: branch,
+    services: {?booking.service?.id},
+    barber: booking.barber?.id,
+    step: booking.service == null ? BookingStep.services : (booking.barber == null ? BookingStep.barber : BookingStep.time),
+  );
+
   /// Starts with one service selected (popular service tap).
   void startWith(String branch, String service) => state = BookingDraftState(branch: branch, services: {service});
 

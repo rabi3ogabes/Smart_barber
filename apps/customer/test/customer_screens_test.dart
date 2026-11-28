@@ -76,7 +76,7 @@ void main() {
       expect(find.text(l.rateLastVisitWith('Yousef')), findsOneWidget);
       expect(find.text(l.reschedule), findsOneWidget);
       expect(find.text(l.bookAgain('Haircut')), findsOneWidget);
-      await tester.scrollUntilVisible(find.text(l.aiSoonTitle), 200, scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(find.text(l.aiPromoTitle), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text(l.popularServices), findsOneWidget);
       expect(find.text(l.loyaltyTitle), findsNothing);
     });

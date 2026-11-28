@@ -179,7 +179,7 @@ class _HomeContent extends ConsumerWidget {
         ],
         if (home.features.aiStudio) ...[
           const SizedBox(height: SbSpace.lg),
-          _SoonCard(icon: Icons.auto_awesome_outlined, title: l.aiSoonTitle, body: l.aiSoonBody),
+          _StudioCard(title: l.aiPromoTitle, body: l.aiPromoBody),
         ],
         if (home.features.loyalty) ...[
           const SizedBox(height: SbSpace.lg),
@@ -208,19 +208,19 @@ class _HomeContent extends ConsumerWidget {
   }
 }
 
-class _SoonCard extends StatelessWidget {
-  const new({required this.icon, required this.title, required this.body});
+/// AI Hair Studio, when the salon offers it.
+class _StudioCard extends StatelessWidget {
+  const new({required this.title, required this.body});
 
-  final IconData icon;
   final String title;
   final String body;
 
   @override
   Widget build(BuildContext context) => SbCard(
+    onTap: () => const AiStudioRoute().go(context),
     child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CircleAvatar(backgroundColor: context.sbColors.accentSoft, child: Icon(icon, color: context.sbColors.accent)),
+        CircleAvatar(backgroundColor: context.sbColors.accentSoft, child: Icon(Icons.auto_awesome_outlined, color: context.sbColors.accent)),
         const SizedBox(width: SbSpace.md),
         Expanded(
           child: Column(
@@ -228,11 +228,10 @@ class _SoonCard extends StatelessWidget {
             children: [
               Text(title, style: context.sbText.titleSmall),
               Text(body, style: context.sbText.bodySmall?.copyWith(color: context.sbColors.textSecondary)),
-              const SizedBox(height: SbSpace.xs),
-              SbBadge(label: SbLocalizations.of(context).comingSoon, tone: SbTone.accent, dot: true),
             ],
           ),
         ),
+        const SbDirectionalIcon(Icons.chevron_right_rounded),
       ],
     ),
   );

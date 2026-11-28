@@ -46,8 +46,6 @@
   "homeSoonBody": "Your next appointment, favourite services and rewards will appear here.",
   "bookSoonTitle": "Booking opens soon",
   "bookSoonBody": "Choose a service, your barber and a time — all in a few taps.",
-  "aiSoonTitle": "Try a style on your own photo",
-  "aiSoonBody": "AI Hair Studio is coming soon. Preview a cut before you book it.",
   "appointmentsSoonTitle": "No appointments yet",
   "appointmentsSoonBody": "Upcoming and past visits will be listed here.",
   "profileTitle": "Profile",
@@ -427,6 +425,111 @@
     }
   },
   "@withBarber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPromoTitle": "Try a style on your own photo",
+  "aiPromoBody": "Preview a cut on your photo before you book it.",
+  "aiStudioTitle": "AI Hair Studio",
+  "aiNotOfferedTitle": "Not offered at this salon",
+  "aiNotOfferedBody": "This salon hasn’t turned on AI Hair Studio yet.",
+  "aiTriesLeft": "{count} of {limit} try-ons left today",
+  "@aiTriesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "aiDailyLimitReached": "You’ve used today’s try-ons. Come back tomorrow for more.",
+  "aiSalonQuotaReached": "Try-ons are paused at this salon for this month.",
+  "aiAddPhoto": "Add a photo",
+  "aiAddPhotoBody": "Take a clear, front-facing photo. Only you can see it.",
+  "aiPrivacyNote": "Your photo stays private. It’s deleted automatically after {days} days, or whenever you choose.",
+  "@aiPrivacyNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "aiContinueLastPhoto": "Use my last photo",
+  "aiGuideTitle": "Get a good photo",
+  "aiGuideFace": "Face the camera, head inside the oval",
+  "aiGuideLight": "Even light, no strong shadows",
+  "aiGuideClear": "No hat or sunglasses; hair off the face",
+  "aiTakePhoto": "Take a photo",
+  "aiChoosePhoto": "Choose from gallery",
+  "aiUploading": "Uploading your photo…",
+  "aiPhotoReadError": "We couldn’t read that photo. Please try another.",
+  "aiPickHairStyle": "Haircut",
+  "aiPickBeard": "Beard",
+  "aiPickLength": "Length",
+  "aiPickFade": "Fade",
+  "aiPickColour": "Colour",
+  "aiKeepAsIs": "Keep as is",
+  "aiTryItOn": "Try it on",
+  "aiChooseSomething": "Choose at least one change to try.",
+  "aiGeneratingTitle": "Creating your preview…",
+  "aiGeneratingQueued": "Waiting for a free slot",
+  "aiGeneratingProcessing": "Styling your photo — this usually takes under a minute",
+  "aiGeneratingSlow": "This is taking longer than usual. We’ll keep checking.",
+  "aiBefore": "Before",
+  "aiAfter": "After",
+  "aiCompareHint": "Drag to compare",
+  "aiPreviewDisclaimer": "A preview to help you choose. The real result depends on your hair.",
+  "aiTryAnother": "Try another",
+  "aiSave": "Save",
+  "aiSaved": "Saved",
+  "aiBookThisStyle": "Book this style",
+  "aiShare": "Share",
+  "aiRetry": "Try again",
+  "aiUseAnotherPhoto": "Use another photo",
+  "aiDeletePhoto": "Delete my photo",
+  "aiDeletePhotoTitle": "Delete this photo?",
+  "aiDeletePhotoBody": "Your photo and every preview made from it, including saved ones, will be deleted.",
+  "aiDeleted": "Your photo was deleted.",
+  "aiSavedStyles": "Saved styles",
+  "aiRemoveSaved": "Remove from saved",
+  "aiSuitsMeTitle": "Which style suits me?",
+  "aiSuitsMeBody": "Answer three quick questions and get suggestions from this salon’s styles.",
+  "aiQuizMaintenance": "How much styling time do you want?",
+  "aiQuizLength": "Which length do you prefer?",
+  "aiQuizVibe": "What look are you after?",
+  "aiMaintenanceLow": "Little",
+  "aiMaintenanceMedium": "Some",
+  "aiMaintenanceHigh": "I enjoy styling",
+  "aiLengthShort": "Short",
+  "aiLengthMedium": "Medium",
+  "aiLengthLong": "Long",
+  "aiVibeClassic": "Classic",
+  "aiVibeModern": "Modern",
+  "aiVibeBold": "Bold",
+  "aiVibeNatural": "Natural",
+  "aiShowSuggestions": "Show suggestions",
+  "aiTopPick": "Top suggestion",
+  "aiAlternative": "Also worth a look",
+  "aiNoSuggestionTitle": "No close match",
+  "aiNoSuggestionBody": "None of this salon’s styles match those answers closely. Try different answers, or ask your barber.",
+  "aiTryThis": "Try it on my photo",
+  "aiFadeNone": "No fade",
+  "aiFadeLow": "Low",
+  "aiFadeMid": "Mid",
+  "aiFadeHigh": "High",
+  "aiFadeSkin": "Skin",
+  "aiColourNatural": "Natural",
+  "aiColourBlack": "Black",
+  "aiColourDarkBrown": "Dark brown",
+  "aiColourLightBrown": "Light brown",
+  "aiColourGrey": "Grey",
+  "aiWithBarber": "with {name}",
+  "@aiWithBarber": {
     "placeholders": {
       "name": {
         "type": "String"

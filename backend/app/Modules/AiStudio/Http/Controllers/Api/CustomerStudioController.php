@@ -52,7 +52,7 @@ final class CustomerStudioController
                 ->where('customer_id', $customer->id)->latest('id')->limit(20)->get();
 
             return ApiResponse::success([
-                'usage' => $customer === null ? null : StudioLimits::usage($salon, $customer->id),
+                'usage' => self::customerUsage($salon, $customer),
                 'retention_days' => StudioLimits::retentionDays($salon),
                 'sessions' => $sessions->map(fn (StudioSession $s) => StudioPresenter::session($s))->values()->all(),
                 'saved' => $saved->filter(fn (SavedStyle $s) => $s->generation !== null)->map(fn (SavedStyle $s) => StudioPresenter::generation($s->generation, true))->values()->all(),
@@ -179,6 +179,23 @@ final class CustomerStudioController
 
             return ApiResponse::success($result);
         });
+    }
+
+    /**
+     * The customer's own daily allowance; the salon's monthly volume is business data, so only
+     * whether its quota is reached is shown.
+     *
+     * @return array{daily_limit: int, daily_used: int, salon_quota_reached: bool}
+     */
+    private static function customerUsage(Salon $salon, ?Customer $customer): array
+    {
+        $u = StudioLimits::usage($salon, $customer->id ?? 0);
+
+        return [
+            'daily_limit' => $u['daily_limit'],
+            'daily_used' => $customer === null ? 0 : $u['daily_used'],
+            'salon_quota_reached' => $u['monthly_limit'] > 0 && $u['monthly_used'] >= $u['monthly_limit'],
+        ];
     }
 
     private function ownSession(?Customer $customer, string $id): StudioSession

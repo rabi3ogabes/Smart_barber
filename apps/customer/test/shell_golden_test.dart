@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smartbarber_customer/app/session.dart';
 import 'package:smartbarber_customer/features/shell/customer_shell.dart';
-import 'package:smartbarber_customer/features/shell/placeholder_tabs.dart';
 
 import 'helpers.dart';
 
@@ -21,7 +20,7 @@ void main() {
 
         final overrides = [...await baseOverrides(), customerSessionProvider.overrideWith(SignedInSession.new)];
         final router = GoRouter(
-          routes: [GoRoute(path: '/', builder: (_, _) => CustomerShell(currentIndex: 0, onSelect: (_) {}, child: const AiStudioTab()))],
+          routes: [GoRoute(path: '/', builder: (_, _) => CustomerShell(currentIndex: 0, onSelect: (_) {}, child: const Scaffold(body: SizedBox.shrink())))],
         );
 
         await tester.pumpWidget(testApp(overrides: overrides, router: router, locale: locale, brightness: brightness));

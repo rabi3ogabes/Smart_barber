@@ -290,18 +290,6 @@ abstract class AppLocalizations {
   /// **'Choose a service, your barber and a time — all in a few taps.'**
   String get bookSoonBody;
 
-  /// No description provided for @aiSoonTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a style on your own photo'**
-  String get aiSoonTitle;
-
-  /// No description provided for @aiSoonBody.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Hair Studio is coming soon. Preview a cut before you book it.'**
-  String get aiSoonBody;
-
   /// No description provided for @appointmentsSoonTitle.
   ///
   /// In en, this message translates to:
@@ -1519,6 +1507,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The salon will stop taking photos of your cuts and the ones it has will be deleted. You can turn this on again any time.'**
   String get withdrawPhotosBody;
+
+  /// No description provided for @aiPromoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a style on your own photo'**
+  String get aiPromoTitle;
+
+  /// No description provided for @aiPromoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview a cut on your photo before you book it.'**
+  String get aiPromoBody;
+
+  /// No description provided for @aiStudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Hair Studio'**
+  String get aiStudioTitle;
+
+  /// No description provided for @aiNotOfferedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not offered at this salon'**
+  String get aiNotOfferedTitle;
+
+  /// No description provided for @aiNotOfferedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This salon hasn’t turned on AI Hair Studio yet.'**
+  String get aiNotOfferedBody;
+
+  /// No description provided for @aiTriesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} try-ons left today'**
+  String aiTriesLeft(int count, int limit);
+
+  /// No description provided for @aiDailyLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve used today’s try-ons. Come back tomorrow for more.'**
+  String get aiDailyLimitReached;
+
+  /// No description provided for @aiSalonQuotaReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Try-ons are paused at this salon for this month.'**
+  String get aiSalonQuotaReached;
+
+  /// No description provided for @aiAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get aiAddPhoto;
+
+  /// No description provided for @aiAddPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clear, front-facing photo. Only you can see it.'**
+  String get aiAddPhotoBody;
+
+  /// No description provided for @aiPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo stays private. It’s deleted automatically after {days} days, or whenever you choose.'**
+  String aiPrivacyNote(int days);
+
+  /// No description provided for @aiContinueLastPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my last photo'**
+  String get aiContinueLastPhoto;
+
+  /// No description provided for @aiGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a good photo'**
+  String get aiGuideTitle;
+
+  /// No description provided for @aiGuideFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face the camera, head inside the oval'**
+  String get aiGuideFace;
+
+  /// No description provided for @aiGuideLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Even light, no strong shadows'**
+  String get aiGuideLight;
+
+  /// No description provided for @aiGuideClear.
+  ///
+  /// In en, this message translates to:
+  /// **'No hat or sunglasses; hair off the face'**
+  String get aiGuideClear;
+
+  /// No description provided for @aiTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get aiTakePhoto;
+
+  /// No description provided for @aiChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get aiChoosePhoto;
+
+  /// No description provided for @aiUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading your photo…'**
+  String get aiUploading;
+
+  /// No description provided for @aiPhotoReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t read that photo. Please try another.'**
+  String get aiPhotoReadError;
+
+  /// No description provided for @aiPickHairStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Haircut'**
+  String get aiPickHairStyle;
+
+  /// No description provided for @aiPickBeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get aiPickBeard;
+
+  /// No description provided for @aiPickLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get aiPickLength;
+
+  /// No description provided for @aiPickFade.
+  ///
+  /// In en, this message translates to:
+  /// **'Fade'**
+  String get aiPickFade;
+
+  /// No description provided for @aiPickColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get aiPickColour;
+
+  /// No description provided for @aiKeepAsIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as is'**
+  String get aiKeepAsIs;
+
+  /// No description provided for @aiTryItOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it on'**
+  String get aiTryItOn;
+
+  /// No description provided for @aiChooseSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one change to try.'**
+  String get aiChooseSomething;
+
+  /// No description provided for @aiGeneratingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating your preview…'**
+  String get aiGeneratingTitle;
+
+  /// No description provided for @aiGeneratingQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a free slot'**
+  String get aiGeneratingQueued;
+
+  /// No description provided for @aiGeneratingProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Styling your photo — this usually takes under a minute'**
+  String get aiGeneratingProcessing;
+
+  /// No description provided for @aiGeneratingSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual. We’ll keep checking.'**
+  String get aiGeneratingSlow;
+
+  /// No description provided for @aiBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get aiBefore;
+
+  /// No description provided for @aiAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get aiAfter;
+
+  /// No description provided for @aiCompareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to compare'**
+  String get aiCompareHint;
+
+  /// No description provided for @aiPreviewDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'A preview to help you choose. The real result depends on your hair.'**
+  String get aiPreviewDisclaimer;
+
+  /// No description provided for @aiTryAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another'**
+  String get aiTryAnother;
+
+  /// No description provided for @aiSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get aiSave;
+
+  /// No description provided for @aiSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get aiSaved;
+
+  /// No description provided for @aiBookThisStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book this style'**
+  String get aiBookThisStyle;
+
+  /// No description provided for @aiShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get aiShare;
+
+  /// No description provided for @aiRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get aiRetry;
+
+  /// No description provided for @aiUseAnotherPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another photo'**
+  String get aiUseAnotherPhoto;
+
+  /// No description provided for @aiDeletePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my photo'**
+  String get aiDeletePhoto;
+
+  /// No description provided for @aiDeletePhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo?'**
+  String get aiDeletePhotoTitle;
+
+  /// No description provided for @aiDeletePhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo and every preview made from it, including saved ones, will be deleted.'**
+  String get aiDeletePhotoBody;
+
+  /// No description provided for @aiDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo was deleted.'**
+  String get aiDeleted;
+
+  /// No description provided for @aiSavedStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved styles'**
+  String get aiSavedStyles;
+
+  /// No description provided for @aiRemoveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get aiRemoveSaved;
+
+  /// No description provided for @aiSuitsMeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which style suits me?'**
+  String get aiSuitsMeTitle;
+
+  /// No description provided for @aiSuitsMeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer three quick questions and get suggestions from this salon’s styles.'**
+  String get aiSuitsMeBody;
+
+  /// No description provided for @aiQuizMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'How much styling time do you want?'**
+  String get aiQuizMaintenance;
+
+  /// No description provided for @aiQuizLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Which length do you prefer?'**
+  String get aiQuizLength;
+
+  /// No description provided for @aiQuizVibe.
+  ///
+  /// In en, this message translates to:
+  /// **'What look are you after?'**
+  String get aiQuizVibe;
+
+  /// No description provided for @aiMaintenanceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Little'**
+  String get aiMaintenanceLow;
+
+  /// No description provided for @aiMaintenanceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Some'**
+  String get aiMaintenanceMedium;
+
+  /// No description provided for @aiMaintenanceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'I enjoy styling'**
+  String get aiMaintenanceHigh;
+
+  /// No description provided for @aiLengthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get aiLengthShort;
+
+  /// No description provided for @aiLengthMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get aiLengthMedium;
+
+  /// No description provided for @aiLengthLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get aiLengthLong;
+
+  /// No description provided for @aiVibeClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get aiVibeClassic;
+
+  /// No description provided for @aiVibeModern.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get aiVibeModern;
+
+  /// No description provided for @aiVibeBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get aiVibeBold;
+
+  /// No description provided for @aiVibeNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural'**
+  String get aiVibeNatural;
+
+  /// No description provided for @aiShowSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Show suggestions'**
+  String get aiShowSuggestions;
+
+  /// No description provided for @aiTopPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Top suggestion'**
+  String get aiTopPick;
+
+  /// No description provided for @aiAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Also worth a look'**
+  String get aiAlternative;
+
+  /// No description provided for @aiNoSuggestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No close match'**
+  String get aiNoSuggestionTitle;
+
+  /// No description provided for @aiNoSuggestionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'None of this salon’s styles match those answers closely. Try different answers, or ask your barber.'**
+  String get aiNoSuggestionBody;
+
+  /// No description provided for @aiTryThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it on my photo'**
+  String get aiTryThis;
+
+  /// No description provided for @aiFadeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No fade'**
+  String get aiFadeNone;
+
+  /// No description provided for @aiFadeLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get aiFadeLow;
+
+  /// No description provided for @aiFadeMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mid'**
+  String get aiFadeMid;
+
+  /// No description provided for @aiFadeHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get aiFadeHigh;
+
+  /// No description provided for @aiFadeSkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin'**
+  String get aiFadeSkin;
+
+  /// No description provided for @aiColourNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural'**
+  String get aiColourNatural;
+
+  /// No description provided for @aiColourBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get aiColourBlack;
+
+  /// No description provided for @aiColourDarkBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark brown'**
+  String get aiColourDarkBrown;
+
+  /// No description provided for @aiColourLightBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Light brown'**
+  String get aiColourLightBrown;
+
+  /// No description provided for @aiColourGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey'**
+  String get aiColourGrey;
+
+  /// No description provided for @aiWithBarber.
+  ///
+  /// In en, this message translates to:
+  /// **'with {name}'**
+  String aiWithBarber(String name);
 }
 
 class _AppLocalizationsDelegate

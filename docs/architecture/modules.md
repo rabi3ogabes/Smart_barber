@@ -176,11 +176,11 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Listens:** `PosOrderCompleted` → accrue; `PosOrderRefunded` → reverse.
 **Depends on:** Pos, Staff, Catalog.
 
-### AiStudio (L6)
-**Responsibility:** sessions, generation jobs on the `ai` queue, recommendations, usage limits, privacy deletion.
-**Public actions:** `StartSession`, `RequestGeneration`, `SaveStyle`, `DeleteSession`, `RecommendStyles`, `PurgeExpiredOriginals` (scheduled).
-**Emits:** `GenerationSucceeded`, `GenerationFailed`.
-**Depends on:** HairHistory (styles), Catalog (service mapping), Customer, Core (AiImageProvider, AiTextProvider, UsageMeter).
+### AiStudio (L6) — as built in Phase 9 (ADR-014)
+**Responsibility:** try-on sessions (one private, EXIF-stripped original per session, never modified), generations on the `ai` queue, saved styles, "Which style suits me?" recommendations, per-customer daily and per-salon monthly limits with the `ai_generation` usage meter, and privacy deletion (on request and after the retention days).
+**Public actions:** `StartSession`, `RequestGeneration` (limits checked under a lock on the customer row), `DeleteSession`, `PurgeExpiredOriginals` (scheduled `ai-studio:purge`); jobs `GenerateHairstyleJob` (queue `ai`, 3 tries) and `PurgeStudioMedia` (queue `media`); support `PhotoPreparer`, `StudioLimits`, `Recommender` (deterministic rules), `StyleMapper`, `Watermark`.
+**Emits:** `GenerationFinished` (broadcast `ai.generation.finished` on `customer.{account}`, ids only).
+**Depends on:** HairHistory (styles, favourites, history), Catalog (service mapping), Staff (barber specialties), Customer, Core (`AiImageProvider`, `StorageService`, `UsageMeter`, features). `AiTextProvider` is not used yet: recommendations are rule-based (ADR-014).
 
 ### Smart (L6)
 **Responsibility:** rebooking predictions and reminders, MatchingService, the walk-in queue.

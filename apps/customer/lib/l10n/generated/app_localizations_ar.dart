@@ -110,13 +110,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookSoonBody => 'اختر الخدمة والحلاق والوقت — ببضع لمسات.';
 
   @override
-  String get aiSoonTitle => 'جرّب القصة على صورتك';
-
-  @override
-  String get aiSoonBody =>
-      'استوديو الشعر الذكي قادم قريباً. شاهد القصة قبل أن تحجزها.';
-
-  @override
   String get appointmentsSoonTitle => 'لا توجد مواعيد بعد';
 
   @override
@@ -813,4 +806,260 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get withdrawPhotosBody =>
       'سيتوقف الصالون عن تصوير قصاتك وستُحذف الصور الموجودة. يمكنك تفعيل ذلك مجدداً في أي وقت.';
+
+  @override
+  String get aiPromoTitle => 'جرّب القصة على صورتك';
+
+  @override
+  String get aiPromoBody => 'شاهد القصة على صورتك قبل أن تحجزها.';
+
+  @override
+  String get aiStudioTitle => 'استوديو الشعر الذكي';
+
+  @override
+  String get aiNotOfferedTitle => 'غير متاح في هذا الصالون';
+
+  @override
+  String get aiNotOfferedBody =>
+      'لم يفعّل هذا الصالون استوديو الشعر الذكي بعد.';
+
+  @override
+  String aiTriesLeft(int count, int limit) {
+    return 'التجارب المتبقية اليوم: $count من $limit';
+  }
+
+  @override
+  String get aiDailyLimitReached =>
+      'استخدمت تجارب اليوم. عُد غداً لتجارب جديدة.';
+
+  @override
+  String get aiSalonQuotaReached => 'التجارب متوقفة في هذا الصالون لهذا الشهر.';
+
+  @override
+  String get aiAddPhoto => 'أضف صورة';
+
+  @override
+  String get aiAddPhotoBody => 'التقط صورة واضحة من الأمام. لا يراها أحد غيرك.';
+
+  @override
+  String aiPrivacyNote(int days) {
+    return 'صورتك خاصة. تُحذف تلقائياً بعد $days يوماً، أو متى شئت.';
+  }
+
+  @override
+  String get aiContinueLastPhoto => 'استخدم آخر صورة';
+
+  @override
+  String get aiGuideTitle => 'للحصول على صورة جيدة';
+
+  @override
+  String get aiGuideFace => 'انظر إلى الكاميرا، ورأسك داخل الإطار البيضاوي';
+
+  @override
+  String get aiGuideLight => 'إضاءة متساوية بلا ظلال قوية';
+
+  @override
+  String get aiGuideClear => 'بلا قبعة أو نظارة شمسية، والشعر بعيد عن الوجه';
+
+  @override
+  String get aiTakePhoto => 'التقط صورة';
+
+  @override
+  String get aiChoosePhoto => 'اختر من المعرض';
+
+  @override
+  String get aiUploading => 'جارٍ رفع صورتك…';
+
+  @override
+  String get aiPhotoReadError => 'تعذّرت قراءة الصورة. جرّب صورة أخرى.';
+
+  @override
+  String get aiPickHairStyle => 'القصة';
+
+  @override
+  String get aiPickBeard => 'اللحية';
+
+  @override
+  String get aiPickLength => 'الطول';
+
+  @override
+  String get aiPickFade => 'التدريج';
+
+  @override
+  String get aiPickColour => 'اللون';
+
+  @override
+  String get aiKeepAsIs => 'كما هو';
+
+  @override
+  String get aiTryItOn => 'جرّبها';
+
+  @override
+  String get aiChooseSomething => 'اختر تغييراً واحداً على الأقل لتجربته.';
+
+  @override
+  String get aiGeneratingTitle => 'نجهّز المعاينة…';
+
+  @override
+  String get aiGeneratingQueued => 'بانتظار دورك';
+
+  @override
+  String get aiGeneratingProcessing =>
+      'نطبّق القصة على صورتك، وعادةً يستغرق ذلك أقل من دقيقة';
+
+  @override
+  String get aiGeneratingSlow => 'يستغرق الأمر أطول من المعتاد. سنواصل التحقق.';
+
+  @override
+  String get aiBefore => 'قبل';
+
+  @override
+  String get aiAfter => 'بعد';
+
+  @override
+  String get aiCompareHint => 'اسحب للمقارنة';
+
+  @override
+  String get aiPreviewDisclaimer =>
+      'معاينة تساعدك على الاختيار. النتيجة الفعلية تعتمد على شعرك.';
+
+  @override
+  String get aiTryAnother => 'جرّب غيرها';
+
+  @override
+  String get aiSave => 'حفظ';
+
+  @override
+  String get aiSaved => 'محفوظة';
+
+  @override
+  String get aiBookThisStyle => 'احجز هذه القصة';
+
+  @override
+  String get aiShare => 'مشاركة';
+
+  @override
+  String get aiRetry => 'حاول مجدداً';
+
+  @override
+  String get aiUseAnotherPhoto => 'استخدم صورة أخرى';
+
+  @override
+  String get aiDeletePhoto => 'احذف صورتي';
+
+  @override
+  String get aiDeletePhotoTitle => 'حذف هذه الصورة؟';
+
+  @override
+  String get aiDeletePhotoBody =>
+      'ستُحذف صورتك وكل المعاينات المأخوذة منها، ومنها المحفوظة.';
+
+  @override
+  String get aiDeleted => 'حُذفت صورتك.';
+
+  @override
+  String get aiSavedStyles => 'القصات المحفوظة';
+
+  @override
+  String get aiRemoveSaved => 'إزالة من المحفوظة';
+
+  @override
+  String get aiSuitsMeTitle => 'أي قصة تناسبني؟';
+
+  @override
+  String get aiSuitsMeBody =>
+      'أجب عن ثلاثة أسئلة سريعة واحصل على اقتراحات من قصات هذا الصالون.';
+
+  @override
+  String get aiQuizMaintenance => 'كم من الوقت تريد أن تقضي في تصفيف شعرك؟';
+
+  @override
+  String get aiQuizLength => 'أي طول تفضّل؟';
+
+  @override
+  String get aiQuizVibe => 'أي مظهر تبحث عنه؟';
+
+  @override
+  String get aiMaintenanceLow => 'قليل';
+
+  @override
+  String get aiMaintenanceMedium => 'متوسط';
+
+  @override
+  String get aiMaintenanceHigh => 'أستمتع بالتصفيف';
+
+  @override
+  String get aiLengthShort => 'قصير';
+
+  @override
+  String get aiLengthMedium => 'متوسط';
+
+  @override
+  String get aiLengthLong => 'طويل';
+
+  @override
+  String get aiVibeClassic => 'كلاسيكي';
+
+  @override
+  String get aiVibeModern => 'عصري';
+
+  @override
+  String get aiVibeBold => 'جريء';
+
+  @override
+  String get aiVibeNatural => 'طبيعي';
+
+  @override
+  String get aiShowSuggestions => 'اعرض الاقتراحات';
+
+  @override
+  String get aiTopPick => 'الاقتراح الأول';
+
+  @override
+  String get aiAlternative => 'يستحق التجربة أيضاً';
+
+  @override
+  String get aiNoSuggestionTitle => 'لا يوجد تطابق قريب';
+
+  @override
+  String get aiNoSuggestionBody =>
+      'لا تتطابق قصات هذا الصالون مع إجاباتك بشكل قريب. جرّب إجابات أخرى أو اسأل حلاقك.';
+
+  @override
+  String get aiTryThis => 'جرّبها على صورتي';
+
+  @override
+  String get aiFadeNone => 'بلا تدريج';
+
+  @override
+  String get aiFadeLow => 'منخفض';
+
+  @override
+  String get aiFadeMid => 'متوسط';
+
+  @override
+  String get aiFadeHigh => 'عالٍ';
+
+  @override
+  String get aiFadeSkin => 'على الجلد';
+
+  @override
+  String get aiColourNatural => 'طبيعي';
+
+  @override
+  String get aiColourBlack => 'أسود';
+
+  @override
+  String get aiColourDarkBrown => 'بني داكن';
+
+  @override
+  String get aiColourLightBrown => 'بني فاتح';
+
+  @override
+  String get aiColourGrey => 'رمادي';
+
+  @override
+  String aiWithBarber(String name) {
+    return 'مع $name';
+  }
 }

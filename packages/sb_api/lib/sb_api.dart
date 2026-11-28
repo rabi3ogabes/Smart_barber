@@ -3,6 +3,7 @@
 library;
 
 export 'src/envelope.dart';
+export 'src/models/ai_studio.dart';
 export 'src/models/app_config.dart';
 export 'src/models/booking.dart';
 export 'src/models/catalog.dart';
@@ -16,6 +17,7 @@ export 'src/models/money.dart';
 export 'src/models/salon.dart';
 export 'src/models/staff.dart';
 export 'src/models/staff_work.dart';
+export 'src/repositories/ai_studio_repository.dart';
 export 'src/repositories/booking_repository.dart';
 export 'src/repositories/catalog_repository.dart';
 export 'src/repositories/customer_auth_repository.dart';

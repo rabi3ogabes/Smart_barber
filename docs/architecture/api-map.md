@@ -189,6 +189,28 @@ Error codes: `PHOTO_CONSENT_REQUIRED`, `HAIR_HISTORY_NOT_OPEN` (409); `HAIR_STYL
 
 ---
 
+## Phase 9 — AI Hair Studio
+
+As built. All routes take `?salon=` (slug or id) and need the salon's `ai_studio` feature (403 `FEATURE_NOT_AVAILABLE`). The customer profile comes from the signed-in account only; another customer's session or generation is 404. Images are 10-minute signed URLs to private media.
+
+| Method | Path | Auth | Idem | Notes |
+|---|---|---|---|---|
+| GET | `/customer/ai-studio` | customer | | `usage` (`daily_limit`, `daily_used`, `salon_quota_reached` — the salon's monthly volume is not sent), `retention_days`, last 5 sessions, saved styles |
+| GET | `/customer/ai-studio/options` | customer | | Salon + platform hair and beard styles; `lengths`, `fades`, `colours` codes |
+| POST | `/customer/ai-studio/sessions` | customer | ○ | multipart `photo` (jpeg/png/webp ≤ 8 MB, ≥ 320 px); re-encoded without EXIF, longest side ≤ 1024; 422 `AI_PHOTO_INVALID`; throttled 6/min |
+| DELETE | `/customer/ai-studio/sessions/{s}` | customer | | Deletes the photo, its previews and saved styles (files by a queued job) |
+| POST | `/customer/ai-studio/sessions/{s}/generations` | customer | ✓ | `{hairstyle?, beard?, length?, fade?, colour?}` (at least one) → 202 `queued`; 429 `AI_STUDIO_DAILY_LIMIT` / `AI_STUDIO_MONTHLY_LIMIT`; 409 `AI_SESSION_EXPIRED`; 503 `AI_STUDIO_UNAVAILABLE` (no real provider in production) |
+| GET | `/customer/ai-studio/generations/{g}` | customer | | Poll: `queued → processing → succeeded \| failed`; `result_url`, `original_url`, friendly `error`, `booking` (service + barber) |
+| POST / DELETE | `/customer/ai-studio/generations/{g}/save` | customer | | Save or unsave a finished preview; 409 `AI_GENERATION_NOT_READY` |
+| GET | `/customer/ai-studio/generations/{g}/share` | customer | | A watermarked JPEG (the stored result stays unmarked) |
+| POST | `/customer/ai-studio/recommendations` | customer | | `{maintenance: low\|medium\|high, length: short\|medium\|long, vibe: classic\|modern\|bold\|natural}` → `label` (AR/EN, always), `top`, up to 2 `alternatives`, each with reasons (AR/EN) and `booking` |
+
+Live: `ai.generation.finished` on `private-customer.{account}` (ids and status only); the app also polls.
+
+Error codes: `AI_PHOTO_INVALID` (422), `AI_SESSION_EXPIRED`, `AI_GENERATION_NOT_READY` (409), `AI_STUDIO_DAILY_LIMIT`, `AI_STUDIO_MONTHLY_LIMIT` (429), `AI_STUDIO_UNAVAILABLE` (503).
+
+---
+
 ## Dashboard (Inertia web routes), phases 1–6
 
 These routes call the same Actions as the API. They are listed so permissions get tested on them too. All live under `{slug}.smartbarber.app`.

@@ -28,6 +28,12 @@ abstract final class ApiErrorCode {
   static const idempotencyKeyRequired = 'IDEMPOTENCY_KEY_REQUIRED';
   static const idempotencyKeyReused = 'IDEMPOTENCY_KEY_REUSED';
   static const idempotencyInProgress = 'IDEMPOTENCY_IN_PROGRESS';
+  static const aiPhotoInvalid = 'AI_PHOTO_INVALID';
+  static const aiSessionExpired = 'AI_SESSION_EXPIRED';
+  static const aiGenerationNotReady = 'AI_GENERATION_NOT_READY';
+  static const aiStudioDailyLimit = 'AI_STUDIO_DAILY_LIMIT';
+  static const aiStudioMonthlyLimit = 'AI_STUDIO_MONTHLY_LIMIT';
+  static const aiStudioUnavailable = 'AI_STUDIO_UNAVAILABLE';
 
   /// Codes after which the stored session is no longer usable and the user must sign in again.
   static const Set<String> sessionEnding = {unauthenticated, refreshTokenInvalid, refreshTokenReused, membershipInactive};

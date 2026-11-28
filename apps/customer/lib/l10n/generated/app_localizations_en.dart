@@ -113,13 +113,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose a service, your barber and a time — all in a few taps.';
 
   @override
-  String get aiSoonTitle => 'Try a style on your own photo';
-
-  @override
-  String get aiSoonBody =>
-      'AI Hair Studio is coming soon. Preview a cut before you book it.';
-
-  @override
   String get appointmentsSoonTitle => 'No appointments yet';
 
   @override
@@ -817,4 +810,264 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get withdrawPhotosBody =>
       'The salon will stop taking photos of your cuts and the ones it has will be deleted. You can turn this on again any time.';
+
+  @override
+  String get aiPromoTitle => 'Try a style on your own photo';
+
+  @override
+  String get aiPromoBody => 'Preview a cut on your photo before you book it.';
+
+  @override
+  String get aiStudioTitle => 'AI Hair Studio';
+
+  @override
+  String get aiNotOfferedTitle => 'Not offered at this salon';
+
+  @override
+  String get aiNotOfferedBody =>
+      'This salon hasn’t turned on AI Hair Studio yet.';
+
+  @override
+  String aiTriesLeft(int count, int limit) {
+    return '$count of $limit try-ons left today';
+  }
+
+  @override
+  String get aiDailyLimitReached =>
+      'You’ve used today’s try-ons. Come back tomorrow for more.';
+
+  @override
+  String get aiSalonQuotaReached =>
+      'Try-ons are paused at this salon for this month.';
+
+  @override
+  String get aiAddPhoto => 'Add a photo';
+
+  @override
+  String get aiAddPhotoBody =>
+      'Take a clear, front-facing photo. Only you can see it.';
+
+  @override
+  String aiPrivacyNote(int days) {
+    return 'Your photo stays private. It’s deleted automatically after $days days, or whenever you choose.';
+  }
+
+  @override
+  String get aiContinueLastPhoto => 'Use my last photo';
+
+  @override
+  String get aiGuideTitle => 'Get a good photo';
+
+  @override
+  String get aiGuideFace => 'Face the camera, head inside the oval';
+
+  @override
+  String get aiGuideLight => 'Even light, no strong shadows';
+
+  @override
+  String get aiGuideClear => 'No hat or sunglasses; hair off the face';
+
+  @override
+  String get aiTakePhoto => 'Take a photo';
+
+  @override
+  String get aiChoosePhoto => 'Choose from gallery';
+
+  @override
+  String get aiUploading => 'Uploading your photo…';
+
+  @override
+  String get aiPhotoReadError =>
+      'We couldn’t read that photo. Please try another.';
+
+  @override
+  String get aiPickHairStyle => 'Haircut';
+
+  @override
+  String get aiPickBeard => 'Beard';
+
+  @override
+  String get aiPickLength => 'Length';
+
+  @override
+  String get aiPickFade => 'Fade';
+
+  @override
+  String get aiPickColour => 'Colour';
+
+  @override
+  String get aiKeepAsIs => 'Keep as is';
+
+  @override
+  String get aiTryItOn => 'Try it on';
+
+  @override
+  String get aiChooseSomething => 'Choose at least one change to try.';
+
+  @override
+  String get aiGeneratingTitle => 'Creating your preview…';
+
+  @override
+  String get aiGeneratingQueued => 'Waiting for a free slot';
+
+  @override
+  String get aiGeneratingProcessing =>
+      'Styling your photo — this usually takes under a minute';
+
+  @override
+  String get aiGeneratingSlow =>
+      'This is taking longer than usual. We’ll keep checking.';
+
+  @override
+  String get aiBefore => 'Before';
+
+  @override
+  String get aiAfter => 'After';
+
+  @override
+  String get aiCompareHint => 'Drag to compare';
+
+  @override
+  String get aiPreviewDisclaimer =>
+      'A preview to help you choose. The real result depends on your hair.';
+
+  @override
+  String get aiTryAnother => 'Try another';
+
+  @override
+  String get aiSave => 'Save';
+
+  @override
+  String get aiSaved => 'Saved';
+
+  @override
+  String get aiBookThisStyle => 'Book this style';
+
+  @override
+  String get aiShare => 'Share';
+
+  @override
+  String get aiRetry => 'Try again';
+
+  @override
+  String get aiUseAnotherPhoto => 'Use another photo';
+
+  @override
+  String get aiDeletePhoto => 'Delete my photo';
+
+  @override
+  String get aiDeletePhotoTitle => 'Delete this photo?';
+
+  @override
+  String get aiDeletePhotoBody =>
+      'Your photo and every preview made from it, including saved ones, will be deleted.';
+
+  @override
+  String get aiDeleted => 'Your photo was deleted.';
+
+  @override
+  String get aiSavedStyles => 'Saved styles';
+
+  @override
+  String get aiRemoveSaved => 'Remove from saved';
+
+  @override
+  String get aiSuitsMeTitle => 'Which style suits me?';
+
+  @override
+  String get aiSuitsMeBody =>
+      'Answer three quick questions and get suggestions from this salon’s styles.';
+
+  @override
+  String get aiQuizMaintenance => 'How much styling time do you want?';
+
+  @override
+  String get aiQuizLength => 'Which length do you prefer?';
+
+  @override
+  String get aiQuizVibe => 'What look are you after?';
+
+  @override
+  String get aiMaintenanceLow => 'Little';
+
+  @override
+  String get aiMaintenanceMedium => 'Some';
+
+  @override
+  String get aiMaintenanceHigh => 'I enjoy styling';
+
+  @override
+  String get aiLengthShort => 'Short';
+
+  @override
+  String get aiLengthMedium => 'Medium';
+
+  @override
+  String get aiLengthLong => 'Long';
+
+  @override
+  String get aiVibeClassic => 'Classic';
+
+  @override
+  String get aiVibeModern => 'Modern';
+
+  @override
+  String get aiVibeBold => 'Bold';
+
+  @override
+  String get aiVibeNatural => 'Natural';
+
+  @override
+  String get aiShowSuggestions => 'Show suggestions';
+
+  @override
+  String get aiTopPick => 'Top suggestion';
+
+  @override
+  String get aiAlternative => 'Also worth a look';
+
+  @override
+  String get aiNoSuggestionTitle => 'No close match';
+
+  @override
+  String get aiNoSuggestionBody =>
+      'None of this salon’s styles match those answers closely. Try different answers, or ask your barber.';
+
+  @override
+  String get aiTryThis => 'Try it on my photo';
+
+  @override
+  String get aiFadeNone => 'No fade';
+
+  @override
+  String get aiFadeLow => 'Low';
+
+  @override
+  String get aiFadeMid => 'Mid';
+
+  @override
+  String get aiFadeHigh => 'High';
+
+  @override
+  String get aiFadeSkin => 'Skin';
+
+  @override
+  String get aiColourNatural => 'Natural';
+
+  @override
+  String get aiColourBlack => 'Black';
+
+  @override
+  String get aiColourDarkBrown => 'Dark brown';
+
+  @override
+  String get aiColourLightBrown => 'Light brown';
+
+  @override
+  String get aiColourGrey => 'Grey';
+
+  @override
+  String aiWithBarber(String name) {
+    return 'with $name';
+  }
 }

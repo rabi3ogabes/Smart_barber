@@ -147,7 +147,7 @@ it('limits try-ons per customer per day and per salon per month; failures do not
     $this->travel(1)->days();
     $f->run(fn () => SalonFeature::query()->where('feature_key', Feature::AI_STUDIO)->update(['limits' => json_encode(['generations_per_month' => 5])]));
     $try()->assertStatus(429)->assertJsonPath('code', 'AI_STUDIO_MONTHLY_LIMIT');
-    $this->getJson('/api/v1/customer/ai-studio'.salonQ($f), $h)->assertOk()->assertJsonPath('data.usage.monthly_used', 5)->assertJsonPath('data.usage.daily_used', 0);
+    $this->getJson('/api/v1/customer/ai-studio'.salonQ($f), $h)->assertOk()->assertJsonPath('data.usage.salon_quota_reached', true)->assertJsonPath('data.usage.daily_used', 0)->assertJsonMissingPath('data.usage.monthly_used');
 })->skip(fn () => now('Asia/Qatar')->day === (int) now('Asia/Qatar')->endOfMonth()->format('d'), 'month rolls over during the test');
 
 it('retries a failing provider and fails cleanly after the last attempt', function () {
