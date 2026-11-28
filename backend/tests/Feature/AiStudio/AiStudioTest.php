@@ -12,6 +12,7 @@ use App\Modules\AiStudio\Jobs\PurgeStudioMedia;
 use App\Modules\AiStudio\Models\Generation;
 use App\Modules\AiStudio\Models\Recommendation;
 use App\Modules\AiStudio\Models\StudioSession;
+use App\Modules\AiStudio\Support\StudioLimits;
 use App\Modules\HairHistory\Models\HaircutStyle;
 use App\Modules\Staff\Models\Barber;
 use Illuminate\Http\UploadedFile;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\BookingFixture as F;
 
 /** A provider that fails [failures] times, then returns a recognisable result; records its inputs. */
@@ -250,4 +252,31 @@ it('links a first-time app customer by phone instead of duplicating them', funct
     $f->run(fn () => $f->customer->forceFill(['customer_account_id' => null, 'phone' => '+97455000001'])->save());
     $this->post('/api/v1/customer/ai-studio/sessions'.salonQ($f), ['photo' => photoWithExif(800, 800)], $this->customerHeaders($account))->assertCreated();
     expect($f->run(fn () => $f->customer->refresh()->customer_account_id))->toBe($account->id);
+});
+
+it('lets the owner set the daily limit and retention, and shows this month’s real counts', function () {
+    [$f, $h] = studio($this);
+    app()->instance(AiImageProvider::class, new ScriptedImageProvider);
+    $session = $this->post('/api/v1/customer/ai-studio/sessions'.salonQ($f), ['photo' => photoWithExif(800, 800)], $h)->json('data.id');
+    $this->postJson("/api/v1/customer/ai-studio/sessions/{$session}/generations".salonQ($f), ['length' => 'short'], $h + key9())->assertStatus(202);
+    $this->postJson("/api/v1/customer/ai-studio/sessions/{$session}/generations".salonQ($f), ['length' => 'long'], $h + key9())->assertStatus(202);
+    $f->run(fn () => Generation::query()->latest('id')->first()->forceFill(['status' => 'failed'])->save());
+    app('auth')->forgetGuards();
+
+    $this->actingAs($f->owner, 'web');
+    $this->get($this->salonUrl($f->salon, '/ai-studio'))->assertInertia(fn (Assert $p) => $p->component('AiStudio/Settings')
+        ->where('dailyPerCustomer', 5)->where('retentionDays', 30)
+        ->where('month.limit', 300)->where('month.succeeded', 1)->where('month.failed', 1));
+    $this->put($this->salonUrl($f->salon, '/ai-studio'), ['daily_per_customer' => 0, 'retention_days' => 7])->assertSessionHasErrors('daily_per_customer');
+    $this->put($this->salonUrl($f->salon, '/ai-studio'), ['daily_per_customer' => 2, 'retention_days' => 7])->assertSessionHasNoErrors();
+    expect($f->run(fn () => [StudioLimits::dailyPerCustomer($f->salon), StudioLimits::retentionDays($f->salon)]))->toBe([2, 7]);
+
+    $this->actingAs($f->barberA->user, 'web');
+    $this->get($this->salonUrl($f->salon, '/ai-studio'))->assertForbidden();
+});
+
+it('hides the dashboard page when the salon doesn’t have the feature', function () {
+    [$f] = studio($this, feature: false);
+    $this->actingAs($f->owner, 'web');
+    $this->get($this->salonUrl($f->salon, '/ai-studio'))->assertForbidden();
 });

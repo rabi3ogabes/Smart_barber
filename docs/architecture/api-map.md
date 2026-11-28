@@ -235,6 +235,7 @@ These routes call the same Actions as the API. They are listed so permissions ge
 | 6 | Products | `/products` index, store, update; `/product-categories` store | `inventory.view`, `inventory.manage` |
 | 6 | Settings | `/settings/pos` show and update (payment methods, discount threshold, barber checkout) | `payment_method.manage`, `salon.settings.update` |
 | 6 | Payment methods | `/settings/payment-methods` | `payment_method.manage` |
+| 9 | AI Hair Studio | `/ai-studio` show and update (try-ons per customer per day, days to keep originals; this month's succeeded / failed / in-progress counts against the plan limit). Feature `ai_studio` | `ai_studio.manage` |
 
 ## Error codes introduced in phases 1–6 (non-exhaustive)
 

@@ -44,6 +44,7 @@ Phase 9 lets a customer try a haircut on their own photo, compare it with the or
 - **Concurrent taps:** the check runs under a lock on the customer row, so two taps can't both take the last slot.
 - **When the limit is reached:** a graceful 429 (`AI_STUDIO_DAILY_LIMIT` or `AI_STUDIO_MONTHLY_LIMIT`). The app shows how many try-ons are left and disables the button at zero.
 - **What the customer sees.** The salon's monthly volume is business data, so the app only learns whether the salon's quota is reached.
+- **The salon's settings page** (dashboard → AI Hair Studio, `ai_studio.manage`) edits the daily limit (1–50) and the retention days (1–365), and shows this month's real counts against the plan limit.
 - **Billing.** Each successful generation writes `usage_records` meter `ai_generation` (quantity 1, with the generation as source). Phase 14 bills from this append-only ledger; cost units are also kept on the generation.
 
 ### 5. Recommendations are rule-based, explainable and labelled

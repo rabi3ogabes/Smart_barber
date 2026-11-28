@@ -32,7 +32,7 @@ final class StudioLimits
 
     public static function monthlyPerSalon(Salon $salon): int
     {
-        $limits = SalonFeature::query()->where('feature_key', Feature::AI_STUDIO)->value('limits');
+        $limits = SalonFeature::query()->where('salon_id', $salon->id)->where('feature_key', Feature::AI_STUDIO)->value('limits');
         $limits = is_string($limits) ? (array) json_decode($limits, true) : (array) $limits;
 
         return (int) ($limits['generations_per_month'] ?? self::DEFAULT_MONTHLY);
