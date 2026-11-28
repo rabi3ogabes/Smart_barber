@@ -26,8 +26,6 @@
   "tabCustomers": "Customers",
   "tabPos": "POS",
   "tabMe": "Me",
-  "queueSoonTitle": "Walk-in queue",
-  "queueSoonBody": "Call the next customer and see live wait times.",
   "posSoonTitle": "Checkout",
   "posSoonBody": "Take payments and tips right from your phone.",
   "meTitle": "Me",
@@ -270,5 +268,123 @@
         "type": "int"
       }
     }
-  }
+  },
+  "queueBranch": "Branch",
+  "queueAddWalkIn": "Add walk-in",
+  "queueAdd": "Add to the queue",
+  "queueAdded": "Added to the queue.",
+  "queueNoBranchTitle": "No branch",
+  "queueNoBranchBody": "You aren’t assigned to a branch yet.",
+  "queueBarbers": "Barbers",
+  "queueNoBarbers": "No barber is working for the rest of today.",
+  "queueFreeNow": "Free now",
+  "queueInChairUntil": "In the chair until {time}",
+  "@queueInChairUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "queueBookedUntil": "Booked until {time}",
+  "@queueBookedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "queueCallNext": "Call next",
+  "queueNobodyForYou": "Nobody in line can be served by this chair right now.",
+  "queueLine": "The line",
+  "queueWaitingCount": "{count} waiting",
+  "@queueWaitingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueEmptyTitle": "Nobody is waiting",
+  "queueEmptyBody": "Walk-ins added here, or who join from the customer app, appear in order.",
+  "queueWith": "with {name}",
+  "@queueWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueAskedFor": "asked for {name}",
+  "@queueAskedFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueLikely": "likely {name}",
+  "@queueLikely": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueVip": "VIP",
+  "queueHasAppointment": "Has an appointment",
+  "queueNormal": "Normal",
+  "queueInChair": "In the chair",
+  "queueCalled": "Called",
+  "queueEstimate": "About {time} ({minutes} min)",
+  "@queueEstimate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "queueNoEstimate": "No free time left today",
+  "queueMovedBecause": "Moved: {reason}",
+  "@queueMovedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "queueCallTo": "Call to {name}",
+  "@queueCallTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueCallToMe": "Call to my chair",
+  "queueStart": "Start",
+  "queueFinish": "Finish",
+  "queueMove": "Move",
+  "queueLeft": "Left",
+  "queueMoveTitle": "Move {name}",
+  "@queueMoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueNewPlace": "New place in line",
+  "queueReason": "Reason",
+  "queueReasonHint": "Required. Kept in the audit log.",
+  "queueReasonRequired": "Please give a short reason.",
+  "queueName": "Name",
+  "queuePhone": "Phone",
+  "queueServices": "Services",
+  "queueBarber": "Barber",
+  "queueAnyBarber": "Any barber",
+  "queuePriority": "Priority"
 }

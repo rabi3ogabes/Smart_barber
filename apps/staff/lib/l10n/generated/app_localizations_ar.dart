@@ -90,12 +90,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabMe => 'أنا';
 
   @override
-  String get queueSoonTitle => 'طابور الانتظار';
-
-  @override
-  String get queueSoonBody => 'نادِ العميل التالي وتابع أوقات الانتظار مباشرة.';
-
-  @override
   String get posSoonTitle => 'الدفع';
 
   @override
@@ -511,4 +505,161 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get captureTitle => 'ماذا فعلت؟';
+
+  @override
+  String get queueBranch => 'الفرع';
+
+  @override
+  String get queueAddWalkIn => 'إضافة عميل بلا موعد';
+
+  @override
+  String get queueAdd => 'إضافة إلى الطابور';
+
+  @override
+  String get queueAdded => 'أُضيف إلى الطابور.';
+
+  @override
+  String get queueNoBranchTitle => 'لا يوجد فرع';
+
+  @override
+  String get queueNoBranchBody => 'لم يتم تعيينك في فرع بعد.';
+
+  @override
+  String get queueBarbers => 'الحلاقون';
+
+  @override
+  String get queueNoBarbers => 'لا يوجد حلاق يعمل لبقية اليوم.';
+
+  @override
+  String get queueFreeNow => 'متاح الآن';
+
+  @override
+  String queueInChairUntil(String time) {
+    return 'على الكرسي حتى $time';
+  }
+
+  @override
+  String queueBookedUntil(String time) {
+    return 'محجوز حتى $time';
+  }
+
+  @override
+  String get queueCallNext => 'نادِ التالي';
+
+  @override
+  String get queueNobodyForYou =>
+      'لا يوجد في الطابور من يمكن خدمته على هذا الكرسي الآن.';
+
+  @override
+  String get queueLine => 'الطابور';
+
+  @override
+  String queueWaitingCount(int count) {
+    return '$count بالانتظار';
+  }
+
+  @override
+  String get queueEmptyTitle => 'لا أحد بالانتظار';
+
+  @override
+  String get queueEmptyBody =>
+      'يظهر هنا بالترتيب من تضيفه أو من ينضم من تطبيق العملاء.';
+
+  @override
+  String queueWith(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String queueAskedFor(String name) {
+    return 'طلب $name';
+  }
+
+  @override
+  String queueLikely(String name) {
+    return 'غالباً $name';
+  }
+
+  @override
+  String get queueVip => 'مميّز';
+
+  @override
+  String get queueHasAppointment => 'لديه موعد';
+
+  @override
+  String get queueNormal => 'عادي';
+
+  @override
+  String get queueInChair => 'على الكرسي';
+
+  @override
+  String get queueCalled => 'تمت مناداته';
+
+  @override
+  String queueEstimate(String time, int minutes) {
+    return 'حوالي $time ($minutes دقيقة)';
+  }
+
+  @override
+  String get queueNoEstimate => 'لا وقت متاحاً لبقية اليوم';
+
+  @override
+  String queueMovedBecause(String reason) {
+    return 'نُقل: $reason';
+  }
+
+  @override
+  String queueCallTo(String name) {
+    return 'نادِ إلى $name';
+  }
+
+  @override
+  String get queueCallToMe => 'نادِ إلى كرسيي';
+
+  @override
+  String get queueStart => 'ابدأ';
+
+  @override
+  String get queueFinish => 'إنهاء';
+
+  @override
+  String get queueMove => 'نقل';
+
+  @override
+  String get queueLeft => 'غادر';
+
+  @override
+  String queueMoveTitle(String name) {
+    return 'نقل $name';
+  }
+
+  @override
+  String get queueNewPlace => 'المكان الجديد في الطابور';
+
+  @override
+  String get queueReason => 'السبب';
+
+  @override
+  String get queueReasonHint => 'مطلوب، ويُحفظ في سجل التدقيق.';
+
+  @override
+  String get queueReasonRequired => 'اكتب سبباً قصيراً من فضلك.';
+
+  @override
+  String get queueName => 'الاسم';
+
+  @override
+  String get queuePhone => 'الهاتف';
+
+  @override
+  String get queueServices => 'الخدمات';
+
+  @override
+  String get queueBarber => 'الحلاق';
+
+  @override
+  String get queueAnyBarber => 'أي حلاق';
+
+  @override
+  String get queuePriority => 'الأولوية';
 }

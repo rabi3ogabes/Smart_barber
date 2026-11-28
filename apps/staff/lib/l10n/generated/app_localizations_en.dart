@@ -91,12 +91,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMe => 'Me';
 
   @override
-  String get queueSoonTitle => 'Walk-in queue';
-
-  @override
-  String get queueSoonBody => 'Call the next customer and see live wait times.';
-
-  @override
   String get posSoonTitle => 'Checkout';
 
   @override
@@ -510,4 +504,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureTitle => 'What did you do?';
+
+  @override
+  String get queueBranch => 'Branch';
+
+  @override
+  String get queueAddWalkIn => 'Add walk-in';
+
+  @override
+  String get queueAdd => 'Add to the queue';
+
+  @override
+  String get queueAdded => 'Added to the queue.';
+
+  @override
+  String get queueNoBranchTitle => 'No branch';
+
+  @override
+  String get queueNoBranchBody => 'You aren’t assigned to a branch yet.';
+
+  @override
+  String get queueBarbers => 'Barbers';
+
+  @override
+  String get queueNoBarbers => 'No barber is working for the rest of today.';
+
+  @override
+  String get queueFreeNow => 'Free now';
+
+  @override
+  String queueInChairUntil(String time) {
+    return 'In the chair until $time';
+  }
+
+  @override
+  String queueBookedUntil(String time) {
+    return 'Booked until $time';
+  }
+
+  @override
+  String get queueCallNext => 'Call next';
+
+  @override
+  String get queueNobodyForYou =>
+      'Nobody in line can be served by this chair right now.';
+
+  @override
+  String get queueLine => 'The line';
+
+  @override
+  String queueWaitingCount(int count) {
+    return '$count waiting';
+  }
+
+  @override
+  String get queueEmptyTitle => 'Nobody is waiting';
+
+  @override
+  String get queueEmptyBody =>
+      'Walk-ins added here, or who join from the customer app, appear in order.';
+
+  @override
+  String queueWith(String name) {
+    return 'with $name';
+  }
+
+  @override
+  String queueAskedFor(String name) {
+    return 'asked for $name';
+  }
+
+  @override
+  String queueLikely(String name) {
+    return 'likely $name';
+  }
+
+  @override
+  String get queueVip => 'VIP';
+
+  @override
+  String get queueHasAppointment => 'Has an appointment';
+
+  @override
+  String get queueNormal => 'Normal';
+
+  @override
+  String get queueInChair => 'In the chair';
+
+  @override
+  String get queueCalled => 'Called';
+
+  @override
+  String queueEstimate(String time, int minutes) {
+    return 'About $time ($minutes min)';
+  }
+
+  @override
+  String get queueNoEstimate => 'No free time left today';
+
+  @override
+  String queueMovedBecause(String reason) {
+    return 'Moved: $reason';
+  }
+
+  @override
+  String queueCallTo(String name) {
+    return 'Call to $name';
+  }
+
+  @override
+  String get queueCallToMe => 'Call to my chair';
+
+  @override
+  String get queueStart => 'Start';
+
+  @override
+  String get queueFinish => 'Finish';
+
+  @override
+  String get queueMove => 'Move';
+
+  @override
+  String get queueLeft => 'Left';
+
+  @override
+  String queueMoveTitle(String name) {
+    return 'Move $name';
+  }
+
+  @override
+  String get queueNewPlace => 'New place in line';
+
+  @override
+  String get queueReason => 'Reason';
+
+  @override
+  String get queueReasonHint => 'Required. Kept in the audit log.';
+
+  @override
+  String get queueReasonRequired => 'Please give a short reason.';
+
+  @override
+  String get queueName => 'Name';
+
+  @override
+  String get queuePhone => 'Phone';
+
+  @override
+  String get queueServices => 'Services';
+
+  @override
+  String get queueBarber => 'Barber';
+
+  @override
+  String get queueAnyBarber => 'Any barber';
+
+  @override
+  String get queuePriority => 'Priority';
 }

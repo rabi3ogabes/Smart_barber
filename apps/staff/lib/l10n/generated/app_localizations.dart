@@ -254,18 +254,6 @@ abstract class AppLocalizations {
   /// **'Me'**
   String get tabMe;
 
-  /// No description provided for @queueSoonTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Walk-in queue'**
-  String get queueSoonTitle;
-
-  /// No description provided for @queueSoonBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Call the next customer and see live wait times.'**
-  String get queueSoonBody;
-
   /// No description provided for @posSoonTitle.
   ///
   /// In en, this message translates to:
@@ -991,6 +979,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What did you do?'**
   String get captureTitle;
+
+  /// No description provided for @queueBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get queueBranch;
+
+  /// No description provided for @queueAddWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add walk-in'**
+  String get queueAddWalkIn;
+
+  /// No description provided for @queueAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the queue'**
+  String get queueAdd;
+
+  /// No description provided for @queueAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the queue.'**
+  String get queueAdded;
+
+  /// No description provided for @queueNoBranchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No branch'**
+  String get queueNoBranchTitle;
+
+  /// No description provided for @queueNoBranchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You aren’t assigned to a branch yet.'**
+  String get queueNoBranchBody;
+
+  /// No description provided for @queueBarbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Barbers'**
+  String get queueBarbers;
+
+  /// No description provided for @queueNoBarbers.
+  ///
+  /// In en, this message translates to:
+  /// **'No barber is working for the rest of today.'**
+  String get queueNoBarbers;
+
+  /// No description provided for @queueFreeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Free now'**
+  String get queueFreeNow;
+
+  /// No description provided for @queueInChairUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'In the chair until {time}'**
+  String queueInChairUntil(String time);
+
+  /// No description provided for @queueBookedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked until {time}'**
+  String queueBookedUntil(String time);
+
+  /// No description provided for @queueCallNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Call next'**
+  String get queueCallNext;
+
+  /// No description provided for @queueNobodyForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody in line can be served by this chair right now.'**
+  String get queueNobodyForYou;
+
+  /// No description provided for @queueLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The line'**
+  String get queueLine;
+
+  /// No description provided for @queueWaitingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting'**
+  String queueWaitingCount(int count);
+
+  /// No description provided for @queueEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is waiting'**
+  String get queueEmptyTitle;
+
+  /// No description provided for @queueEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-ins added here, or who join from the customer app, appear in order.'**
+  String get queueEmptyBody;
+
+  /// No description provided for @queueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'with {name}'**
+  String queueWith(String name);
+
+  /// No description provided for @queueAskedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'asked for {name}'**
+  String queueAskedFor(String name);
+
+  /// No description provided for @queueLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'likely {name}'**
+  String queueLikely(String name);
+
+  /// No description provided for @queueVip.
+  ///
+  /// In en, this message translates to:
+  /// **'VIP'**
+  String get queueVip;
+
+  /// No description provided for @queueHasAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Has an appointment'**
+  String get queueHasAppointment;
+
+  /// No description provided for @queueNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get queueNormal;
+
+  /// No description provided for @queueInChair.
+  ///
+  /// In en, this message translates to:
+  /// **'In the chair'**
+  String get queueInChair;
+
+  /// No description provided for @queueCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Called'**
+  String get queueCalled;
+
+  /// No description provided for @queueEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {time} ({minutes} min)'**
+  String queueEstimate(String time, int minutes);
+
+  /// No description provided for @queueNoEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'No free time left today'**
+  String get queueNoEstimate;
+
+  /// No description provided for @queueMovedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved: {reason}'**
+  String queueMovedBecause(String reason);
+
+  /// No description provided for @queueCallTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Call to {name}'**
+  String queueCallTo(String name);
+
+  /// No description provided for @queueCallToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Call to my chair'**
+  String get queueCallToMe;
+
+  /// No description provided for @queueStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get queueStart;
+
+  /// No description provided for @queueFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get queueFinish;
+
+  /// No description provided for @queueMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get queueMove;
+
+  /// No description provided for @queueLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get queueLeft;
+
+  /// No description provided for @queueMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name}'**
+  String queueMoveTitle(String name);
+
+  /// No description provided for @queueNewPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'New place in line'**
+  String get queueNewPlace;
+
+  /// No description provided for @queueReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get queueReason;
+
+  /// No description provided for @queueReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Required. Kept in the audit log.'**
+  String get queueReasonHint;
+
+  /// No description provided for @queueReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please give a short reason.'**
+  String get queueReasonRequired;
+
+  /// No description provided for @queueName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get queueName;
+
+  /// No description provided for @queuePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get queuePhone;
+
+  /// No description provided for @queueServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get queueServices;
+
+  /// No description provided for @queueBarber.
+  ///
+  /// In en, this message translates to:
+  /// **'Barber'**
+  String get queueBarber;
+
+  /// No description provided for @queueAnyBarber.
+  ///
+  /// In en, this message translates to:
+  /// **'Any barber'**
+  String get queueAnyBarber;
+
+  /// No description provided for @queuePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get queuePriority;
 }
 
 class _AppLocalizationsDelegate

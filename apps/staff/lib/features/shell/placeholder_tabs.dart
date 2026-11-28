@@ -38,16 +38,6 @@ class _SoonTab extends ConsumerWidget {
   }
 }
 
-class QueueTab extends StatelessWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return _SoonTab(title: l.tabQueue, heading: l.queueSoonTitle, body: l.queueSoonBody, icon: Icons.groups_outlined);
-  }
-}
-
 class PosTab extends StatelessWidget {
   const new({super.key});
 

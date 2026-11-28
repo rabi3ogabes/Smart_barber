@@ -101,3 +101,47 @@ final class BookingEventsProvider
 }
 
 String _$bookingEventsHash() => r'77f41fe59a1cafe15c9d48751d167a8be02003e5';
+
+/// Walk-in queue and booking changes in the staff member's branches (the board refetches).
+
+@ProviderFor(queueEvents)
+final queueEventsProvider = QueueEventsProvider._();
+
+/// Walk-in queue and booking changes in the staff member's branches (the board refetches).
+
+final class QueueEventsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<RealtimeEvent>,
+          RealtimeEvent,
+          Stream<RealtimeEvent>
+        >
+    with $FutureModifier<RealtimeEvent>, $StreamProvider<RealtimeEvent> {
+  /// Walk-in queue and booking changes in the staff member's branches (the board refetches).
+  QueueEventsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'queueEventsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$queueEventsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<RealtimeEvent> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<RealtimeEvent> create(Ref ref) {
+    return queueEvents(ref);
+  }
+}
+
+String _$queueEventsHash() => r'982e99c980c2a98b8fb7f9231b125948c4648086';

@@ -8,6 +8,7 @@ import 'package:smartbarber_staff/features/booking/sale_screen.dart';
 import 'package:smartbarber_staff/features/customers/customer_card_screen.dart';
 import 'package:smartbarber_staff/features/customers/customers_screen.dart';
 import 'package:smartbarber_staff/features/me/me_screen.dart';
+import 'package:smartbarber_staff/features/queue/queue_screen.dart';
 import 'package:smartbarber_staff/features/schedule/schedule_screen.dart';
 import 'package:smartbarber_staff/features/shell/placeholder_tabs.dart';
 import 'package:smartbarber_staff/features/shell/staff_shell.dart';
@@ -118,7 +119,7 @@ class QueueRoute extends GoRouteData with $QueueRoute {
   const new();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const QueueTab();
+  Widget build(BuildContext context, GoRouterState state) => const QueueScreen();
 }
 
 class CustomersRoute extends GoRouteData with $CustomersRoute {

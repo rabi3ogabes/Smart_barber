@@ -43,3 +43,11 @@ Stream<RealtimeEvent> bookingEvents(Ref ref) async* {
   if (client == null) return;
   yield* client.events.where((e) => e.name == 'booking.changed');
 }
+
+/// Walk-in queue and booking changes in the staff member's branches (the board refetches).
+@Riverpod(keepAlive: true)
+Stream<RealtimeEvent> queueEvents(Ref ref) async* {
+  final client = await ref.watch(realtimeProvider.future);
+  if (client == null) return;
+  yield* client.events.where((e) => e.name == 'queue.changed' || e.name == 'booking.changed');
+}
