@@ -507,7 +507,7 @@
     "ui.commission_rules.tier_from": "من مبيعات ({currency})",
     "ui.commission_rules.tiers": "شرائح شهرية (اختياري)",
     "ui.commission_rules.tiers_hint": "عندما تبلغ مبيعات الحلاق من هذا النوع هذا الشهر مبلغاً ({currency})، يُحتسب البيع كله بنسبة تلك الشريحة.",
-    "ui.commission_rules.tiers_n": "{n} شرائح",
+    "ui.commission_rules.tiers_n": "الشرائح: {n}",
     "ui.commission_rules.tips_hint": "الإكراميات المضافة عند الدفع تذهب للحلاق بهذه الحصة (100% افتراضياً).",
     "ui.commission_rules.tips_share": "حصة الحلاق من الإكراميات (%)",
     "ui.commission_rules.to": "حتى (اختياري)",

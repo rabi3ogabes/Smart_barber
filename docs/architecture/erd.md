@@ -207,7 +207,7 @@ Index: (`salon_id`, `category_id`, `is_active`)
 UQ (`branch_id`, `service_id`)
 
 **barber_service** · T
-`barber_id` · `service_id` · `price_override` money null · `duration_override` small null · `commission_rate_bp` int null (placeholder, read by Phase 13)
+`barber_id` · `service_id` · `price_override` money null · `duration_override` small null · `commission_rate_bp` int null (unused: superseded by level-1 commission rules, ADR-018)
 UQ (`barber_id`, `service_id`)
 
 Price precedence (PricingService): barber override > branch override > base price.
@@ -543,7 +543,7 @@ UQ (`salon_id`, `date`, `grain`, `grain_id`, `branch_key`) · Index (`salon_id`,
 
 ---
 
-## 17. Inventory
+## 17. Inventory — as built in Phase 13 (ADR-018)
 
 ```mermaid
 erDiagram
@@ -554,46 +554,46 @@ erDiagram
   stocktakes ||--o{ stocktake_lines : counts
 ```
 
-**product_categories** · T · `name` json·tr · `sort_order`
+**product_categories** · pid · T · `name` json·tr · `sort_order`
 
 **products** · pid · T · SD
-`category_id` · `sku` str(64) · `barcode` str(64) null · `name` json·tr · `cost_amount` · `retail_price` · `tax_class` · `usage` enum(retail, professional, both) · `is_active`
+`category_id` · `sku` str(64) · `barcode` str(64) null · `name` json·tr · `cost_amount` (last received cost) · `retail_price` · `tax_class` · `usage` (retail, professional, both) · `is_active`
 UQ (`salon_id`, `sku`) · Index (`salon_id`, `barcode`)
 
-**suppliers** · T · SD · `name` · `contact` json · `notes`
+**suppliers** · pid · T · SD · `name` · `contact_name` · `phone` · `email` · `notes`
 
-**purchase_orders** · pid · T · B
-`supplier_id` · `status` enum(draft, ordered, partially_received, received, cancelled) · `ordered_at` · `expected_at` · `total_amount` · `currency`
+**branch_stock** · T · cache of the ledger, written only by StockLedger
+`branch_id` · `product_id` · `on_hand` int (may be negative after sales) · `low_stock_threshold` null · `low_alerted_at` null · UQ (`branch_id`, `product_id`)
 
-**purchase_order_items** · T · `purchase_order_id` · `product_id` · `qty_ordered` · `qty_received` · `unit_cost`
+**inventory_movements** · T · append-only
+`branch_id` · `product_id` · `type` (purchase, sale, service_use, adjustment, transfer_out, transfer_in, return, stocktake) · `quantity` signed · `unit_cost` · `source_type` · `source_id` · `transfer_group` char(26) null · `reason` · `actor_type` · `actor_id` · `created_at`
+Index (`branch_id`, `product_id`, `id`), (`salon_id`, `created_at`), (`source_type`, `source_id`), (`transfer_group`)
 
-**branch_stock** (cached sum of movements) · T · B
-`product_id` · `on_hand` int · `low_stock_threshold` int · UQ (`branch_id`, `product_id`)
+**purchase_orders** · pid · T
+`branch_id` · `supplier_id` · `reference` (PO-YYYY-NNNN, UQ per salon) · `status` (draft, ordered, partially_received, received, cancelled) · `expected_on` · `total_amount` · `currency` · `notes` · `created_by` · `ordered_at` · `received_at` · `cancelled_at`
 
-**inventory_movements** · T · B · append-only
-`product_id` · `type` enum(purchase, sale, service_use, adjustment, transfer_out, transfer_in, return, stocktake) · `quantity` int signed · `unit_cost` money · `source_type` · `source_id` · `transfer_group` char(26) null · `reason` · `actor_id` · `created_at`
-Index (`branch_id`, `product_id`, `created_at`)
+**purchase_order_items** · T · `purchase_order_id` · `product_id` · `qty_ordered` · `qty_received` · `unit_cost` · UQ (`purchase_order_id`, `product_id`)
 
-**stocktakes** · pid · T · B · `status` enum(counting, completed, cancelled) · `started_by` · `completed_at`
+**stocktakes** · pid · T · `branch_id` · `status` (counting, completed, cancelled) · `started_by` · `completed_by` · `completed_at` · `notes`
 
-**stocktake_lines** · T · `stocktake_id` · `product_id` · `expected_qty` · `counted_qty` · `variance`
+**stocktake_lines** · T · `stocktake_id` · `product_id` · `expected_qty` (snapshot at start) · `counted_qty` null · `variance` (set on completion) · `unit_cost` · UQ (`stocktake_id`, `product_id`)
 
 ---
 
-## 18. Commission
+## 18. Commission — as built in Phase 13 (ADR-018)
 
-**commission_rules** · T
-`scope` enum(default, category, service, product, barber, barber_service) · `barber_id` null · `target_type` null · `target_id` null · `item_type` enum(service, product, tip) · `calc` enum(percent, fixed) · `value` int · `tiers` json null · `effective_from` date · `effective_to` date null
-Precedence (most specific wins): barber_service > barber > service/product > category > default.
+**commission_rules** · pid · T
+`barber_id` null (everyone) · `applies_to` (service, product) · `target_type` null (all), service, product, service_category, product_category · `target_id` · `calc` (percent in basis points, fixed per unit) · `value` · `tiers` json null `[{from_amount, value}]` · `effective_from` · `effective_to` null · `is_active` · `created_by`
+Precedence (most specific wins): barber + item > barber + category > barber > item > category > salon default; within a level the latest `effective_from`, then the newest.
 
-**barber_commissions** · T · append-only
-`barber_id` · `pos_order_item_id` · `payment_id` · `rule_id` · `type` enum(earn, reverse) · `base_amount` · `commission_amount` signed · `reverses_id` null · `statement_id` null · `occurred_at`
-Index (`barber_id`, `occurred_at`)
+**barber_commissions** · T · append-only (only `statement_id` may change, while that statement is a draft)
+`barber_id` · `branch_id` · `pos_order_id` · `pos_order_item_id` · `rule_id` null · `kind` (service, product, tip) · `type` (earn, reverse) · `quantity` signed · `base_amount` signed · `calc` · `rate` · `commission_amount` signed · `reverses_id` null · `statement_id` null · `occurred_at`
+Index (`barber_id`, `occurred_at`), (`salon_id`, `statement_id`)
 
 **commission_statements** · pid · T
-`barber_id` · `period_start` · `period_end` · `status` enum(draft, approved, locked) · `services_amount` · `products_amount` · `tips_amount` · `deductions_amount` · `total_amount` · `currency` · `approved_by` · `approved_at`
+`barber_id` · `period_start` · `period_end` (UQ with barber) · `status` (draft, approved = locked) · `services_amount` · `products_amount` · `tips_amount` · `deductions_amount` · `total_amount` · `currency` · `approved_by` · `approved_at`
 
-**commission_deductions** · T · `statement_id` · `amount` · `reason`
+**commission_deductions** · T · `statement_id` · `amount` · `reason` · `created_by` (draft statements only)
 
 ---
 

@@ -507,7 +507,7 @@
     "ui.commission_rules.tier_from": "From sales of ({currency})",
     "ui.commission_rules.tiers": "Monthly tiers (optional)",
     "ui.commission_rules.tiers_hint": "Once the barber’s sales of this kind this month reach an amount ({currency}), the whole sale is paid at that tier’s rate.",
-    "ui.commission_rules.tiers_n": "{n} tiers",
+    "ui.commission_rules.tiers_n": "Tiers: {n}",
     "ui.commission_rules.tips_hint": "Tips added at the till go to the barber at this share (100% by default).",
     "ui.commission_rules.tips_share": "Barber’s share of tips (%)",
     "ui.commission_rules.to": "Until (optional)",

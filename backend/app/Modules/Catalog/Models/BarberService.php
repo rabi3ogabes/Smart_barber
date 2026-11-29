@@ -9,7 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * A barber performs a service, optionally at their own price or duration (e.g. a senior barber
- * charges more). commission_rate_bp is a placeholder read by Phase 13.
+ * charges more). commission_rate_bp is unused: per-barber, per-service
+ * commission is a level-1 commission rule (ADR-018), so there is one source of rates.
  *
  * @property int $id
  * @property int $salon_id

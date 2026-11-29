@@ -126,12 +126,11 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 - **Customer app:** `CustomerHomeController` (`/customer/salons`, `/customer/home`) and `BookingCalendar` (`.ics`). `CustomerBookings` resolves a booking only through the account's own profiles.
 - **Erasure:** the listener `ClearAnonymisedCustomerBookings` (on `CustomerAnonymising`) cancels upcoming bookings and clears booking notes and review comments.
 
-### Inventory (L4)
-**Responsibility:** products, suppliers, purchase orders, the movement ledger, branch stock cache, transfers, stocktakes, low-stock alerts.
-**Public actions:** `RecordStockMovement` (callable inside a caller's transaction), `ReceivePurchaseOrder`, `TransferStock`, `CompleteStocktake`.
-**Emits:** `LowStockReached`.
-**Depends on:** Salon, Core.
-**As built (Phase 6, catalog only):** `ProductCategory` and `Product` (erd §17 columns) with a dashboard page, so the POS can sell products. Stock, suppliers, purchase orders, movements and `RecordStockMovement` are Phase 13; checkout will call it inside its transaction then.
+### Inventory (L4) — as built in Phase 13 (ADR-018)
+**Responsibility:** products (Phase 6) and stock: the append-only movement ledger per branch, its `branch_stock` cache, suppliers, purchase orders, stocktakes, low-stock thresholds, barcode lookup.
+**Public actions:** `StockLedger::move` (the only writer of stock), `StockOperations` (adjust, use in service, transfer, threshold), `PurchaseOrders`, `Stocktakes`; support `InventoryScope`.
+**Emits:** notification `inventory.low_stock` through `NotificationChannel`.
+**Depends on:** Staff (branches), Core.
 
 ### Pos (L5)
 **Responsibility:** POS orders, items, discounts, checkout, invoices and credit notes, invoice numbering, cash shifts, daily sales reports.
@@ -170,11 +169,11 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Emits:** none yet; `MembershipRenewed`, `MembershipExpiring` and `MembershipRenewalFailed` arrive with notifications (Phase 11).
 **Depends on:** Pos, Payment, Catalog, Customer.
 
-### Commission (L6)
-**Responsibility:** rules, the earnings ledger, statements, approval and locking, exports.
-**Public actions:** `AccrueCommission`, `ReverseCommission`, `GenerateStatement`, `ApproveStatement`, `LockStatement`.
-**Listens:** `PosOrderCompleted` → accrue; `PosOrderRefunded` → reverse.
-**Depends on:** Pos, Staff, Catalog.
+### Commission (L6) — as built in Phase 13 (ADR-018)
+**Responsibility:** commission rules (precedence, tiers, effective dates), the append-only commission ledger, statements with deductions that lock on approval, the statement PDF and payroll CSV.
+**Public actions:** `CommissionLedger` (earn, reverse), `Statements` (generate, deductions, approve); support `RuleResolver`, `CommissionPresenter`, `StatementDocuments`.
+**Listens:** `PosOrderCompleting` (earn) and `PosOrderRefunding` (reverse), both inside the POS transactions.
+**Depends on:** Pos, Catalog, Inventory (categories), Staff, Core.
 
 ### AiStudio (L6) — as built in Phase 9 (ADR-014)
 **Responsibility:** try-on sessions (one private, EXIF-stripped original per session, never modified), generations on the `ai` queue, saved styles, "Which style suits me?" recommendations, per-customer daily and per-salon monthly limits with the `ai_generation` usage meter, and privacy deletion (on request and after the retention days).

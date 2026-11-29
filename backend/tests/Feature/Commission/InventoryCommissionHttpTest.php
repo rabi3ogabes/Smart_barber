@@ -3,6 +3,7 @@
 use App\Core\Authorization\PermissionCatalog as P;
 use App\Core\Features\Feature;
 use App\Core\Identity\Models\User;
+use App\Core\Tenancy\Models\Branch;
 use App\Modules\Commission\Actions\Statements;
 use App\Modules\Commission\Models\CommissionRule;
 use App\Modules\Pos\Actions\CompletePosOrder;
@@ -93,6 +94,14 @@ it('lets approvers build, approve and export statements, and barbers read only t
     $this->enableTwoFactor($b);
     $this->actingAs($b, 'web')->getJson($url("/commissions/statements/{$id}"))->assertNotFound();
     $this->postJson($url('/commissions/statements'), ['barber' => $f->b->barberB->public_id, 'from' => $today, 'to' => $today])->assertForbidden();
+
+    // A branch manager sees statements of barbers in their branches only.
+    $this->actingAs(ihMember($this, $f, P::BRANCH_MANAGER), 'web')->getJson($url("/commissions/statements/{$id}"))->assertOk();
+    $lusail = $f->run(fn () => Branch::query()->create(['name' => ['ar' => 'لوسيل', 'en' => 'Lusail'], 'timezone' => 'Asia/Qatar']));
+    $elsewhere = $this->memberOf($f->b->salon, P::BRANCH_MANAGER, [$lusail]);
+    $this->enableTwoFactor($elsewhere);
+    $this->actingAs($elsewhere, 'web')->getJson($url("/commissions/statements/{$id}"))->assertNotFound();
+    $this->get($url('/commissions'))->assertOk()->assertInertia(fn ($p) => $p->has('statements', 0));
 
     // Rules: only the owner and the accountant.
     $this->actingAs($acct, 'web')->postJson($url('/commissions/rules'), ['applies_to' => 'product', 'calc' => 'percent', 'value' => 20000, 'effective_from' => $today])

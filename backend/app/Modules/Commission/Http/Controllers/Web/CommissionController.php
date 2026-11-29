@@ -40,12 +40,14 @@ final class CommissionController
     {
         $user = $this->user($request);
         $own = $this->ownBarberId($user);
+        $visible = $this->visibleBarberIds($user);
         $statements = CommissionStatement::query()->with('barber')->when($own !== null, fn ($q) => $q->where('barber_id', $own))
+            ->when($visible !== null, fn ($q) => $q->whereIn('barber_id', $visible))
             ->latest('period_start')->latest('id')->limit(200)->get();
 
         return Inertia::render('Commissions/Index', [
             'statements' => $statements->map(fn (CommissionStatement $s) => Present::statement($s))->values(),
-            'barbers' => $own !== null ? [] : Barber::query()->orderBy('sort_order')->orderBy('id')->get()->map(fn (Barber $b) => ['id' => $b->public_id, 'name' => $b->getTranslations('display_name')])->values(),
+            'barbers' => $own !== null ? [] : Barber::query()->when($visible !== null, fn ($q) => $q->whereIn('id', $visible))->orderBy('sort_order')->orderBy('id')->get()->map(fn (Barber $b) => ['id' => $b->public_id, 'name' => $b->getTranslations('display_name')])->values(),
             'can' => [
                 'approve' => Access::scope($user, 'commission.statement.approve') !== null,
                 'rules' => Access::scope($user, 'commission.rules.manage') !== null,
@@ -62,7 +64,9 @@ final class CommissionController
     public function generate(Request $request, Statements $statements): JsonResponse
     {
         $data = $request->validate(['barber' => ['required', 'string', 'size:26'], 'from' => ['required', 'date_format:Y-m-d'], 'to' => ['required', 'date_format:Y-m-d']]);
-        $barber = Barber::query()->where('public_id', $data['barber'])->first() ?? throw new AppException(ErrorCode::NotFound);
+        $visible = $this->visibleBarberIds($this->user($request));
+        $barber = Barber::query()->where('public_id', $data['barber'])->when($visible !== null, fn ($q) => $q->whereIn('id', $visible))->first()
+            ?? throw new AppException(ErrorCode::NotFound);
 
         return ApiResponse::success(Present::statement($statements->generate($barber, $data['from'], $data['to'])->load('barber'), true), status: 201);
     }
@@ -178,9 +182,27 @@ final class CommissionController
         $user = $this->user($request);
         abort_unless(Access::scope($user, 'commission.view') !== null, 403);
         $own = $this->ownBarberId($user);
-        $s = CommissionStatement::query()->with('barber')->where('public_id', $id)->when($own !== null, fn ($q) => $q->where('barber_id', $own))->first();
+        $visible = $this->visibleBarberIds($user);
+        $s = CommissionStatement::query()->with('barber')->where('public_id', $id)->when($own !== null, fn ($q) => $q->where('barber_id', $own))
+            ->when($visible !== null, fn ($q) => $q->whereIn('barber_id', $visible))->first();
 
         return $s ?? throw new AppException(ErrorCode::NotFound);
+    }
+
+    /**
+     * Barbers whose statements a branch-scoped user may see: those working in the user's branches
+     * (null = every barber).
+     *
+     * @return list<int>|null
+     */
+    private function visibleBarberIds(User $user): ?array
+    {
+        if (Access::scope($user, 'commission.view') !== P::SCOPE_BRANCH) {
+            return null;
+        }
+        $branches = Access::branchIds($user, Tenancy::membership(), 'commission.view') ?? [];
+
+        return array_map('intval', Barber::query()->whereHas('branches', fn ($q) => $q->whereIn('branches.id', $branches))->pluck('id')->all());
     }
 
     /** The barber id when the user's commission scope is "own" (and -1 if they have no barber profile). */

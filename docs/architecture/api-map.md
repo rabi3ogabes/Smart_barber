@@ -291,6 +291,43 @@ Scheduled: `analytics:aggregate` every 15 minutes (yesterday and today; `--from`
 
 ---
 
+## Phase 13 — Inventory and commissions
+
+As built (ADR-018). Dashboard routes on the salon subdomain (session); inventory needs the `inventory` feature, commissions the `commission` feature. Branch-scoped permissions answer 404 for a branch outside the user's scope.
+
+| Method | Path | Perm | Notes |
+|---|---|---|---|
+| GET | `/products/lookup?code&branch?` | `inventory.view` or `pos.access` | Barcode or SKU → product (+ `on_hand` at the branch with `inventory.view`); 404 `PRODUCT_NOT_FOUND` |
+| GET | `/inventory?branch?` | `inventory.view` | Inertia `Inventory/Index`: every product with on hand, threshold, low flag; `can` |
+| GET | `/inventory/movements?branch&product?` | `inventory.view` (branch) | The ledger, newest first, 100 rows |
+| POST | `/inventory/adjustments` | `inventory.adjust` (branch) | `{branch, product, quantity (±), reason}`; 409 `STOCK_INSUFFICIENT` below zero |
+| POST | `/inventory/service-use` | `inventory.adjust` (branch) | `{branch, product, quantity}` (may go below zero) |
+| POST | `/inventory/transfers` | `inventory.transfer` (both branches) | `{from, to, product, quantity, note?}` → `{out, in}` sharing a `transfer_group` |
+| PUT | `/inventory/thresholds` | `inventory.manage` (branch) | `{branch, product, threshold \| null}` |
+| GET | `/inventory/purchase-orders` | `purchase_order.manage` | Inertia page: orders, suppliers, branches, products |
+| GET | `/inventory/purchase-orders/{po}` | same (checked inside) | With lines (ordered, received, unit cost) |
+| POST / PUT | `/inventory/purchase-orders[/{po}]` | same | Save a draft `{branch, supplier, expected_on?, notes?, lines[{product, quantity, unit_cost}]}` |
+| POST | `/inventory/purchase-orders/{po}/order\|cancel\|receive` | same | `receive {lines[{product, quantity}]}`; 409 `INVENTORY_INVALID_TRANSITION` |
+| POST / PUT | `/inventory/suppliers[/{id}]` | same | `{name, contact_name?, phone?, email?, notes?}` |
+| GET | `/inventory/stocktakes` · `/{id}` | `inventory.view` (branch) | Counts; one with lines and the variance `report` |
+| POST | `/inventory/stocktakes` | `stocktake.perform` (branch) | Start; 409 `STOCKTAKE_OPEN` |
+| PUT | `/inventory/stocktakes/{id}/counts` | same | `{counts[{product, counted \| null}]}` |
+| POST | `/inventory/stocktakes/{id}/complete\|cancel` | same | Complete posts the variances |
+| GET | `/commissions` | `commission.view` | Inertia: statements (own for barbers, their branches' barbers for branch managers), barbers, `can` |
+| GET | `/commissions/statements/{id}` · `/pdf` | `commission.view` (checked inside) | Detail with lines and deductions; the PDF |
+| POST | `/commissions/statements` | `commission.statement.approve` | `{barber, from, to}` builds or refreshes a draft (≤ 62 days, no overlap; 422 `COMMISSION_PERIOD_INVALID`) |
+| POST | `/commissions/statements/{id}/deductions` · DELETE `/commissions/deductions/{id}` | same | `{amount, reason}` on drafts only |
+| POST | `/commissions/statements/{id}/approve` | same | Approves and locks; later changes → 409 `COMMISSION_STATEMENT_LOCKED` |
+| GET | `/commissions/export.csv?from&to&approved_only?` | same | Payroll CSV (default: this month, approved only) |
+| GET | `/commissions/rules` · POST · PUT `/{id}` | `commission.rules.manage` | Rules (with `level`); 422 `COMMISSION_RULE_INVALID` |
+| PUT | `/commissions/tips-share` | same | `{tips_share_bp}` |
+
+Staff app (`/api/v1/staff`): `GET products/lookup?code&branch?`; `POST inventory/service-use` (`inventory.adjust`, Idempotency-Key honoured); `GET me/commissions` (this month so far + my statements) and `GET me/commissions/{id}` (another barber's is 404).
+
+Events: `PosOrderRefunding` (new, inside the refund transaction); notification `inventory.low_stock` (staff, in-app and email).
+
+---
+
 ## Dashboard (Inertia web routes), phases 1–6
 
 These routes call the same Actions as the API. They are listed so permissions get tested on them too. All live under `{slug}.smartbarber.app`.
