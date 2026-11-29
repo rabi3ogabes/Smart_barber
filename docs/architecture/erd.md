@@ -597,7 +597,7 @@ Index (`barber_id`, `occurred_at`), (`salon_id`, `statement_id`)
 
 ---
 
-## 19. Billing (platform; not tenant config)
+## 19. Billing (platform; not tenant config) — planned; see §21 for what was built
 
 **subscription_plans** · pid · `code` UQ · `name` json·tr · `is_active` · `sort_order`
 **plan_prices** · `plan_id` · `period_months` tiny (1/3/6/12) · `amount` · `currency` · UQ (`plan_id`, `period_months`, `currency`)
@@ -609,12 +609,34 @@ Index (`barber_id`, `occurred_at`), (`salon_id`, `statement_id`)
 **platform_invoices** · pid · T · `number` UQ · `status` enum(draft, open, paid, void) · `subtotal_amount` · `tax_amount` · `total_amount` · `currency` · `due_at` · `paid_at` · **platform_invoice_items**
 **dunning_attempts** · T · `platform_invoice_id` · `attempt` · `channel` · `sent_at` · `result`
 
-## 20. Admin (platform)
+## 20. Admin (platform) — planned; see §21
 
 **impersonation_logs** · `platform_admin_id` · `salon_id` · `user_id` · `reason` text · `ip` · `started_at` · `ended_at`
 **support_notes** · `salon_id` · `platform_admin_id` · `body` text
 **system_settings** · `key` UQ · `value` json
 **provider_health_checks** · `provider` · `status` · `latency_ms` · `checked_at`
+
+## 21. Billing and the console — as built in Phase 14 (ADR-019)
+
+Platform tables: no tenant scope; each salon-owned row carries `salon_id`, set by the server and filtered explicitly (allow-listed in the architecture test; isolation tested over HTTP). Money in minor units.
+
+**subscription_plans** · pid · `code` UQ · `name`/`description` json·tr · `currency` · `prices` json `{months: total}` (1/3/6/12) · `limits` json (branches, staff_seats, bookings_per_month, ai_generations_per_month, whatsapp_messages_per_month, storage_gb; null = unlimited) · `trial_days` · `is_public` · `is_active` · `sort_order`
+**plan_features** · `plan_id` · `feature_key` · `limits` json null · UQ (`plan_id`, `feature_key`)
+**addons** · pid · `code` UQ · `feature_key` · `name` json·tr · `currency` · `prices` json · `limits` json null (extra allowance) · `is_active`
+**coupons** · pid · `code` UQ · `calc` (percent bp \| fixed minor) · `value` · `currency` null · `duration` (once, repeating, forever) · `duration_months` · `max_redemptions` · `plan_codes` json null · `expires_at` · `is_active`
+**salon_subscriptions** · pid · `salon_id` · `plan_id` · `period_months` · `status` (trialing, active, past_due, grace, suspended, cancelled) · `price_amount` (snapshot) · `currency` · `trial_ends_at` · `current_period_start/end` · `cancel_at_period_end` · `coupon_id` · `coupon_ends_at` · `past_due_since` · `grace_ends_at` · `suspended_at` · `cancelled_at` · `limit_overrides` json
+**subscription_addons** · `subscription_id` · `addon_id` · `price_amount` (snapshot) · `started_at` · `ended_at`
+**coupon_redemptions** · `coupon_id` · `salon_id` · `subscription_id` · UQ (`coupon_id`, `salon_id`)
+**platform_invoices** · pid · `number` UQ (SB-YYYY-NNNNNN, gapless; counter in `platform_settings`) · `salon_id` · `subscription_id` · `reason` (subscription, renewal, change, addon) · `status` (open, paid, void) · `lines` json (frozen) · `subtotal/discount/credit_applied/tax/total_amount` · `tax_rate_bp` · `currency` · `period_start/end` · `issued_at` · `due_at` · `paid_at` · `voided_at` · `void_reason` · `reminders_sent` · `last_reminded_at` — immutable after issue except status/payment/reminder fields
+**platform_payments** · `invoice_id` · `salon_id` · `method` (gateway, bank_transfer) · `provider` · `provider_ref` · `checkout_url` · `amount` · `currency` · `status` · `note` · `recorded_by` · `succeeded_at` · UQ (`provider`, `provider_ref`)
+**billing_credits** · `salon_id` · `amount` ± · `currency` · `reason` (proration, applied, manual, void) · `invoice_id` · `note` — append-only; balance = Σ
+**usage_alerts** · `salon_id` · `meter` · `period` (YYYY-MM) · `level` (80, 100) · UQ
+**impersonations** · pid · `platform_admin_id` · `salon_id` · `user_id` · `reason` · `token_hash` UQ · `expires_at` (link) · `started_at` · `ended_at` · `ip`
+**support_notes** · `salon_id` · `platform_admin_id` · `body`
+**platform_settings** · `key` UQ · `value` json (billing terms, dunning days, tax, support email, invoice counters)
+**api_usage_daily** · PK (`day`, `salon_id`; 0 = not salon-bound) · `requests`
+
+Changed: `salon_features.source` now `plan | addon | override | manual` (computed by `FeatureSync`); `usage_records.meter` gains `whatsapp_message`; `salons.status = suspended` is driven by billing (read-only, ADR-019 §5).
 
 ---
 

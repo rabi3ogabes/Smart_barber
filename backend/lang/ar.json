@@ -315,6 +315,8 @@
     "ui.billing.limits.storage_gb": "التخزين (غيغابايت)",
     "ui.billing.limits.whatsapp_messages_per_month": "رسائل واتساب شهرياً",
     "ui.billing.meter_bookings": "تجاوزت حجوزات الباقة — الحجوزات لا تتوقف أبداً. فكّر في الترقية.",
+    "ui.billing.meter_full": "بلغت الحد — رقِّ الباقة لإضافة المزيد.",
+    "ui.billing.meter_not_included": "غير مشمول في باقتك — متاح كإضافة أو بالترقية",
     "ui.billing.meter_of": "{used} من {limit}",
     "ui.billing.meter_stopped": "بلغت الحد — توقّف هذا حتى الشهر القادم أو الترقية.",
     "ui.billing.meter_unlimited": "{used} · بلا حدود",

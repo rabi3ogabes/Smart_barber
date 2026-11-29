@@ -120,7 +120,7 @@ final class AdminSystemController
             'entries' => collect($rows->items())->map(fn (AuditLog $a) => [
                 'id' => $a->id, 'event' => $a->event, 'salon' => $a->salon_id === null ? null : ($names[$a->salon_id] ?? null), 'actor_type' => $a->actor_type,
                 'actor_id' => $a->actor_id, 'impersonator_id' => $a->impersonator_id, 'old' => $a->old_values, 'new' => $a->new_values,
-                'ip' => $a->ip, 'at' => $a->created_at?->toIso8601ZuluString(),
+                'ip' => $a->ip, 'at' => $a->created_at->toIso8601ZuluString(),
             ])->values(),
             'next' => $rows->nextCursor()?->encode(),
         ]);

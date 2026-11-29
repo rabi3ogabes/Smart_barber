@@ -357,3 +357,49 @@ These routes call the same Actions as the API. They are listed so permissions ge
 ## Error codes introduced in phases 1–6 (non-exhaustive)
 
 `VALIDATION_FAILED`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `RATE_LIMITED`, `OTP_INVALID`, `OTP_EXPIRED`, `OTP_TOO_MANY_ATTEMPTS`, `TWO_FACTOR_REQUIRED`, `SALON_SELECTION_REQUIRED`, `SALON_SUSPENDED`, `FEATURE_NOT_AVAILABLE`, `IDEMPOTENCY_KEY_REQUIRED`, `IDEMPOTENCY_KEY_REUSED` (same key, different body), `IDEMPOTENCY_IN_PROGRESS`, `BOOKING_SLOT_TAKEN`, `BOOKING_OUTSIDE_HOURS`, `BOOKING_LEAD_TIME`, `BOOKING_TOO_FAR_AHEAD`, `BOOKING_INVALID_TRANSITION`, `BOOKING_CANCEL_WINDOW_PASSED`, `BARBER_NOT_ELIGIBLE`, `SERVICE_UNAVAILABLE_AT_BRANCH`, `POS_ORDER_NOT_DRAFT`, `POS_DISCOUNT_NEEDS_APPROVAL`, `PAYMENT_AMOUNT_MISMATCH`, `REFUND_EXCEEDS_PAID`, `CASH_SHIFT_NOT_OPEN`.
+
+## Phase 14 — Billing and the Super Admin console
+
+As built (ADR-019). Salon routes are on the salon subdomain (session); console routes on `admin.{domain}` (`platform` guard, 2FA mandatory). Writes on the salon side stay allowed while suspended only for the `billing.*` and `support-access.*` routes, sign-out and language (otherwise 423 `SALON_READ_ONLY`).
+
+**Salon dashboard**
+
+| Method | Path | Perm | Notes |
+|---|---|---|---|
+| GET | `/settings/billing` | `billing.view` | Inertia `Settings/Billing`: subscription, plans, add-ons, usage meters, invoices, credit, `canManage` |
+| GET | `/settings/billing/preview?plan&months` | `billing.manage` (checked inside) | Proration preview `{lines, net, period_restarts, remaining_days, period_days, blocked}` |
+| GET | `/settings/billing/invoices/{id}/pdf` | `billing.view` (checked inside) | This salon's invoices only (another salon's → 404) |
+| POST | `/settings/billing/start` | `billing.manage` | `{plan, months, coupon?}` → a trial the first time, else a paid start; 409 `BILLING_SUBSCRIPTION_EXISTS` |
+| POST | `/settings/billing/convert` | same | End the trial now; first invoice |
+| POST | `/settings/billing/change` | same | `{plan, months}` → `{subscription, invoice \| null, credit}`; 409 `BILLING_PLAN_LIMIT_EXCEEDED` / `BILLING_INVALID_TRANSITION` |
+| POST · DELETE | `/settings/billing/addons` · `/addons/{id}` | same | `{addon}`; prorated charge / credit |
+| POST | `/settings/billing/coupon` | same | `{code}`; 422 `COUPON_INVALID` |
+| POST | `/settings/billing/cancel` · `/resume` | same | Cancel at period end / withdraw |
+| POST | `/settings/billing/invoices/{id}/pay` | same | → `{redirect_url}` (gateway checkout); 409 `INVOICE_NOT_PAYABLE` |
+| GET | `/settings/support-access` | `salon.settings.view` | Inertia: every support session with admin, reason, times |
+| GET | `/support-access/{token}` | — (one-time link) | Signs the admin in as the owner; 410 `IMPERSONATION_INVALID` (web: redirect + message) |
+| POST | `/support-access/end` | session | Ends the support session and signs out |
+
+Shared Inertia prop `account`: `{status, readOnly, trialEndsAt, graceEndsAt, endsAt, openInvoice, impersonation}` for the banners.
+
+**Super Admin console** (`admin.{domain}`)
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/` | Inertia `Platform/Overview` — metrics from queries only |
+| GET | `/salons?q&status&page` · `/salons/{id}` | Search; detail (subscription, meters, features, invoices, credit, notes, support sessions, recent audit) |
+| POST | `/salons/{id}/subscription` | `{plan, months, trial}` |
+| POST | `/salons/{id}/subscription/change` · `/status` · `/addons` | `{plan, months}` · `{status: active\|suspended, reason}` · `{addon, action: add\|remove}` |
+| PUT | `/salons/{id}/overrides` | `{features: {key: on\|off\|plan}, limits: {key: n \| null \| 'plan'}}` |
+| POST | `/salons/{id}/credits` · `/notes` | `{amount, note}` · `{body}` |
+| POST | `/salons/{id}/impersonate` | `{reason ≥ 10}` → `{redirect_url, expires_in}` (throttled 10/min) |
+| GET · POST · PUT | `/plans` · `/plans/{id}` · `/addons[/{id}]` | Catalog; editing features/limits re-computes subscribers |
+| GET | `/subscriptions?status` · `/invoices?status&overdue` | Lists |
+| POST | `/invoices/{id}/mark-paid` · `/void` · GET `/pdf` | `{note}` · `{reason}` |
+| GET · POST · PUT | `/coupons` · `/coupons/{id}` | Create; then only `{is_active}` |
+| GET · PUT | `/settings` | Due days, grace days, suspend days, reminder days, tax, support email |
+| GET | `/audit-log?event&salon&impersonated&cursor` · `/health` | Global audit; provider health (last 24 h) |
+
+**Customer API:** `GET /salons/{salon}`, `GET /branches/{branch}` and the salon summaries (home, my salons) carry `accepting_bookings`. `POST /customer/bookings` and joining the queue answer 403 `SALON_SUSPENDED` while suspended. **Staff API:** reads work while suspended; writes answer 423 `SALON_READ_ONLY`. **Webhooks:** platform invoice checkouts reuse `POST /webhooks/payments/{provider}`.
+
+Commands: `billing:run` (daily 03:10 UTC), `billing:usage-check` (hourly :25). Notifications: `billing.*` (owners: in-app, email) and `security.support_access`.

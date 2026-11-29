@@ -45,12 +45,13 @@ final class Entitlements implements PlanLimits
             return null;
         }
         $plan = $sub->plan()->first();
+        $planLimits = $plan === null ? [] : $plan->limits;
         $limits = [];
         foreach (self::KEYS as $k) {
-            $limits[$k] = isset($plan?->limits[$k]) ? (int) $plan->limits[$k] : null;
+            $limits[$k] = isset($planLimits[$k]) ? (int) $planLimits[$k] : null;
         }
         foreach ($sub->activeAddons()->with('addon')->get() as $row) {
-            foreach ((array) ($row->addon?->limits ?? []) as $k => $v) {
+            foreach ((array) ($row->addon->limits ?? []) as $k => $v) {
                 if (array_key_exists($k, $limits) && $limits[$k] !== null) {
                     $limits[$k] += (int) $v; // an add-on tops up a limited allowance
                 }
@@ -91,7 +92,7 @@ final class Entitlements implements PlanLimits
     /**
      * One row per limit: used, limit (same unit), percent and level (ok, warning ≥ 80%, reached ≥ 100%).
      *
-     * @return list<array{key: string, used: int, limit: int|null, percent: int|null, level: string, hard: bool}>
+     * @return list<array{key: string, used: int, limit: int|null, percent: int|null, level: string, hard: bool, monthly: bool}>
      */
     public static function meters(int $salonId): array
     {
@@ -100,10 +101,13 @@ final class Entitlements implements PlanLimits
         $rows = [];
         foreach (self::KEYS as $k) {
             $limit = $limits[$k] === null ? null : ($k === self::STORAGE ? $limits[$k] * self::GB : $limits[$k]);
-            $percent = $limit === null ? null : ($limit === 0 ? 100 : intdiv($usage[$k] * 100, $limit));
+            // A zero allowance means "not in this plan" (e.g. WhatsApp on Starter): not a limit
+            // being reached, so it never warns; the hard stop still applies.
+            $percent = $limit === null || $limit === 0 ? null : intdiv($usage[$k] * 100, $limit);
             $rows[] = [
                 'key' => $k, 'used' => $usage[$k], 'limit' => $limit, 'percent' => $percent, 'hard' => in_array($k, self::HARD, true),
-                'level' => $percent === null ? 'ok' : ($percent >= 100 ? 'reached' : ($percent >= 80 ? 'warning' : 'ok')),
+                'monthly' => str_ends_with($k, '_per_month'),
+                'level' => $limit === 0 ? 'not_included' : ($percent === null ? 'ok' : ($percent >= 100 ? 'reached' : ($percent >= 80 ? 'warning' : 'ok'))),
             ];
         }
 

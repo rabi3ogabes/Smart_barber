@@ -16,6 +16,7 @@ use App\Modules\Billing\Actions\Subscriptions;
 use App\Modules\Billing\Models\Addon;
 use App\Modules\Billing\Models\PlatformInvoice;
 use App\Modules\Billing\Models\SubscriptionPlan;
+use App\Modules\Billing\Models\UsageAlert;
 use App\Modules\Billing\Support\Entitlements;
 use App\Modules\Billing\Support\FeatureSync;
 use App\Modules\Notification\Models\NotificationLog;
@@ -103,8 +104,8 @@ it('hard-stops branches, staff seats and storage at the plan limit — never boo
     // WhatsApp: Starter has no allowance, so the router suppresses with plan_limit.
     expect($limits->allows($f->salon->id, PlanLimits::WHATSAPP))->toBeFalse();
 
-    // Bookings past the monthly limit still go through (limit set to 0 by an override).
-    DB::table('salon_subscriptions')->where('salon_id', $f->salon->id)->update(['limit_overrides' => json_encode(['bookings_per_month' => 0])]);
+    // Bookings past the monthly limit still go through (limit set to 1 by an override).
+    DB::table('salon_subscriptions')->where('salon_id', $f->salon->id)->update(['limit_overrides' => json_encode(['bookings_per_month' => 1])]);
     expect($limits->allows($f->salon->id, PlanLimits::BOOKINGS))->toBeTrue();
     $h = $this->customerHeaders(CustomerAccount::query()->create(['phone' => '+97455111222', 'name' => 'Omar', 'locale' => 'ar']));
     $this->postJson('/api/v1/customer/bookings', ['branch' => $f->branch->public_id, 'services' => [$f->haircut->public_id], 'barber' => $f->barberA->public_id,
@@ -124,6 +125,16 @@ it('warns owners once at 80% and once at 100% per meter and month', function () 
     $events = NotificationLog::query()->withoutGlobalScopes()->where('notifiable_id', $owner->id)->where('channel', 'email')->pluck('event_key')->all();
     expect($events)->toBe(['billing.usage_warning', 'billing.limit_reached'])
         ->and(app(PlanLimits::class)->allows($salon->id, PlanLimits::AI_GENERATIONS))->toBeFalse();
+});
+
+it('treats a zero allowance as "not in the plan": no warning emails, but still a hard stop', function () {
+    ['salon' => $salon] = $this->makeSalon();
+    app(Subscriptions::class)->startTrial($salon, entPlan('starter'), 1); // AI 0, WhatsApp 0
+    $meters = collect(Entitlements::meters($salon->id))->keyBy('key');
+    expect($meters['whatsapp_messages_per_month']['level'])->toBe('not_included')->and($meters['ai_generations_per_month']['percent'])->toBeNull()
+        ->and(app(PlanLimits::class)->allows($salon->id, PlanLimits::WHATSAPP))->toBeFalse();
+    app(CheckUsage::class)(); // branches are 1 of 1 — that one is a real "limit reached"
+    expect(UsageAlert::query()->pluck('meter')->all())->toBe(['branches']);
 });
 
 it('makes a suspended salon read-only: dashboard and staff writes refused, billing still payable, customers can’t book', function () {

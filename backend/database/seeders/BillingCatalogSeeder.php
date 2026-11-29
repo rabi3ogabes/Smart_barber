@@ -68,13 +68,13 @@ class BillingCatalogSeeder extends Seeder
         }
     }
 
-    /** @return array<string, int> */
+    /** @return array<int, int> */
     private function prices(int $monthly): array
     {
         $out = [];
         foreach (self::PERIOD_DISCOUNT_BP as $months => $bp) {
             $exact = intdiv($monthly * $months * (10000 - $bp) + 5000, 10000);
-            $out[(string) $months] = intdiv($exact + 50, 100) * 100; // whole riyals
+            $out[$months] = intdiv($exact + 50, 100) * 100; // whole riyals
         }
 
         return $out;

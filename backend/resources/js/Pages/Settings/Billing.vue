@@ -56,7 +56,7 @@ const busy = ref(false);
 async function loadPreview(): Promise<void> {
     if (!sub.value || !choice.value.plan) return;
     previewing.value = true;
-    const res = await json<NonNullable<typeof preview.value>>('GET', `/settings/billing/preview${query({ plan: choice.value.plan, months: choice.value.months })}`);
+    const res = await json<NonNullable<typeof preview.value>>('GET', `/settings/billing/preview?${query({ plan: choice.value.plan, months: choice.value.months })}`);
     previewing.value = false;
     preview.value = res.ok ? res.data : null;
     if (!res.ok) fail(res.message);

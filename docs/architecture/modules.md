@@ -212,16 +212,13 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Public actions:** `AskAssistant` (stores the question, checks limits), job `AnswerQuestion` (tool loop on the `ai` queue); support `ToolRegistry`, `NumberGuard`, `AssistantLimits`, `AssistantPresenter`; provider `ClaudeTextProvider` (Anthropic SDK) behind `Core\Contracts\AiTextProvider`.
 **Depends on:** Analytics (`AnalyticsView`, `KpiQuery`), Core (AiTextProvider, UsageMeter, Features, Settings).
 
-### Billing (L8)
-**Responsibility:** platform plans, add-ons, salon subscriptions, proration, platform invoices, dunning, computing `salon_features`, limit enforcement.
-**Public actions:** `StartTrial`, `ChangePlan`, `PurchaseAddon`, `RecomputeSalonFeatures`, `RunDunning` (scheduled), `SuspendSalon`, `ReactivateSalon`.
-**Emits:** `SalonSuspended`, `SalonReactivated`, `FeatureSetChanged`.
-**Depends on:** Core (Features, UsageMeter), Payment (platform gateway), Salon.
-
-### Admin (L9)
-**Responsibility:** the Super Admin console: salons, impersonation, plans, coupons, global audit, provider health.
-**Public actions:** `StartImpersonation` (logged and visible to the owner), `EndImpersonation`, `AddSupportNote`.
-**Depends on:** Billing and read access to everything.
+### Billing (L8) — as built in Phase 14 (ADR-019)
+**Responsibility:** the platform catalog (plans, add-ons, coupons), salon subscriptions and their lifecycle, day-based proration, platform invoices and payments, the credit ledger, dunning, computing `salon_features`, plan limits and usage alerts, the Super Admin console and support access. (The planned separate Admin module is folded in: its pages are thin controllers over Billing.)
+**Public actions:** `Subscriptions` (startTrial, subscribe, convertTrial, previewChange, changePlan, addAddon, removeAddon, applyCoupon, cancel, resume, rollPeriod, afterPayment, setStatusByAdmin), `Invoicing` (issue, void), `PlatformPayments` (checkout, handleWebhook, recordManual), `RunBilling` (daily `billing:run`), `CheckUsage` (hourly `billing:usage-check`), `SupportAccess` (start, redeem, end); support `Proration`, `Entitlements` (implements `Core\Contracts\PlanLimits`), `FeatureSync`, `PlatformMetrics`, `PlatformSettings`, `InvoiceDocument`, `BillingPresenter`.
+**Listens:** `Payment\Events\GatewayWebhookUnmatched` (platform invoice payments), `Illuminate\Auth\Events\Logout` (closes a support session).
+**Called by lower modules only through Core contracts:** `PlanLimits` (Salon `SaveBranch`, Staff `InviteStaff`, Core `DiskStorageService`, AiStudio `StudioLimits`, Notification router) and `UsageMeter` (new `whatsapp_message` meter).
+**Middleware:** `Core\Http\Middleware\EnsureSalonWritable` (`tenant.writable`, read-only while suspended), `ExpireSupportSession`, `Core\Http\Middleware\CountApiRequest` (API usage).
+**Depends on:** Payment (gateway, webhook event), Notification (via `NotificationChannel`), Core.
 
 ---
 

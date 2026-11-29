@@ -13,9 +13,12 @@ const bytes = (n: number): string => {
 };
 const value = (m: Meter, n: number): string => (m.unit === 'bytes' ? bytes(n) : n.toLocaleString('en'));
 const width = (m: Meter): string => `${Math.min(100, m.percent ?? 0)}%`;
-const bar = (m: Meter): string => ({ ok: 'bg-accent', warning: 'bg-warning', reached: 'bg-error' })[m.level];
+const bar = (m: Meter): string => ({ ok: 'bg-accent', warning: 'bg-warning', reached: 'bg-error', not_included: 'bg-transparent' })[m.level];
+const reached = (m: Meter): string => (!m.hard ? t('ui.billing.meter_bookings') : m.monthly ? t('ui.billing.meter_stopped') : t('ui.billing.meter_full'));
 const usedLine = (m: Meter): string =>
-    m.limit === null ? t('ui.billing.meter_unlimited', { used: value(m, m.used) }) : t('ui.billing.meter_of', { used: value(m, m.used), limit: value(m, m.limit) });
+    m.level === 'not_included'
+        ? t('ui.billing.meter_not_included')
+        : m.limit === null ? t('ui.billing.meter_unlimited', { used: value(m, m.used) }) : t('ui.billing.meter_of', { used: value(m, m.used), limit: value(m, m.limit) });
 </script>
 
 <template>
@@ -23,12 +26,12 @@ const usedLine = (m: Meter): string =>
         <li v-for="m in meters" :key="m.key" class="flex flex-col gap-2">
             <div class="flex items-baseline justify-between gap-2">
                 <span class="text-label">{{ tr(m.label) }}</span>
-                <span class="text-caption tabular text-text-secondary" dir="ltr">{{ usedLine(m) }}</span>
+                <span class="text-caption tabular text-text-secondary">{{ usedLine(m) }}</span>
             </div>
             <div class="h-2 overflow-hidden rounded-pill bg-surface-muted" role="progressbar" :aria-valuenow="m.percent ?? 0" aria-valuemin="0" aria-valuemax="100" :aria-label="tr(m.label)">
-                <div v-if="m.limit !== null" :class="['h-full rounded-pill transition-all', bar(m)]" :style="{ width: width(m) }"></div>
+                <div v-if="m.limit !== null && m.level !== 'not_included'" :class="['h-full rounded-pill transition-all', bar(m)]" :style="{ width: width(m) }"></div>
             </div>
-            <p v-if="m.level === 'reached'" class="text-caption text-error">{{ m.hard ? t('ui.billing.meter_stopped') : t('ui.billing.meter_bookings') }}</p>
+            <p v-if="m.level === 'reached'" class="text-caption text-error">{{ reached(m) }}</p>
             <p v-else-if="m.level === 'warning'" class="text-caption text-warning">{{ t('ui.billing.meter_warning', { percent: m.percent ?? 0 }) }}</p>
         </li>
     </ul>

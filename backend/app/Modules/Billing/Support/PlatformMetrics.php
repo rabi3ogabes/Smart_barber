@@ -3,6 +3,7 @@
 namespace App\Modules\Billing\Support;
 
 use App\Modules\Billing\Models\SalonSubscription;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -38,7 +39,8 @@ final class PlatformMetrics
         $converted = $trialsEnded->isEmpty() ? 0 : DB::table('platform_invoices')->whereIn('subscription_id', $trialsEnded)->where('status', 'paid')->where('total_amount', '>', 0)->distinct()->count('subscription_id');
 
         $sum = fn (string $meter) => (int) DB::table('usage_records')->where('meter', $meter)->where('occurred_at', '>=', $d30)->sum('quantity');
-        $money = fn ($rows) => collect($rows)->map(fn ($r) => BillingPresenter::money((int) $r->total, (string) $r->currency))->values()->all();
+        /** @param Collection<int, \stdClass> $rows */
+        $money = fn (Collection $rows): array => $rows->map(fn (\stdClass $r) => BillingPresenter::money((int) $r->total, (string) $r->currency))->values()->all();
 
         return [
             'salons' => [
@@ -49,8 +51,8 @@ final class PlatformMetrics
             ],
             'subscriptions' => DB::table('salon_subscriptions as s')->whereRaw('s.id = (select max(id) from salon_subscriptions x where x.salon_id = s.salon_id)')
                 ->select('status', DB::raw('count(*) as n'))->groupBy('status')->pluck('n', 'status'),
-            'mrr' => collect($mrr)->map(fn (int $v, string $c) => BillingPresenter::money($v, $c))->values()->all(),
-            'arr' => collect($mrr)->map(fn (int $v, string $c) => BillingPresenter::money($v * 12, $c))->values()->all(),
+            'mrr' => array_map(fn (string $c, int $v) => BillingPresenter::money($v, $c), array_keys($mrr), array_values($mrr)),
+            'arr' => array_map(fn (string $c, int $v) => BillingPresenter::money($v * 12, $c), array_keys($mrr), array_values($mrr)),
             'churn_bp' => $paidAtStart === 0 ? null : intdiv($ended * 10000, $paidAtStart),
             'churned_30d' => $ended,
             'trials' => ['active' => SalonSubscription::query()->where('status', SalonSubscription::TRIALING)->count(), 'ended_90d' => $trialsEnded->count(),

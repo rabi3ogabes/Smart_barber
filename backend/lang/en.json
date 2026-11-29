@@ -315,6 +315,8 @@
     "ui.billing.limits.storage_gb": "GB storage",
     "ui.billing.limits.whatsapp_messages_per_month": "WhatsApp messages a month",
     "ui.billing.meter_bookings": "Over the plan’s bookings — bookings never stop. Consider upgrading.",
+    "ui.billing.meter_full": "Limit reached — upgrade to add more.",
+    "ui.billing.meter_not_included": "Not in your plan — available as an add-on or an upgrade",
     "ui.billing.meter_of": "{used} of {limit}",
     "ui.billing.meter_stopped": "Limit reached — this has stopped until next month or an upgrade.",
     "ui.billing.meter_unlimited": "{used} · unlimited",

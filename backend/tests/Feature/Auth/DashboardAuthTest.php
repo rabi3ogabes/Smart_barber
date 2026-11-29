@@ -36,7 +36,7 @@ it('signs a barber in and shows the dashboard shell with a permission-filtered m
                 && collect($menu)->flatMap(fn ($g) => collect($g['items'])->pluck('key'))->contains('dashboard')));
 });
 
-it('shows owners every core menu group, with future modules marked unavailable', function () {
+it('shows owners every core menu group; with Phase 14 every module has shipped', function () {
     ['salon' => $salon, 'owner' => $owner] = $this->makeSalon();
     $this->enableTwoFactor($owner);
 
@@ -46,7 +46,8 @@ it('shows owners every core menu group, with future modules marked unavailable',
             $items = collect($menu)->flatMap(fn ($g) => $g['items'])->keyBy('key');
 
             return $items['dashboard']['available'] === true
-                && $items['billing']['available'] === false
+                && $items['billing']['available'] === true
+                && $items->every(fn ($i) => $i['available'] === true)
                 && ! $items->has('ai_studio'); // feature not enabled for this salon
         }));
 });

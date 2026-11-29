@@ -71,16 +71,16 @@ final class AdminSalonController
             'subscription' => Present::subscription($sub),
             'limitOverrides' => $sub === null ? (object) [] : ((array) json_decode((string) DB::table('salon_subscriptions')->where('id', $sub->id)->value('limit_overrides'), true) ?: (object) []),
             'meters' => Present::meters($s->id),
-            'features' => array_map(fn (string $k) => ['key' => $k, 'enabled' => (bool) ($features->get($k)?->enabled ?? false), 'source' => $features->get($k)?->source], Feature::all()),
+            'features' => array_map(fn (string $k) => ['key' => $k, 'enabled' => (bool) ($features->get($k)->enabled ?? false), 'source' => $features->get($k)?->source], Feature::all()),
             'invoices' => PlatformInvoice::query()->where('salon_id', $s->id)->latest('id')->limit(50)->get()->map(fn ($i) => Present::invoice($i))->values(),
             'credit' => Present::money(BillingCredit::balance($s->id), $s->currency),
             'notes' => SupportNote::query()->where('salon_id', $s->id)->with('admin')->latest('id')->limit(50)->get()
-                ->map(fn (SupportNote $n) => ['id' => $n->id, 'body' => $n->body, 'admin' => $n->admin?->name, 'at' => $n->created_at?->toIso8601ZuluString()])->values(),
+                ->map(fn (SupportNote $n) => ['id' => $n->id, 'body' => $n->body, 'admin' => $n->admin?->name, 'at' => $n->created_at->toIso8601ZuluString()])->values(),
             'impersonations' => Impersonation::query()->where('salon_id', $s->id)->with(['admin', 'user'])->latest('id')->limit(20)->get()
                 ->map(fn (Impersonation $i) => ['id' => $i->public_id, 'admin' => $i->admin?->name, 'as' => $i->user?->name, 'reason' => $i->reason,
                     'requested_at' => $i->created_at->toIso8601ZuluString(), 'started_at' => $i->started_at?->toIso8601ZuluString(), 'ended_at' => $i->ended_at?->toIso8601ZuluString()])->values(),
             'audit' => AuditLog::query()->where('salon_id', $s->id)->latest('id')->limit(30)->get(['event', 'actor_type', 'impersonator_id', 'created_at'])
-                ->map(fn ($a) => ['event' => $a->event, 'actor' => $a->actor_type, 'impersonated' => $a->impersonator_id !== null, 'at' => $a->created_at?->toIso8601ZuluString()])->values(),
+                ->map(fn ($a) => ['event' => $a->event, 'actor' => $a->actor_type, 'impersonated' => $a->impersonator_id !== null, 'at' => $a->created_at->toIso8601ZuluString()])->values(),
             'plans' => SubscriptionPlan::query()->orderBy('sort_order')->get()->map(fn ($p) => Present::plan($p))->values(),
             'addons' => Addon::query()->orderBy('sort_order')->get()->map(fn ($a) => Present::addon($a))->values(),
         ]);

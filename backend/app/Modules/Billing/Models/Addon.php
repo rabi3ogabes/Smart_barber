@@ -14,7 +14,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string $code
  * @property string $feature_key
  * @property string $currency
- * @property array<string, int> $prices
+ * @property array<int, int> $prices months => total price (JSON keys "1", "3"… read back as ints)
  * @property array<string, int>|null $limits
  * @property bool $is_active
  * @property int $sort_order
@@ -35,8 +35,6 @@ class Addon extends Model
 
     public function priceFor(int $months): ?int
     {
-        $p = $this->prices[(string) $months] ?? null;
-
-        return $p === null ? null : (int) $p;
+        return array_key_exists($months, $this->prices) ? (int) $this->prices[$months] : null;
     }
 }

@@ -71,8 +71,9 @@ export interface Meter {
     used: number;
     limit: number | null;
     percent: number | null;
-    level: 'ok' | 'warning' | 'reached';
+    level: 'ok' | 'warning' | 'reached' | 'not_included';
     hard: boolean;
+    monthly: boolean;
     label: L;
     unit: 'bytes' | 'count';
 }
