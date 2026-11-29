@@ -9,6 +9,10 @@ return [
     // Log queries at or above this many milliseconds to the slow_queries channel (unset = off).
     'slow_query_ms' => env('SLOW_QUERY_MS'),
 
+    // Uptime-monitor heartbeat pinged after each successful analytics run (every 15 minutes), so a
+    // stopped scheduler raises an alert (docs/release/monitoring.md). Empty = no ping.
+    'scheduler_heartbeat_url' => env('SCHEDULER_HEARTBEAT_URL'),
+
     'locales' => ['ar', 'en'],
     'default_locale' => 'ar',
 
@@ -25,6 +29,11 @@ return [
         'max_sends' => 3,
         'send_window_minutes' => 15,
         'resend_after_seconds' => 60,
+        // App-store review sign-in (Phase 15): this one phone gets this fixed code and no SMS is
+        // sent. Both must be set; off when either is empty. Use a number nobody owns, rotate the
+        // code after review and leave it empty outside review windows (docs/release/app-stores.md).
+        'review_phone' => env('OTP_REVIEW_PHONE'),
+        'review_code' => env('OTP_REVIEW_CODE'),
     ],
 
     'idempotency' => [
@@ -66,6 +75,18 @@ return [
             'key' => env('ANTHROPIC_API_KEY'),
             'model' => env('AI_ASSISTANT_MODEL', 'claude-opus-5-5'),
             'max_tokens' => (int) env('AI_ASSISTANT_MAX_TOKENS', 4000),
+        ],
+    ],
+
+    // SMS (ADR-020): sign-in codes and staff invitations. "log" (local and tests only) or "twilio"
+    // (Messages API; a Messaging Service SID is preferred over a single sender number).
+    'sms' => [
+        'provider' => env('SMS_PROVIDER', 'log'),
+        'twilio' => [
+            'account_sid' => env('TWILIO_ACCOUNT_SID', ''),
+            'auth_token' => env('TWILIO_AUTH_TOKEN', ''),
+            'messaging_service_sid' => env('TWILIO_MESSAGING_SERVICE_SID', ''),
+            'from' => env('TWILIO_FROM', ''),
         ],
     ],
 

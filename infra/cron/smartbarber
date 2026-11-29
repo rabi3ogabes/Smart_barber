@@ -1,0 +1,12 @@
+# /etc/cron.d/smartbarber (Phase 15). Every app server runs the scheduler; each task is
+# onOneServer() (Redis lock), so it runs once per tick across all servers.
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=""
+
+* * * * *  deploy  cd /var/www/smartbarber/current/backend && php artisan schedule:run >> /var/log/smartbarber/scheduler.log 2>&1
+
+# Daily encrypted backup, 02:40 UTC (05:40 Doha, the quietest hour), on ONE host only (the
+# designated backup host). Env from /etc/smartbarber/backup.env (0400, deploy): DB_*, BACKUP_KEY_FILE,
+# BACKUP_S3_URI and the two heartbeat URLs. A missing "ok" ping alerts (docs/release/monitoring.md).
+40 2 * * *  deploy  set -a; . /etc/smartbarber/backup.env; set +a; if /var/www/smartbarber/current/infra/backup/backup.sh >> /var/log/smartbarber/backup.log 2>&1; then curl -fsS -m 10 "$BACKUP_OK_PING_URL"; else curl -fsS -m 10 "$BACKUP_FAIL_PING_URL"; fi >/dev/null

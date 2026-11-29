@@ -1,5 +1,7 @@
 <?php
 
+use App\Core\Identity\Models\PlatformAdmin;
+
 /*
 | Phase 15 audit (SEC-05): security headers on pages, API responses and errors.
 */
@@ -34,7 +36,7 @@ it('serves Horizon on the console host to 2FA platform admins only', function ()
     $this->enableTwoFactor($owner);
     $this->actingAs($owner, 'web')->get($this->adminUrl('/horizon/api/stats'))->assertForbidden(); // a salon owner is not a platform admin
     $this->get($this->salonUrl($salon, '/horizon'))->assertNotFound(); // not on salon hosts
-    $admin = App\Core\Identity\Models\PlatformAdmin::factory()->create();
+    $admin = PlatformAdmin::factory()->create();
     $this->enableTwoFactor($admin);
     $this->actingAs($admin, 'platform')->get($this->adminUrl('/horizon/api/stats'))->assertOk();
 });

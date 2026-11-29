@@ -1,0 +1,102 @@
+# Phase 15 CI: every pull request (and every push to main) runs the same gates as a phase sign-off.
+name: CI
+on:
+  pull_request:
+  workflow_call:                 # release.yml runs the same gates on the tagged commit
+  push:
+    branches: [main]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: smartbarber_test
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=3s --health-retries=20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: --health-cmd="redis-cli ping" --health-interval=5s --health-retries=20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      REDIS_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, intl, pdo_mysql, redis, gd, bcmath, zip
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('backend/composer.lock') }}
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - name: Pint
+        run: vendor/bin/pint --test
+      - name: Larastan
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G
+      - name: Pest (unit, feature, architecture)
+        run: php artisan test --testsuite=Unit,Feature,Architecture
+      - name: Pest (concurrency — real parallel processes)
+        run: php artisan test --testsuite=Concurrency
+
+  dashboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: ESLint + RTL + i18n checks
+        run: npm run lint
+      - name: Type check + production build
+        run: npm run build
+
+  flutter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Analyze + test every package and app, check generated files, build both APKs
+        run: tool/flutter_check.sh --build
+      - name: Secret scan of the built APKs
+        run: |
+          for apk in apps/*/build/app/outputs/flutter-apk/*.apk; do
+            if unzip -p "$apk" | strings | grep -E -q 'sk_live_|sk_test_|AKIA[0-9A-Z]{16}|-----BEGIN (RSA )?PRIVATE KEY|sk-ant-|xox[bp]-'; then
+              echo "::error::possible secret inside $apk"; exit 1
+            fi
+          done

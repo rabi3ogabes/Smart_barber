@@ -27,6 +27,8 @@ use App\Core\Providers\Fakes\LogNotificationChannel;
 use App\Core\Providers\Fakes\LogOtpProvider;
 use App\Core\Providers\Fakes\LogPushProvider;
 use App\Core\Providers\Fakes\LogSmsProvider;
+use App\Core\Providers\Sms\SmsOtpProvider;
+use App\Core\Providers\Sms\TwilioSmsProvider;
 use App\Core\Providers\UnlimitedPlanLimits;
 use App\Core\Tenancy\CurrentSalon;
 use App\Core\Tenancy\Models\Branch;
@@ -59,8 +61,18 @@ final class CoreServiceProvider extends ServiceProvider
         $this->app->scoped(CurrentSalon::class);
 
         // Provider contracts → dev/test implementations. Real adapters replace these per phase.
-        $this->app->singleton(OtpProvider::class, LogOtpProvider::class);
-        $this->app->singleton(SmsProvider::class, LogSmsProvider::class);
+        if (config('smartbarber.sms.provider') === 'twilio') {
+            $this->app->singleton(SmsProvider::class, fn () => new TwilioSmsProvider(
+                (string) config('smartbarber.sms.twilio.account_sid'),
+                (string) config('smartbarber.sms.twilio.auth_token'),
+                (string) config('smartbarber.sms.twilio.messaging_service_sid'),
+                (string) config('smartbarber.sms.twilio.from'),
+            ));
+            $this->app->singleton(OtpProvider::class, fn ($app) => new SmsOtpProvider($app->make(SmsProvider::class)));
+        } else {
+            $this->app->singleton(OtpProvider::class, LogOtpProvider::class);
+            $this->app->singleton(SmsProvider::class, LogSmsProvider::class);
+        }
         $this->app->singleton(PushProvider::class, LogPushProvider::class);
         $this->app->singleton(NotificationChannel::class, LogNotificationChannel::class);
         $this->app->singleton(PaymentGateway::class, FakePaymentGateway::class);
@@ -112,15 +124,15 @@ final class CoreServiceProvider extends ServiceProvider
     {
         // Per user (or IP when signed out), plus a per-salon ceiling only when a salon is resolved:
         // anonymous traffic must never share one global bucket (Phase 15 audit, REL-01).
-        RateLimiter::for('api', fn (Request $request) => array_values(array_filter([
+        RateLimiter::for('api', fn (Request $request) => array_filter([
             Limit::perMinute(120)->by('user:'.($request->user()?->getMorphClass() ?? 'guest').':'.($request->user()?->getAuthIdentifier() ?? $request->ip())),
             Tenancy::id() !== null ? Limit::perMinute(600)->by('salon:'.Tenancy::id()) : null,
-        ])));
+        ]));
         // Per IP and per account, so guessing one account's password from many IPs is slowed too (SEC-06).
-        RateLimiter::for('login', fn (Request $request) => array_values(array_filter([
+        RateLimiter::for('login', fn (Request $request) => array_filter([
             Limit::perMinute(10)->by('login:'.$request->ip()),
             is_string($request->input('email')) && $request->input('email') !== '' ? Limit::perMinute(5)->by('login-account:'.mb_strtolower(trim($request->input('email')))) : null,
-        ])));
+        ]));
         RateLimiter::for('otp', fn (Request $request) => Limit::perMinute(10)->by('otp:'.$request->ip()));
         RateLimiter::for('refresh', fn (Request $request) => Limit::perMinute(30)->by('refresh:'.$request->ip()));
         RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(600)->by('webhooks:'.$request->ip()));

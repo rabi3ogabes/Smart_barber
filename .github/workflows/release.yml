@@ -1,0 +1,52 @@
+# Phase 15: a version tag (v1.2.3) deploys that exact commit to production, after CI passes on it
+# and a reviewer approves the `production` environment (required reviewers set in repo settings).
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+permissions:
+  contents: write                 # create the GitHub release
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-24.04
+    environment: production       # required reviewers + PROD_SSH_HOSTS, PROD_SSH_KEY, PROD_KNOWN_HOSTS
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check migrations are expand-only (docs/release/migrations.md)
+        run: |
+          prev="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          [[ -z "$prev" ]] && exit 0
+          git fetch --tags --quiet
+          new="$(git diff --name-only --diff-filter=A "$prev" "$GITHUB_SHA" -- backend/database/migrations)"
+          if [[ -n "$new" ]] && grep -nE 'dropColumn|renameColumn|->drop\(|dropIfExists|->change\(\)' $new; then
+            echo "::error::A destructive schema change is in this release. Ship it as a separate contract release after the code stopped using it."
+            exit 1
+          fi
+      - name: Deploy to every production app server, one at a time
+        env:
+          SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.PROD_KNOWN_HOSTS }}
+          HOSTS: ${{ secrets.PROD_SSH_HOSTS }}   # space separated
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          for host in $HOSTS; do
+            ssh "deploy@$host" "/var/www/smartbarber/current/infra/deploy/deploy.sh $GITHUB_REF_NAME"
+          done
+      - name: Smoke test
+        run: |
+          curl -fsS -m 10 https://smartbarber.app/up
+          curl -fsS -m 10 https://api.smartbarber.app/api/v1/meta/app-config >/dev/null
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag

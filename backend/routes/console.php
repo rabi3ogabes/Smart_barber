@@ -3,6 +3,7 @@
 use App\Core\Authorization\PermissionCatalog;
 use App\Core\Authorization\SyncRolesAndPermissions;
 use App\Core\Features\Feature;
+use App\Core\Support\Preflight;
 use App\Core\Tenancy\Models\Salon;
 use App\Core\Tenancy\Tenancy;
 use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
@@ -55,6 +56,23 @@ Artisan::command('smartbarber:demo-salon {slug} {--en=Smart Barber} {--ar=سما
 
     return 0;
 })->purpose('Create a demo salon with random passwords (staging/demo servers)');
+
+// Production configuration check, run by infra/deploy/deploy.sh before migrating (Phase 15).
+Artisan::command('smartbarber:preflight', function (): int {
+    $result = Preflight::check();
+    foreach ($result['warnings'] as $warning) {
+        $this->warn("warning: {$warning}");
+    }
+    foreach ($result['errors'] as $error) {
+        $this->error("error: {$error}");
+    }
+    if ($result['errors'] !== []) {
+        return 1;
+    }
+    $this->info('Preflight passed.');
+
+    return 0;
+})->purpose('Refuse a production release with development drivers or missing keys');
 
 // Daily loyalty expiry and membership run (resume, renewals due, term roll-over, expiry), per
 // salon with the feature on. Both are idempotent: a re-run the same day changes nothing.
@@ -205,7 +223,8 @@ Artisan::command('audit:route-matrix {--out=../docs/audit/route-matrix.md}', fun
 Schedule::command('notifications:prune')->dailyAt('04:20')->onOneServer();
 Schedule::command('billing:run')->dailyAt('03:10')->onOneServer()->withoutOverlapping();
 Schedule::command('billing:usage-check')->hourlyAt(25)->onOneServer();
-Schedule::command('analytics:aggregate')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
+Schedule::command('analytics:aggregate')->everyFifteenMinutes()->withoutOverlapping()->onOneServer()
+    ->pingOnSuccessIf(filled(config('smartbarber.scheduler_heartbeat_url')), (string) config('smartbarber.scheduler_heartbeat_url'));
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
 Schedule::command('horizon:snapshot')->everyFiveMinutes()->onOneServer();

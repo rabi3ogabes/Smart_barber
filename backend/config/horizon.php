@@ -98,6 +98,9 @@ return [
 
     'waits' => [
         'redis:default' => 60,
+        'redis:notifications' => 60,
+        'redis:payments' => 30,
+        'redis:webhooks' => 30,
     ],
 
     /*

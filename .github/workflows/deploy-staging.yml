@@ -1,0 +1,32 @@
+# Phase 15: every push to main deploys to staging after CI is green.
+name: Deploy staging
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false      # never cut a deploy in half
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    environment: staging          # holds STAGING_SSH_HOST, STAGING_SSH_KEY, STAGING_KNOWN_HOSTS
+    steps:
+      - name: Deploy over SSH as the deploy user
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
+          HOST: ${{ secrets.STAGING_SSH_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh "deploy@$HOST" "SB_HEALTH_URL=https://staging.smartbarber.app/up /var/www/smartbarber/current/infra/deploy/deploy.sh $SHA"
+      - name: Smoke test
+        run: curl -fsS -m 10 https://staging.smartbarber.app/up

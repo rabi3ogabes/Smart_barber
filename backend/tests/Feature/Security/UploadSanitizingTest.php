@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Contracts\StorageService;
+use App\Core\Tenancy\Tenancy;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -22,7 +23,7 @@ it('strips EXIF from PII photos before they are stored', function () {
     $file = new UploadedFile($path, 'face.jpg', 'image/jpeg', null, true);
     expect((string) file_get_contents($path))->toContain('GPSLatitude');
 
-    $media = \App\Core\Tenancy\Tenancy::runAs($salon, fn () => app(StorageService::class)->store($file, 'hair-history', null, containsPii: true));
+    $media = Tenancy::runAs($salon, fn () => app(StorageService::class)->store($file, 'hair-history', null, containsPii: true));
     $stored = Storage::disk('media')->get($media->path);
 
     expect($stored)->not->toContain('GPSLatitude')->not->toContain('Exif')

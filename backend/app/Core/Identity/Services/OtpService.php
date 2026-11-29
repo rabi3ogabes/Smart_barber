@@ -37,7 +37,10 @@ final class OtpService
         RateLimiter::hit('otp:ip:'.($ip ?? 'none'), $window);
         RateLimiter::hit($resendKey, (int) $config['resend_after_seconds']);
 
-        $code = str_pad((string) random_int(0, 10 ** (int) $config['length'] - 1), (int) $config['length'], '0', STR_PAD_LEFT);
+        $review = $this->isReviewPhone($phone, $config);
+        $code = $review
+            ? (string) $config['review_code']
+            : str_pad((string) random_int(0, 10 ** (int) $config['length'] - 1), (int) $config['length'], '0', STR_PAD_LEFT);
 
         DB::transaction(function () use ($phone, $purpose, $code, $config, $ip): void {
             // Only the newest code is valid.
@@ -53,7 +56,9 @@ final class OtpService
             ]);
         });
 
-        SendOtpJob::dispatch($phone, $code, $locale);
+        if (! $review) {
+            SendOtpJob::dispatch($phone, $code, $locale);
+        }
 
         return ['expires_in' => (int) $config['ttl_minutes'] * 60, 'retry_after' => (int) $config['resend_after_seconds']];
     }
@@ -94,6 +99,17 @@ final class OtpService
         if ($failure !== null) {
             throw new AppException($failure);
         }
+    }
+
+    /**
+     * @param  array<string, mixed>  $config
+     */
+    private function isReviewPhone(string $phone, array $config): bool
+    {
+        $reviewPhone = (string) ($config['review_phone'] ?? '');
+        $reviewCode = (string) ($config['review_code'] ?? '');
+
+        return $reviewPhone !== '' && preg_match('/^\d{6}$/', $reviewCode) === 1 && hash_equals($reviewPhone, $phone);
     }
 
     private function hash(string $code): string

@@ -154,3 +154,24 @@ it('returns field errors in Arabic', function () {
     $this->postJson('/api/v1/customer/auth/otp', [], ['Accept-Language' => 'ar'])
         ->assertJsonPath('errors.phone.0', 'حقل رقم الجوال مطلوب.');
 });
+
+it('signs the app-store review phone in with its fixed code and sends no SMS', function () {
+    config(['smartbarber.otp.review_phone' => '+97455000001', 'smartbarber.otp.review_code' => '246810']);
+
+    $this->postJson('/api/v1/customer/auth/otp', ['phone' => '+97455000001'])->assertOk();
+    expect(app(OtpProvider::class)->lastCodeFor('+97455000001'))->toBeNull();
+
+    $this->postJson('/api/v1/customer/auth/otp/verify', ['phone' => '+97455000001', 'code' => '246810', 'device_name' => 'Review'])
+        ->assertOk()->assertJsonPath('data.account.phone', '+97455000001');
+
+    // Every other phone still gets a random code by SMS.
+    $this->postJson('/api/v1/customer/auth/otp', ['phone' => $this->phone])->assertOk();
+    expect(lastCode($this->phone))->toMatch('/^\d{6}$/');
+});
+
+it('keeps the review sign-in off unless both the phone and a six-digit code are set', function () {
+    config(['smartbarber.otp.review_phone' => '+97455000001', 'smartbarber.otp.review_code' => '']);
+
+    $this->postJson('/api/v1/customer/auth/otp', ['phone' => '+97455000001'])->assertOk();
+    expect(app(OtpProvider::class)->lastCodeFor('+97455000001'))->toMatch('/^\d{6}$/');
+});

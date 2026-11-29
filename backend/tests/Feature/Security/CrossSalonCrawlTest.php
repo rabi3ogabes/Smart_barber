@@ -1,13 +1,18 @@
 <?php
 
 use App\Core\Features\Feature;
+use App\Modules\Booking\Actions\CreateBooking;
+use App\Modules\Booking\Enums\BookingSource;
 use App\Modules\Pos\Actions\CompletePosOrder;
 use App\Modules\Pos\Enums\ItemType;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
+use Tests\Support\BookingFixture;
 use Tests\Support\PerksFixture;
 use Tests\Support\PosFixture;
+use Tests\Support\RowSynth;
 
 /*
 | Phase 15 audit (docs/audit/report.md, SEC-02). Salon A's owner — every permission — calls every
@@ -36,7 +41,7 @@ function salonBId(string $param, int $salonId): ?string
     if (! Schema::hasColumn($table, 'salon_id')) {
         return null;
     }
-    $id = \Tests\Support\RowSynth::ensure($table, $salonId); // a real row of salon B (synthesised when the fixtures made none)
+    $id = RowSynth::ensure($table, $salonId); // a real row of salon B (synthesised when the fixtures made none)
     $col = Schema::hasColumn($table, 'public_id') ? 'public_id' : 'id';
     $v = $id === null ? null : DB::table($table)->where('id', $id)->value($col);
 
@@ -58,8 +63,8 @@ it('never lets salon A reach salon B rows through any route', function () {
     $b->p->order([[ItemType::Product, $b->p->wax->public_id]]);
     $b->member($b->plan());
     $bb = $b->p->b;
-    $bb->run(fn () => app(\App\Modules\Booking\Actions\CreateBooking::class)($bb->branch, $bb->customer, $bb->haircut(), \Tests\Support\BookingFixture::at('10:00'),
-        \App\Modules\Booking\Enums\BookingSource::Dashboard, $bb->barberA, $bb->owner));
+    $bb->run(fn () => app(CreateBooking::class)($bb->branch, $bb->customer, $bb->haircut(), BookingFixture::at('10:00'),
+        BookingSource::Dashboard, $bb->barberA, $bb->owner));
     $b->punchCard();
 
     $bId = (int) $b->p->b->salon->id;
@@ -107,7 +112,7 @@ it('never lets salon A reach salon B rows through any route', function () {
             app('auth')->forgetGuards();
             $res = $isDashboard
                 ? $this->actingAs($owner, 'web')->json($method, $this->salonUrl($a->b->salon, '/'.$path), [])
-                : $this->json($method, '/'.$path, [], $staffA + ['Idempotency-Key' => (string) Illuminate\Support\Str::uuid()]);
+                : $this->json($method, '/'.$path, [], $staffA + ['Idempotency-Key' => (string) Str::uuid()]);
             $checked[] = "{$method} {$uri}";
             if (! in_array($res->status(), [403, 404, 410, 422, 428], true)) {
                 $bad[] = $res->status()." {$method} {$uri}";
