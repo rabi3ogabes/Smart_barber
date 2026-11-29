@@ -269,6 +269,28 @@ Error codes: `CAMPAIGN_INVALID_TRANSITION` (409), `CAMPAIGN_INCOMPLETE` (422), `
 
 ---
 
+## Phase 12 — Analytics and the business assistant
+
+As built (ADR-017). Dashboard routes on the salon subdomain (session). Filters everywhere: `range` = `today|7d|30d|month|year|custom`, `from`, `to` (Y-m-d, at most 366 days), `branch` (public id within the user's analytics branches).
+
+| Method | Path | Perm / feature | Notes |
+|---|---|---|---|
+| GET | `/` | `dashboard.view` | Inertia `Dashboard`: `analytics` (tiles, charts, `can`, `scope`, `computed_at`) and `filters`. Without `analytics.view`: `analytics.can.view = false`, no numbers. Money keys only with `analytics.financial` |
+| GET | `/reports` | `analytics.view` | Inertia `Reports/Index`: the team table and up to 20 services |
+| GET | `/reports/export.csv` | `analytics.export` | One row per day: money columns (in major units, header `revenue_QAR` …) only with `analytics.financial`, then bookings, minutes, customers, utilisation %. UTF-8 with BOM |
+| GET | `/assistant` | `assistant.use`, `assistant` | Inertia `Assistant/Index`: my conversations (50 latest), `usage` |
+| GET | `/assistant/conversations` | same | My conversations; `meta.usage` |
+| GET | `/assistant/conversations/{id}` | same (checked in the controller) | Messages: `id, role, status (pending\|done\|failed), content, sources [{metric, from, to, branch}], suggestions [{label, action, url}], error, created_at`. Another user's id is 404 |
+| DELETE | `/assistant/conversations/{id}` | same | |
+| POST | `/assistant/messages` | same, `throttle:20,1` | `{question (2–500), conversation?, locale?}` → 202 `{conversation, question, reply}`; the reply is answered by a queued job. 429 `ASSISTANT_DAILY_LIMIT` / `ASSISTANT_MONTHLY_LIMIT`, 409 `ASSISTANT_BUSY`, 503 `ASSISTANT_UNAVAILABLE` |
+| GET | `/assistant/messages/{id}` | same (checked in the controller) | Poll one reply |
+
+Assistant tools (server-side only; the model picks them): `revenue_by_period`, `bookings_summary`, `top_services`, `barber_performance`, `busiest_hours`, `customer_mix`, `inactive_customers`, `loyalty_summary`, `membership_summary`, `suggest_action`.
+
+Scheduled: `analytics:aggregate` every 15 minutes (yesterday and today; `--from`, `--to`, `--salon` to backfill).
+
+---
+
 ## Dashboard (Inertia web routes), phases 1–6
 
 These routes call the same Actions as the API. They are listed so permissions get tested on them too. All live under `{slug}.smartbarber.app`.

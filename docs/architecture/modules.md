@@ -196,11 +196,11 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Listens:** `BookingConfirmed`, `BookingRescheduled`, `BookingCancelled`, `BookingCreated` (staff alert for app bookings), `LoyaltyRewardReady`, `PosOrderCompleted` (receipt). Earlier phases' direct calls (reminders, queue, rebooking, time off) go through the contract.
 **Depends on:** Booking, Customer, Staff, Loyalty, Membership, Pos (read for variables), Core.
 
-### Analytics (L7)
-**Responsibility:** `metrics_daily` aggregation, KPI queries, CSV export.
-**Public actions:** `AggregateDay` (scheduled), `BackfillMetrics`.
-**Read services:** `KpiQuery::*`, which the Assistant tools use.
-**Depends on:** read-only access to Commission, Loyalty, Membership, Pos, Booking, Customer.
+### Analytics (L7) — as built in Phase 12 (ADR-017)
+**Responsibility:** `metrics_daily` (salon, branch, barber and service rows per local day), KPI queries, the dashboard home, reports and the CSV export, within each user's analytics permissions.
+**Public actions:** `AggregateDay`, `AggregateRange` (`analytics:aggregate`, every 15 minutes; backfill with `--from/--to`).
+**Read services:** `KpiQuery` (totals, comparisons, series, statuses, top services, barbers, customer mix, inactive count, loyalty, memberships), `AnalyticsView` (permissions + filters), `DateRange`. The Assistant's tools use these.
+**Depends on:** read-only access to Booking, Pos, Payment, Staff (schedules), Catalog, Customer, Loyalty, Membership; Core.
 
 ### Marketing (L8) — as built in Phase 11 (ADR-016)
 **Responsibility:** segments, campaigns with maker-checker approval, recipients, throttled sending with a frequency cap and A/B split, offer codes at the POS, reactivation automations, click tracking and booking attribution, reports.
@@ -208,10 +208,10 @@ Usage metering follows the same idea: `Core\Contracts\UsageMeter::record(salon, 
 **Listens:** `BookingCreated` (attribution), `PosOrderCompleted` (offer-code redemptions).
 **Depends on:** Notification (send, router, consent), Customer, Booking, Pos, Catalog, Staff, Membership, Loyalty (read for segments), Core.
 
-### Assistant (L8)
-**Responsibility:** the safe tool library, LLM orchestration with function calling, conversations, the number-provenance check.
-**Public actions:** `AskAssistant`.
-**Depends on:** Analytics, Core (AiTextProvider, UsageMeter).
+### Assistant (L8) — as built in Phase 12 (ADR-017)
+**Responsibility:** the business assistant: the safe tool library, the function-calling loop, the number-provenance check, conversations, usage limits.
+**Public actions:** `AskAssistant` (stores the question, checks limits), job `AnswerQuestion` (tool loop on the `ai` queue); support `ToolRegistry`, `NumberGuard`, `AssistantLimits`, `AssistantPresenter`; provider `ClaudeTextProvider` (Anthropic SDK) behind `Core\Contracts\AiTextProvider`.
+**Depends on:** Analytics (`AnalyticsView`, `KpiQuery`), Core (AiTextProvider, UsageMeter, Features, Settings).
 
 ### Billing (L8)
 **Responsibility:** platform plans, add-ons, salon subscriptions, proration, platform invoices, dunning, computing `salon_features`, limit enforcement.

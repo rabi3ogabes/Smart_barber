@@ -56,6 +56,13 @@ return [
             'image_model' => env('OPENAI_IMAGE_MODEL', 'gpt-image-1'),
             'cost_units' => (int) env('OPENAI_IMAGE_COST_UNITS', 1),
         ],
+        // Business assistant (ADR-017): "fake" (tests and local only) or "anthropic" (Claude, needs ANTHROPIC_API_KEY).
+        'text_provider' => env('AI_TEXT_PROVIDER', 'fake'),
+        'anthropic' => [
+            'key' => env('ANTHROPIC_API_KEY'),
+            'model' => env('AI_ASSISTANT_MODEL', 'claude-opus-5-5'),
+            'max_tokens' => (int) env('AI_ASSISTANT_MAX_TOKENS', 4000),
+        ],
     ],
 
     // Online payments (ADR-011). "fake" works locally and in tests only; "tap" needs TAP_SECRET_KEY.

@@ -2,6 +2,8 @@
 
 use App\Core\CoreServiceProvider;
 use App\Modules\AiStudio\AiStudioServiceProvider;
+use App\Modules\Analytics\AnalyticsServiceProvider;
+use App\Modules\Assistant\AssistantServiceProvider;
 use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
 use App\Modules\Customer\CustomerServiceProvider;
@@ -37,5 +39,7 @@ return [
     SmartServiceProvider::class,
     NotificationServiceProvider::class,
     MarketingServiceProvider::class,
+    AnalyticsServiceProvider::class,
+    AssistantServiceProvider::class,
     HorizonServiceProvider::class,
 ];

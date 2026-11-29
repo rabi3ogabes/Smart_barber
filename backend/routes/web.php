@@ -1,7 +1,6 @@
 <?php
 
 use App\Core\Audit\Http\AuditLogController;
-use App\Core\Identity\Http\Controllers\Web\DashboardController;
 use App\Core\Identity\Http\Controllers\Web\DevComponentsController;
 use App\Core\Identity\Http\Controllers\Web\PasswordResetController;
 use App\Core\Identity\Http\Controllers\Web\PreferencesController;
@@ -67,7 +66,6 @@ Route::domain('{salon_slug}.'.$domain)
             Route::post('two-factor/setup', [StaffSessionController::class, 'confirmSetup'])->name('two-factor.confirm');
 
             Route::middleware('two-factor.enrolled')->group(function (): void {
-                Route::get('/', DashboardController::class)->middleware('can:dashboard.view')->name('dashboard');
                 Route::post('branch', [PreferencesController::class, 'branch'])->name('branch.switch');
                 Route::get('dev/components', DevComponentsController::class)->name('dev.components');
                 Route::get('audit-log', AuditLogController::class)->middleware('can:audit_log.view')->name('audit-log');
@@ -86,6 +84,8 @@ Route::domain('{salon_slug}.'.$domain)
                 require base_path('app/Modules/Smart/routes/web.php');
                 require base_path('app/Modules/Marketing/routes/web.php');
                 require base_path('app/Modules/Notification/routes/web.php');
+                require base_path('app/Modules/Analytics/routes/web.php');
+                require base_path('app/Modules/Assistant/routes/web.php');
             });
         });
     });

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import { Check, ChevronDown, Languages, LogOut, Monitor, Moon, Store, Sun, User } from 'lucide-vue-next';
+import { Check, ChevronDown, Languages, LogOut, Monitor, Moon, Sparkles, Store, Sun, User } from 'lucide-vue-next';
 import {
     DropdownMenuContent,
     DropdownMenuItem,
@@ -10,14 +10,18 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from 'reka-ui';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import AssistantDrawer from '@/Components/Assistant/AssistantDrawer.vue';
 import NotificationBell from '@/Components/Layout/NotificationBell.vue';
 import { useLocale } from '@/Composables/useLocale';
 import { usePageProps } from '@/Composables/usePageProps';
 import { type ThemeChoice, useTheme } from '@/Composables/useTheme';
 
-const { props, staff } = usePageProps();
+const { props, staff, can } = usePageProps();
+// The assistant needs the plan feature and the permission; the server checks both again.
+const assistant = computed(() => (staff.value?.features ?? []).includes('assistant') && can('assistant.use'));
+const askOpen = ref(false);
 const { t, locale } = useI18n();
 const { setLocale } = useLocale();
 const { theme, setTheme } = useTheme();
@@ -32,7 +36,8 @@ const themes: { value: ThemeChoice; icon: typeof Sun; label: string }[] = [
 
 const switchBranch = (id: string): void => router.post('/branch', { branch: id }, { preserveScroll: true });
 const logout = (): void => router.post('/logout');
-const menuItem = 'flex h-10 cursor-pointer select-none items-center gap-2.5 rounded-input px-3 text-body outline-none data-[highlighted]:bg-surface-muted';
+const menuItem =
+    'flex h-10 cursor-pointer select-none items-center gap-2.5 rounded-input px-3 text-body outline-none data-[highlighted]:bg-surface-muted';
 const panel = 'z-50 min-w-56 rounded-card border border-border bg-surface-elevated p-1 shadow-md animate-[sb-pop_150ms_var(--ease-sb)]';
 </script>
 
@@ -60,6 +65,16 @@ const panel = 'z-50 min-w-56 rounded-card border border-border bg-surface-elevat
         </DropdownMenuRoot>
 
         <!-- Notifications (empty until Phase 11) -->
+        <button
+            v-if="assistant"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-input text-text-secondary hover:bg-surface-muted hover:text-text-primary"
+            :aria-label="t('ui.assistant.title')"
+            @click="askOpen = true"
+        >
+            <Sparkles class="h-5 w-5" aria-hidden="true" />
+        </button>
+        <AssistantDrawer v-if="assistant" v-model:open="askOpen" />
         <NotificationBell />
 
         <!-- Language -->
@@ -75,7 +90,10 @@ const panel = 'z-50 min-w-56 rounded-card border border-border bg-surface-elevat
 
         <!-- Profile + theme -->
         <DropdownMenuRoot>
-            <DropdownMenuTrigger class="inline-flex h-11 items-center gap-2 rounded-input ps-1 pe-2 hover:bg-surface-muted" :aria-label="t('ui.shell.profile_menu')">
+            <DropdownMenuTrigger
+                class="inline-flex h-11 items-center gap-2 rounded-input ps-1 pe-2 hover:bg-surface-muted"
+                :aria-label="t('ui.shell.profile_menu')"
+            >
                 <span class="flex h-8 w-8 items-center justify-center rounded-pill bg-primary text-caption font-semibold text-on-primary">
                     {{ (props.auth?.user.name ?? '?').slice(0, 1).toUpperCase() }}
                 </span>
@@ -88,7 +106,9 @@ const panel = 'z-50 min-w-56 rounded-card border border-border bg-surface-elevat
                         <span class="block text-caption text-text-secondary" dir="ltr">{{ props.auth?.user.email }}</span>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator class="my-1 h-px bg-border" />
-                    <DropdownMenuItem :class="menuItem" disabled><User class="h-4 w-4" aria-hidden="true" />{{ t('ui.shell.my_profile') }}</DropdownMenuItem>
+                    <DropdownMenuItem :class="menuItem" disabled>
+                        <User class="h-4 w-4" aria-hidden="true" />{{ t('ui.shell.my_profile') }}
+                    </DropdownMenuItem>
                     <DropdownMenuSeparator class="my-1 h-px bg-border" />
                     <DropdownMenuLabel class="px-3 pt-2 pb-1 text-caption text-text-secondary">{{ t('ui.theme.title') }}</DropdownMenuLabel>
                     <DropdownMenuItem v-for="th in themes" :key="th.value" :class="menuItem" @select.prevent="setTheme(th.value)">
@@ -97,7 +117,9 @@ const panel = 'z-50 min-w-56 rounded-card border border-border bg-surface-elevat
                         <Check v-if="theme === th.value" class="h-4 w-4 text-accent" aria-hidden="true" />
                     </DropdownMenuItem>
                     <DropdownMenuSeparator class="my-1 h-px bg-border" />
-                    <DropdownMenuItem :class="menuItem" class="text-error" @select="logout"><LogOut class="flip-rtl h-4 w-4" aria-hidden="true" />{{ t('ui.auth.logout') }}</DropdownMenuItem>
+                    <DropdownMenuItem :class="menuItem" class="text-error" @select="logout">
+                        <LogOut class="flip-rtl h-4 w-4" aria-hidden="true" />{{ t('ui.auth.logout') }}
+                    </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenuPortal>
         </DropdownMenuRoot>

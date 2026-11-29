@@ -529,17 +529,17 @@ UQ (`campaign_id`, `customer_id`) · Index (`customer_id`, `status`, `sent_at`) 
 
 ---
 
-## 16. Analytics and assistant
+## 16. Analytics and assistant — as built in Phase 12 (ADR-017)
 
-**metrics_daily** · T (filled by a scheduled job; read by dashboards)
-`date` · `grain` enum(salon, branch, barber, service) · `grain_id` big (0 for salon) · `branch_id_key` big (0 = all branches; not an FK) · `revenue_amount` · `tips_amount` · `refunds_amount` · `bookings_total` · `bookings_completed` · `bookings_cancelled` · `bookings_no_show` · `booked_minutes` · `available_minutes` · `new_customers` · `returning_customers` · `loyalty_points_issued` · `loyalty_points_redeemed` · `membership_mrr_amount` · `currency`
-UQ (`salon_id`, `date`, `grain`, `grain_id`, `branch_id_key`)
+**metrics_daily** · T · rebuilt by `AggregateDay`, never edited
+`date` (local) · `grain` (salon, branch, barber, service) · `grain_id` (0 for salon) · `branch_key` (0 = all branches; not an FK) · `revenue_amount` · `tips_amount` · `refunds_amount` · `items_sold` · `bookings_total` · `bookings_completed` · `bookings_cancelled` · `bookings_no_show` · `booked_minutes` · `available_minutes` · `customers_served` · `new_customers` · `returning_customers` · `loyalty_points_issued` · `loyalty_points_redeemed` · `loyalty_punches_issued` · `loyalty_redemptions` · `active_members` · `membership_mrr_amount` · `currency` · `computed_at`
+UQ (`salon_id`, `date`, `grain`, `grain_id`, `branch_key`) · Index (`salon_id`, `grain`, `date`)
 
 **assistant_conversations** · pid · T
-`user_id` · `title` · `created_at`
+`user_id` · `title` · `locale` · timestamps
 
-**assistant_messages** · T · append-only
-`conversation_id` · `role` enum(user, assistant, tool) · `content` text · `tool_calls` json · `tool_results` json · `tokens_in` · `tokens_out` · `created_at`
+**assistant_messages** · pid · T
+`conversation_id` · `role` (user, assistant) · `status` (pending, done, failed) · `content` · `tool_calls` json (tool, input, output — server only) · `sources` json (metric chips) · `suggestions` json · `error` (unverified, refused, empty, provider_error) · `provider` · `model` · `tokens_in` · `tokens_out` · timestamps
 
 ---
 

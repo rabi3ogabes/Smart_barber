@@ -5,6 +5,8 @@ use App\Core\Features\Feature;
 use App\Core\Tenancy\Models\Salon;
 use App\Core\Tenancy\Tenancy;
 use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
+use App\Modules\Analytics\Actions\AggregateRange;
+use App\Modules\Analytics\Support\DateRange;
 use App\Modules\Loyalty\Actions\ExpireLoyalty;
 use App\Modules\Marketing\Actions\DispatchCampaigns;
 use App\Modules\Marketing\Actions\RunAutomationRules;
@@ -123,6 +125,19 @@ Artisan::command('marketing:automations', function (): void {
     }
 })->purpose('Turn approved automation rules (reactivation) into today’s campaigns');
 
+Artisan::command('analytics:aggregate {--from= : first local date (Y-m-d)} {--to= : last local date (Y-m-d)} {--salon= : one salon slug}', function (): void {
+    $salons = Salon::query()->when($this->option('salon'), fn ($q, $slug) => $q->where('slug', $slug))->get();
+    foreach ($salons as $salon) {
+        $tz = $salon->timezone ?: 'Asia/Qatar';
+        $today = now($tz)->toDateString();
+        // Default: yesterday (to settle late changes) and today (so "today" tiles stay fresh).
+        $range = DateRange::of($this->option('from') ?: now($tz)->subDay()->toDateString(), $this->option('to') ?: $today);
+        $rows = app(AggregateRange::class)($salon, $range);
+        $this->info("{$salon->slug}: {$range->from} … {$range->to}, {$rows} rows.");
+    }
+})->purpose('Rebuild the daily analytics aggregates (default: yesterday and today)');
+
+Schedule::command('analytics:aggregate')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
 Schedule::command('horizon:snapshot')->everyFiveMinutes();

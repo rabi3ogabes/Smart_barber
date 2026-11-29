@@ -108,4 +108,8 @@ return [
     'CAMPAIGN_SELF_APPROVAL' => 'Someone other than the campaign’s author must approve it.',
     'OFFER_CODE_INVALID' => 'That offer code isn’t valid for this sale.',
     'OFFER_CODE_USED_UP' => 'That offer code has already been used the maximum number of times.',
+    'ASSISTANT_DAILY_LIMIT' => 'You have reached today’s limit of questions to the assistant. Please try again tomorrow.',
+    'ASSISTANT_MONTHLY_LIMIT' => 'Your salon has used this month’s assistant questions. Your plan can include more.',
+    'ASSISTANT_UNAVAILABLE' => 'The assistant isn’t available right now. Your reports still work.',
+    'ASSISTANT_BUSY' => 'The assistant is still answering your last question.',
 ];

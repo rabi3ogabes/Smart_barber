@@ -14,6 +14,8 @@ use App\Modules\AiStudio\Models\Generation as AiGeneration;
 use App\Modules\AiStudio\Models\Recommendation as AiRecommendation;
 use App\Modules\AiStudio\Models\SavedStyle as AiSavedStyle;
 use App\Modules\AiStudio\Models\StudioSession;
+use App\Modules\Analytics\Models\MetricDaily;
+use App\Modules\Assistant\Models\AssistantConversation;
 use App\Modules\Booking\Models\Booking;
 use App\Modules\Booking\Models\BookingReview;
 use App\Modules\Catalog\Models\BarberService;
@@ -202,7 +204,15 @@ dataset('tenant models', [
     'automation rules' => [fn () => AutomationRule::query()->forceCreate(['type' => 'reactivation', 'name' => 'R', 'config' => [], 'blueprint' => ['channel' => 'push', 'content' => []], 'created_by' => User::query()->value('id')])],
     'campaigns' => [fn () => tenantCampaign()],
     'campaign recipients' => [fn () => CampaignRecipient::query()->create(['campaign_id' => tenantCampaign()->id, 'customer_id' => Customer::query()->create(['name' => 'CR', 'phone' => '+97455000091'])->id, 'status' => 'queued', 'token' => str()->random(32)])],
+    'daily metrics' => [fn () => MetricDaily::query()->create(['date' => '2027-01-01', 'grain' => 'salon', 'currency' => 'QAR', 'computed_at' => now()])],
+    'assistant conversations' => [fn () => tenantConversation()],
+    'assistant messages' => [fn () => tenantConversation()->messages()->create(['role' => 'user', 'content' => 'Hi'])],
 ]);
+
+function tenantConversation(): AssistantConversation
+{
+    return AssistantConversation::query()->create(['user_id' => User::query()->value('id'), 'title' => 'T', 'locale' => 'en']);
+}
 
 function tenantCampaign(): Campaign
 {

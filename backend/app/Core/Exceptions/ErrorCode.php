@@ -115,6 +115,10 @@ enum ErrorCode: string
     case CampaignSelfApproval = 'CAMPAIGN_SELF_APPROVAL';
     case OfferCodeInvalid = 'OFFER_CODE_INVALID';
     case OfferCodeUsedUp = 'OFFER_CODE_USED_UP';
+    case AssistantDailyLimit = 'ASSISTANT_DAILY_LIMIT';
+    case AssistantMonthlyLimit = 'ASSISTANT_MONTHLY_LIMIT';
+    case AssistantUnavailable = 'ASSISTANT_UNAVAILABLE';
+    case AssistantBusy = 'ASSISTANT_BUSY';
 
     public function status(): int
     {
@@ -154,6 +158,9 @@ enum ErrorCode: string
             self::CampaignInvalidTransition, self::OfferCodeUsedUp => 409,
             self::CampaignIncomplete, self::OfferCodeInvalid => 422,
             self::CampaignSelfApproval => 403,
+            self::AssistantDailyLimit, self::AssistantMonthlyLimit => 429,
+            self::AssistantUnavailable => 503,
+            self::AssistantBusy => 409,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,
