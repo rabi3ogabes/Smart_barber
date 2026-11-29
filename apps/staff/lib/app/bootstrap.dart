@@ -5,18 +5,21 @@ import 'package:smartbarber_staff/app/app.dart';
 import 'package:smartbarber_staff/app/providers.dart';
 
 Future<void> bootstrap() async {
-  WidgetsFlutterBinding.ensureInitialized();
   final env = AppEnv.fromDefines();
-  final prefs = await AppPreferences.load();
-
-  runApp(
-    ProviderScope(
-      retry: noProviderRetry,
-      overrides: [
-        envProvider.overrideWithValue(env),
-        preferencesProvider.overrideWithValue(prefs),
-      ],
-      child: const StaffApp(),
-    ),
+  // Every error path is reported (Phase 15 audit, MOB-01); to Sentry when SENTRY_DSN is defined.
+  await runGuarded(
+    environment: env.flavor.name,
+    sentryDsn: env.sentryDsn,
+    release: env.release,
+    body: () async {
+      final prefs = await AppPreferences.load();
+      runApp(
+        ProviderScope(
+          retry: noProviderRetry,
+          overrides: [envProvider.overrideWithValue(env), preferencesProvider.overrideWithValue(prefs)],
+          child: const StaffApp(),
+        ),
+      );
+    },
   );
 }

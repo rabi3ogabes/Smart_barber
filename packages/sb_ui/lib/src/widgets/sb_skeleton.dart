@@ -59,8 +59,11 @@ class SbSkeletonList extends StatelessWidget {
 
   final int lines;
 
+  // Never overflows a short screen (landscape, split view, large text): extra lines are clipped
+  // instead of throwing (Phase 15 audit, MOB-03).
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => SingleChildScrollView(
+    physics: const NeverScrollableScrollPhysics(),
     padding: const EdgeInsetsDirectional.all(SbSpace.lg),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -48,7 +48,8 @@ class SbAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: c.accentSoft,
-      foregroundImage: url == null ? null : NetworkImage(url!),
+      // Decoded at avatar size (Phase 15 audit, MOB-05).
+      foregroundImage: url == null ? null : ResizeImage(NetworkImage(url!), width: (radius * 2 * MediaQuery.devicePixelRatioOf(context)).round()),
       child: initial.isEmpty
           ? Icon(Icons.person_rounded, color: c.accent, size: radius)
           : Text(initial, style: context.sbText.titleMedium?.copyWith(color: c.accent)),

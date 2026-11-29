@@ -4,7 +4,7 @@ enum Flavor { dev, staging, prod }
 /// Environment of the running build. Created once at start-up with [AppEnv.fromDefines].
 class AppEnv {
   /// Creates an environment.
-  const new({required this.flavor, required this.apiBaseUrl});
+  const new({required this.flavor, required this.apiBaseUrl, this.sentryDsn = '', this.release = ''});
 
   /// Reads the compile-time defines and validates them; a bad prod build fails at start-up.
   factory fromDefines() {
@@ -12,7 +12,12 @@ class AppEnv {
     const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:8000/api/v1');
     final flavor = Flavor.values.firstWhere((f) => f.name == flavorName, orElse: () => Flavor.dev);
 
-    return AppEnv(flavor: flavor, apiBaseUrl: apiBaseUrl)..validate();
+    const sentryDsn = String.fromEnvironment('SENTRY_DSN');
+    const release = String.fromEnvironment('APP_RELEASE');
+
+    // The values come from --dart-define at build time; the analyser only sees the empty default.
+    // ignore: avoid_redundant_argument_values
+    return AppEnv(flavor: flavor, apiBaseUrl: apiBaseUrl, sentryDsn: sentryDsn, release: release)..validate();
   }
 
   /// The only host a production build may talk to.
@@ -23,6 +28,12 @@ class AppEnv {
 
   /// Base URL including `/api/v1`.
   final String apiBaseUrl;
+
+  /// Error reporting (Sentry) DSN; empty = report to the debug log only (Phase 15).
+  final String sentryDsn;
+
+  /// Release name sent with error reports, e.g. `customer@1.0.0+12`.
+  final String release;
 
   /// Whether this is a production build.
   bool get isProduction => flavor == Flavor.prod;

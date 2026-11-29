@@ -185,7 +185,8 @@ class _HomeContent extends ConsumerWidget {
           Text(l.popularServices, style: context.sbText.titleMedium),
           const SizedBox(height: SbSpace.sm),
           SizedBox(
-            height: 132,
+            // Grows with the user's text size (Phase 15 accessibility sweep: 200% text overflowed).
+            height: 72 + MediaQuery.textScalerOf(context).scale(60),
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: home.popularServices.length,
@@ -193,7 +194,7 @@ class _HomeContent extends ConsumerWidget {
               itemBuilder: (context, i) {
                 final s = home.popularServices[i];
                 return SizedBox(
-                  width: 168,
+                  width: 120 + MediaQuery.textScalerOf(context).scale(48),
                   child: SbCard(
                     padding: const EdgeInsetsDirectional.all(SbSpace.md),
                     onTap: home.branch == null || !open

@@ -22,7 +22,7 @@ class SbChip extends StatelessWidget {
           onTap: onTap,
           customBorder: const StadiumBorder(),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 40),
+            constraints: const BoxConstraints(minHeight: 48), // 48 dp touch target (Phase 15 accessibility sweep)
             child: Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: SbSpace.md + 2),
               child: Center(

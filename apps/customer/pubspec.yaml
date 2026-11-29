@@ -42,6 +42,7 @@ dev_dependencies:
   go_router_builder: ^4.5.3
   integration_test:
     sdk: flutter
+  leak_tracker_flutter_testing: ^3.0.10
   mocktail: ^1.0.5
   riverpod_generator: ^4.0.10
 flutter:

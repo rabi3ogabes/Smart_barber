@@ -94,7 +94,15 @@ class _Thumb extends StatelessWidget {
       borderRadius: BorderRadius.circular(SbRadius.input),
       child: record.photos.isEmpty
           ? Container(width: size, height: size, color: c.accentSoft, child: Icon(Icons.content_cut_rounded, color: c.accent))
-          : Image.network(record.photos.first.url, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, _, _) => Container(width: size, height: size, color: c.surfaceMuted)),
+          : Image.network(
+              record.photos.first.url,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              // Decode at display size, not the stored 1024 px (Phase 15 audit, MOB-05: memory on long sessions).
+              cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+              errorBuilder: (_, _, _) => Container(width: size, height: size, color: c.surfaceMuted),
+            ),
     );
   }
 }

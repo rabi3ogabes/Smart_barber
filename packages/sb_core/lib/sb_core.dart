@@ -5,6 +5,7 @@ library;
 export 'src/auth/auth_tokens.dart';
 export 'src/auth/token_store.dart';
 export 'src/connectivity/connectivity_service.dart';
+export 'src/crash/crash_guard.dart';
 export 'src/env/app_env.dart';
 export 'src/failures/api_error_code.dart';
 export 'src/failures/app_failure.dart';
