@@ -100,7 +100,7 @@ final class BookingEventsProvider
   }
 }
 
-String _$bookingEventsHash() => r'77f41fe59a1cafe15c9d48751d167a8be02003e5';
+String _$bookingEventsHash() => r'0f42fd27328d092687eee11d3d2e2ba1a3270514';
 
 /// Walk-in queue and booking changes in the staff member's branches (the board refetches).
 
@@ -144,4 +144,4 @@ final class QueueEventsProvider
   }
 }
 
-String _$queueEventsHash() => r'982e99c980c2a98b8fb7f9231b125948c4648086';
+String _$queueEventsHash() => r'44ccf58e5f053fae7a11fcf8e4cdd5634a619f4f';

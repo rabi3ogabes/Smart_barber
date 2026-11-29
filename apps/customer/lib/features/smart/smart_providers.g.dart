@@ -142,7 +142,7 @@ final class QueueOverviewProvider
   }
 }
 
-String _$queueOverviewHash() => r'2c54e8f403ad262922fe241350878399b4df2749';
+String _$queueOverviewHash() => r'9e917401c56882af72c3f8ffef8508018555a7fe';
 
 /// The wait if I joined now with these services ([services] = [servicesKey]).
 
