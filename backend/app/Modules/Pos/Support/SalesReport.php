@@ -3,15 +3,16 @@
 namespace App\Modules\Pos\Support;
 
 use App\Core\Money\Money;
+use App\Core\Tenancy\Tenancy;
 use App\Modules\Payment\Enums\PaymentStatus;
 use App\Modules\Payment\Models\Payment;
 use App\Modules\Payment\Models\PaymentMethod;
 use App\Modules\Pos\Enums\ItemType;
 use App\Modules\Pos\Models\Invoice;
 use App\Modules\Pos\Models\PosOrder;
-use App\Modules\Pos\Models\PosOrderItem;
 use App\Modules\Staff\Models\Barber;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Daily sales from the ledgers (rule 10: numbers come from queries): sales, by payment method
@@ -29,40 +30,55 @@ final class SalesReport
         $m = fn (int $minor) => Money::ofMinor($minor, $currency);
         $scope = fn ($q) => $branchIds === null ? $q : $q->whereIn('branch_id', $branchIds);
 
-        $orders = $scope(PosOrder::query())->whereNotNull('completed_at')->whereBetween('completed_at', [$from, $to])->get();
-        $payments = $scope(Payment::query())->where('status', PaymentStatus::Succeeded->value)->whereBetween('succeeded_at', [$from, $to])->get();
+        // Aggregated in SQL (Phase 15 audit, PERF-01: the report used to load every line of the period
+        // into PHP — 12 s for a busy salon's month). Same rounding: a line's net is
+        // line_total × (qty − refunded) ÷ qty truncated per line, as intdiv() did.
+        $orderQuery = fn () => $scope(PosOrder::query())->whereNotNull('completed_at')->whereBetween('completed_at', [$from, $to]);
+        $totals = $orderQuery()->toBase()->selectRaw('COUNT(*) AS n, COALESCE(SUM(total_amount),0) AS sales, COALESCE(SUM(discount_amount),0) AS discounts, COALESCE(SUM(tax_amount),0) AS tax, COALESCE(SUM(tip_amount),0) AS tips')->first();
+        $paymentRows = $scope(Payment::query())->where('status', PaymentStatus::Succeeded->value)->whereBetween('succeeded_at', [$from, $to])->toBase()
+            ->selectRaw('payment_method_id, COALESCE(SUM(CASE WHEN amount > 0 THEN amount ELSE 0 END),0) AS paid, COALESCE(SUM(CASE WHEN amount < 0 THEN -amount ELSE 0 END),0) AS refunded, COALESCE(SUM(amount),0) AS net, SUM(CASE WHEN amount > 0 THEN 1 ELSE 0 END) AS cnt')
+            ->groupBy('payment_method_id')->get();
         $methods = PaymentMethod::query()->get()->keyBy('id');
 
-        $byMethod = $payments->groupBy('payment_method_id')->map(fn ($rows, $methodId) => [
-            'method' => ['code' => $methods->get($methodId)?->code, 'name' => $methods->get($methodId)?->getTranslations('name')],
-            'payments' => $m((int) $rows->where('amount', '>', 0)->sum('amount')),
-            'refunds' => $m((int) -$rows->where('amount', '<', 0)->sum('amount')),
-            'net' => $m((int) $rows->sum('amount')),
-            'count' => $rows->where('amount', '>', 0)->count(),
+        $byMethod = $paymentRows->map(fn ($r) => [
+            'method' => ['code' => $methods->get($r->payment_method_id)?->code, 'name' => $methods->get($r->payment_method_id)?->getTranslations('name')],
+            'payments' => $m((int) $r->paid),
+            'refunds' => $m((int) $r->refunded),
+            'net' => $m((int) $r->net),
+            'count' => (int) $r->cnt,
         ])->values()->all();
 
-        $items = PosOrderItem::query()->whereIn('pos_order_id', $orders->pluck('id'))->get();
-        $barbers = Barber::withTrashed()->whereIn('id', $items->pluck('barber_id')->filter())->get()->keyBy('id');
-        $net = fn (PosOrderItem $i) => $i->quantity === 0 ? 0 : intdiv($i->line_total * ($i->quantity - $i->refunded_quantity), $i->quantity);
-        $byBarber = $items->whereNotNull('barber_id')->groupBy('barber_id')->map(fn ($rows, $barberId) => [
-            'barber' => ['id' => $barbers->get($barberId)?->public_id, 'name' => $barbers->get($barberId)?->getTranslations('display_name')],
-            'services' => $m((int) $rows->whereIn('type', [ItemType::Service, ItemType::Addon])->sum($net)),
-            'products' => $m((int) $rows->where('type', ItemType::Product)->sum($net)),
-            'tips' => $m((int) $rows->where('type', ItemType::Tip)->sum($net)),
-            'lines' => (int) $rows->whereIn('type', [ItemType::Service, ItemType::Addon])->sum('quantity'),
+        $net = 'CASE WHEN i.quantity = 0 THEN 0 ELSE (i.line_total * (i.quantity - i.refunded_quantity)) DIV i.quantity END';
+        $types = fn (array $t) => "'".implode("','", array_map(fn (ItemType $x) => $x->value, $t))."'";
+        $barberRows = DB::table('pos_order_items as i') // explicit salon filter below (aliased table)
+            ->joinSub($orderQuery()->toBase()->select('id'), 'o', 'o.id', '=', 'i.pos_order_id')
+            ->where('i.salon_id', Tenancy::id())->whereNotNull('i.barber_id')
+            ->selectRaw('i.barber_id, '
+                ."COALESCE(SUM(CASE WHEN i.type IN ({$types([ItemType::Service, ItemType::Addon])}) THEN {$net} ELSE 0 END),0) AS services, "
+                ."COALESCE(SUM(CASE WHEN i.type = '".ItemType::Product->value."' THEN {$net} ELSE 0 END),0) AS products, "
+                ."COALESCE(SUM(CASE WHEN i.type = '".ItemType::Tip->value."' THEN {$net} ELSE 0 END),0) AS tips, "
+                ."COALESCE(SUM(CASE WHEN i.type IN ({$types([ItemType::Service, ItemType::Addon])}) THEN i.quantity ELSE 0 END),0) AS line_count")
+            ->groupBy('i.barber_id')->get();
+        $barbers = Barber::withTrashed()->whereIn('id', $barberRows->pluck('barber_id'))->get()->keyBy('id');
+        $byBarber = $barberRows->map(fn ($r) => [
+            'barber' => ['id' => $barbers->get($r->barber_id)?->public_id, 'name' => $barbers->get($r->barber_id)?->getTranslations('display_name')],
+            'services' => $m((int) $r->services),
+            'products' => $m((int) $r->products),
+            'tips' => $m((int) $r->tips),
+            'lines' => (int) $r->line_count,
         ])->sortByDesc(fn ($r) => $r['services']->minor())->values()->all();
 
         $creditNotes = $scope(Invoice::query())->where('kind', Invoice::CREDIT_NOTE)->whereBetween('issued_at', [$from, $to])->with('order', 'creditNoteOf')->orderByDesc('issued_at')->get();
 
         return [
             'summary' => [
-                'orders' => $orders->count(),
-                'sales' => $m((int) $orders->sum('total_amount')),
-                'discounts' => $m((int) $orders->sum('discount_amount')),
-                'tax' => $m((int) $orders->sum('tax_amount')),
-                'tips' => $m((int) $orders->sum('tip_amount')),
-                'refunds' => $m((int) -$payments->where('amount', '<', 0)->sum('amount')),
-                'net_collected' => $m((int) $payments->sum('amount')),
+                'orders' => (int) $totals->n,
+                'sales' => $m((int) $totals->sales),
+                'discounts' => $m((int) $totals->discounts),
+                'tax' => $m((int) $totals->tax),
+                'tips' => $m((int) $totals->tips),
+                'refunds' => $m((int) $paymentRows->sum('refunded')),
+                'net_collected' => $m((int) $paymentRows->sum('net')),
             ],
             'by_method' => $byMethod,
             'by_barber' => $byBarber,

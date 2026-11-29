@@ -14,6 +14,12 @@ final class InvoiceMail extends Mailable implements ShouldQueue
 {
     use Queueable;
 
+    /** Retried with backoff (Phase 15 audit, REL-02): one transient failure must not lose this. */
+    public int $tries = 5;
+
+    /** @var list<int> */
+    public array $backoff = [10, 60, 300, 900];
+
     /**
      * @param  array<string, string>  $salonName
      */

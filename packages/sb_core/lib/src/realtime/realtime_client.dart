@@ -9,6 +9,9 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 class RealtimeEvent {
   const new(this.channel, this.name, this.data);
 
+  /// Synthetic event after a reconnect: whatever was missed while offline must be refetched.
+  static const restored = 'connection.restored';
+
   final String channel;
   final String name;
   final Map<String, Object?> data;
@@ -54,6 +57,7 @@ class RealtimeClient {
   int _attempt = 0;
   Timer? _retry;
   bool _closed = false;
+  bool _dropped = false;
 
   /// Events from every subscribed channel.
   Stream<RealtimeEvent> get events => _events.stream;
@@ -100,6 +104,9 @@ class RealtimeClient {
     switch (event) {
       case 'pusher:connection_established':
         _socketId = data['socket_id'] as String?;
+        // After a drop, events may have been missed: tell listeners to refetch (Phase 15, REL-04).
+        if (_dropped) _events.add(const RealtimeEvent('', RealtimeEvent.restored, {}));
+        _dropped = false;
         _attempt = 0;
         for (final c in _channels) {
           unawaited(_join(c));
@@ -129,6 +136,7 @@ class RealtimeClient {
   }
 
   void _onDrop() {
+    _dropped = true;
     _socketId = null;
     _socket = null;
     _scheduleReconnect();

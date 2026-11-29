@@ -41,7 +41,7 @@ final queuePollProvider = Provider<Duration>((ref) => const Duration(seconds: 30
 Future<QueueOverview> queueOverview(Ref ref) async {
   final timer = Timer(ref.watch(queuePollProvider), ref.invalidateSelf);
   ref.onDispose(timer.cancel);
-  final sub = ref.watch(customerRealtimeProvider).value?.events.where((e) => e.name == 'queue.updated').listen((_) => ref.invalidateSelf());
+  final sub = ref.watch(customerRealtimeProvider).value?.events.where((e) => e.name == 'queue.updated' || e.name == RealtimeEvent.restored).listen((_) => ref.invalidateSelf());
   ref.onDispose(() => sub?.cancel());
   return (await ref.watch(smartRepositoryProvider).queue(_salon(ref))).orThrow;
 }

@@ -52,6 +52,7 @@ final class UpdateMemberAccess
         DB::transaction(function () use ($user, $membership, $roles, $branchIds, $oldRoles): void {
             $oldBranches = $membership->branches()->pluck('branches.public_id')->all();
             $user->syncRoles($roles);
+            Access::forget($user);
             $membership->branches()->sync(collect($branchIds)->mapWithKeys(fn (int $id) => [$id => ['salon_id' => $membership->salon_id]])->all());
 
             AuditLogger::record(

@@ -9,7 +9,9 @@ use App\Modules\Booking\Events\BookingCancelled;
 use App\Modules\Booking\Events\BookingConfirmed;
 use App\Modules\Booking\Events\BookingCreated;
 use App\Modules\Booking\Events\BookingRescheduled;
+use App\Modules\Customer\Events\CustomerAnonymising;
 use App\Modules\Loyalty\Events\LoyaltyRewardReady;
+use App\Modules\Notification\Listeners\EraseCustomerMessages;
 use App\Modules\Notification\Listeners\NotificationListeners;
 use App\Modules\Notification\Models\InAppNotification;
 use App\Modules\Notification\Models\NotificationLog;
@@ -39,6 +41,8 @@ final class NotificationServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Account deletion clears what was said to the customer (Phase 15 audit, DATA-03).
+        Event::listen(CustomerAnonymising::class, EraseCustomerMessages::class);
         Relation::morphMap(['notification_log' => NotificationLog::class, 'in_app_notification' => InAppNotification::class]);
         Event::listen(BookingConfirmed::class, [NotificationListeners::class, 'confirmed']);
         Event::listen(BookingRescheduled::class, [NotificationListeners::class, 'rescheduled']);

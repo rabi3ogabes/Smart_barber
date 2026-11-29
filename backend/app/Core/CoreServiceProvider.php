@@ -2,6 +2,7 @@
 
 namespace App\Core;
 
+use App\Core\Authorization\Access;
 use App\Core\Contracts\AiTextProvider;
 use App\Core\Contracts\NotificationChannel;
 use App\Core\Contracts\OtpProvider;
@@ -36,11 +37,16 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobExceptionOccurred;
+use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Events\JobProcessing;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -68,6 +74,20 @@ final class CoreServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // Slow-query log (Phase 15): every query at or above SLOW_QUERY_MS goes to the `slow_queries`
+        // channel with the request path, so production regressions show up without a profiler.
+        $slowMs = config('smartbarber.slow_query_ms');
+        if (is_numeric($slowMs)) {
+            DB::listen(function (QueryExecuted $q) use ($slowMs): void {
+                if ($q->time >= (float) $slowMs) {
+                    Log::channel('slow_queries')->warning('slow query', [
+                        'ms' => $q->time, 'sql' => $q->sql, 'bindings' => $q->bindings,
+                        'path' => app()->runningInConsole() ? 'console' : request()->method().' '.request()->path(),
+                    ]);
+                }
+            });
+        }
 
         Relation::enforceMorphMap([
             'user' => User::class,
@@ -112,6 +132,13 @@ final class CoreServiceProvider extends ServiceProvider
      */
     private function configureQueueTenancy(): void
     {
+        // Role memo never outlives a request or a queued job (PERF-03).
+        Event::listen(JobProcessing::class, fn () => Access::forget());
+        $this->app['events']->listen(RequestHandled::class, fn () => Access::forget());
+        // A job that has used all its attempts is reported as critical (error reporting alerts on it).
+        Queue::failing(fn (JobFailed $e) => Log::critical('Queued job failed permanently', [
+            'job' => $e->job->resolveName(), 'queue' => $e->job->getQueue(), 'salon_id' => $e->job->payload()['salon_id'] ?? null, 'error' => $e->exception->getMessage(),
+        ]));
         Queue::createPayloadUsing(fn () => ['salon_id' => Tenancy::id()]);
 
         // A stack keeps the outer tenant intact when jobs run synchronously inside a request.

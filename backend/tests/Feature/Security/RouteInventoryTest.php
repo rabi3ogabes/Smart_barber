@@ -35,6 +35,11 @@ it('puts every console route behind the platform guard and 2FA', function () {
         if ($r->getDomain() !== $admin || in_array($r->uri(), $public, true)) {
             continue;
         }
+        if (str_starts_with($r->uri(), 'horizon')) {
+            expect(hasMw($r, 'Laravel\\Horizon\\Http\\Middleware\\Authenticate'))->toBeTrue('Horizon keeps its own gate (platform admin with 2FA)');
+
+            continue;
+        }
         $n++;
         expect(hasMw($r, 'auth:platform'))->toBeTrue("{$r->uri()} must require auth:platform");
         if (! in_array($r->uri(), $enrolment, true)) {

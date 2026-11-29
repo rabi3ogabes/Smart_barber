@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Authorization\Access;
 use App\Core\Authorization\PermissionCatalog;
 use App\Core\Features\Feature;
 use App\Core\Tenancy\Tenancy;
@@ -25,6 +26,7 @@ it('lets a member with no role do nothing on any dashboard route', function () {
     }
     $nobody = $this->memberOf($salon, PermissionCatalog::BARBER, [$branch]);
     Tenancy::runAs($salon, fn () => $nobody->syncRoles([]));
+    Access::forget($nobody);
     $this->enableTwoFactor($nobody);
     $public = ['login', 'logout', 'locale', 'forgot-password', 'reset-password', 'two-factor', 'invitations', 'support-access', 'dev/components', 'branch'];
 

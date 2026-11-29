@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Core\Authorization\Access;
 use App\Core\Authorization\PermissionCatalog;
 use App\Core\Authorization\SyncRolesAndPermissions;
 use App\Core\Identity\Models\CustomerAccount;
@@ -23,6 +24,7 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
         Tenancy::clear();
+        Access::forget();
         $this->withoutVite();
 
         if (in_array(RefreshDatabase::class, class_uses_recursive(static::class), true)) {

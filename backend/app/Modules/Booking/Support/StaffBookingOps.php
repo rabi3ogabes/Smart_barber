@@ -118,7 +118,10 @@ final class StaffBookingOps
         $branchIds = Access::branchIds($user, Tenancy::membership(), 'booking.view');
 
         return Booking::query()
-            ->where('starts_at', '<', $to)->where('blocked_until', '>', $from)
+            // Overlaps [from, to). The lower bound on starts_at (no booking blocks a chair for a day)
+            // lets the (salon_id, starts_at) index bound the scan instead of reading every past
+            // booking (Phase 15 audit, PERF-02).
+            ->where('starts_at', '<', $to)->where('starts_at', '>', $from->subDay())->where('blocked_until', '>', $from)
             ->when($branch !== null, fn ($q) => $q->where('branch_id', $branch->id))
             ->when($scope === PermissionCatalog::SCOPE_BRANCH, fn ($q) => $q->whereIn('branch_id', $branchIds ?? []))
             ->when($scope === PermissionCatalog::SCOPE_OWN, fn ($q) => $q->whereIn('barber_id', Barber::query()->where('user_id', $user->id)->select('id')))

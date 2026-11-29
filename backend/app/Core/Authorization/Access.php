@@ -18,9 +18,34 @@ final class Access
      */
     public static function roles(User $user): array
     {
-        $user->unsetRelation('roles');
+        // Memoised per user and salon for the request or job (Phase 15 audit, PERF-03: a page used
+        // to re-read the roles from the database for every permission check — 20+ queries).
+        // Cleared at the start of every request and job, and whenever roles change (forget()).
+        $key = $user->getKey().':'.(string) getPermissionsTeamId();
+        if (! array_key_exists($key, self::$roles)) {
+            $user->unsetRelation('roles');
+            self::$roles[$key] = array_values($user->getRoleNames()->all());
+        }
 
-        return array_values($user->getRoleNames()->all());
+        return self::$roles[$key];
+    }
+
+    /** @var array<string, list<string>> */
+    private static array $roles = [];
+
+    /** Forget memoised roles (one user, or everyone). */
+    public static function forget(?User $user = null): void
+    {
+        if ($user === null) {
+            self::$roles = [];
+
+            return;
+        }
+        foreach (array_keys(self::$roles) as $k) {
+            if (str_starts_with($k, $user->getKey().':')) {
+                unset(self::$roles[$k]);
+            }
+        }
     }
 
     public static function scope(User $user, string $permission): ?string

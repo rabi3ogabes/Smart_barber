@@ -28,6 +28,12 @@ final class ProcessWhatsAppWebhook implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable;
 
+    /** Retried with backoff (Phase 15 audit, REL-02): one transient failure must not lose this. */
+    public int $tries = 5;
+
+    /** @var list<int> */
+    public array $backoff = [10, 60, 300, 900];
+
     public const STOP_WORDS = ['STOP', 'UNSUBSCRIBE', 'إيقاف', 'ايقاف', 'الغاء', 'إلغاء'];
 
     public const START_WORDS = ['START', 'SUBSCRIBE', 'ابدأ', 'ابدا'];

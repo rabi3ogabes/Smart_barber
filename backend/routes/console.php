@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Authorization\PermissionCatalog;
 use App\Core\Authorization\SyncRolesAndPermissions;
 use App\Core\Features\Feature;
 use App\Core\Tenancy\Models\Salon;
@@ -19,6 +20,7 @@ use App\Modules\Smart\Actions\SendRebookingReminders;
 use Database\Seeders\DemoSalonBuilder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Str;
 
@@ -148,13 +150,21 @@ Artisan::command('billing:usage-check', function (): void {
     $this->info(app(CheckUsage::class)().' usage alerts sent.');
 })->purpose('Warn salon owners at 80% and 100% of their plan limits (once per meter and month)');
 
+// Retention (Phase 15 audit, DATA-05): message logs older than 13 months and read in-app
+// notifications older than 6 months are deleted. Financial records and the audit log are kept.
+Artisan::command('notifications:prune {--log-days=400} {--inbox-days=180}', function (): void {
+    $logs = DB::table('notification_logs')->where('created_at', '<', now()->subDays((int) $this->option('log-days')))->delete();
+    $inbox = DB::table('notifications')->whereNotNull('read_at')->where('read_at', '<', now()->subDays((int) $this->option('inbox-days')))->delete();
+    $this->info("Pruned {$logs} message logs and {$inbox} read notifications.");
+})->purpose('Delete old message logs and read in-app notifications (retention)');
+
 // Phase 15 audit: the route × role matrix as a readable document (docs/audit/route-matrix.md). The
 // structural guarantees behind it are tested in tests/Feature/Security.
 Artisan::command('audit:route-matrix {--out=../docs/audit/route-matrix.md}', function (): void {
-    $roles = App\Core\Authorization\PermissionCatalog::ROLES;
+    $roles = PermissionCatalog::ROLES;
     $short = ['owner' => 'OW', 'general_manager' => 'GM', 'branch_manager' => 'BM', 'receptionist' => 'RC', 'barber' => 'BR', 'accountant' => 'AC', 'marketing_manager' => 'MM', 'inventory_manager' => 'IM'];
     $rows = ['dashboard' => [], 'console' => [], 'staff' => [], 'customer' => [], 'public' => []];
-    foreach (Illuminate\Support\Facades\Route::getRoutes()->getRoutes() as $r) {
+    foreach (Route::getRoutes()->getRoutes() as $r) {
         $mw = array_values(array_filter($r->gatherMiddleware(), 'is_string'));
         $has = fn (string $p) => collect($mw)->contains(fn ($m) => str_starts_with($m, $p));
         $can = collect($mw)->first(fn ($m) => str_starts_with($m, 'can:'));
@@ -175,7 +185,7 @@ Artisan::command('audit:route-matrix {--out=../docs/audit/route-matrix.md}', fun
             'customer' => 'the signed-in customer (own data)',
             'public' => $has('signed') ? 'signed URL' : ($has('throttle') ? 'anyone (rate limited)' : 'anyone'),
             default => $can === null ? 'checked in controller' : implode(' ', array_map(function ($role) use ($can, $short) {
-                $scope = App\Core\Authorization\PermissionCatalog::scope($role, substr($can, 4));
+                $scope = PermissionCatalog::scope($role, substr($can, 4));
 
                 return $scope === null ? '' : $short[$role].($scope === 'all' ? '' : '('.$scope[0].')');
             }, $roles)),
@@ -192,12 +202,13 @@ Artisan::command('audit:route-matrix {--out=../docs/audit/route-matrix.md}', fun
     $this->info('Wrote '.array_sum(array_map('count', $rows)).' routes.');
 })->purpose('Write the route × role matrix (docs/audit/route-matrix.md)');
 
+Schedule::command('notifications:prune')->dailyAt('04:20')->onOneServer();
 Schedule::command('billing:run')->dailyAt('03:10')->onOneServer()->withoutOverlapping();
 Schedule::command('billing:usage-check')->hourlyAt(25)->onOneServer();
 Schedule::command('analytics:aggregate')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
-Schedule::command('horizon:snapshot')->everyFiveMinutes();
+Schedule::command('horizon:snapshot')->everyFiveMinutes()->onOneServer();
 Schedule::command('memberships:run')->dailyAt('00:20')->onOneServer();
 Schedule::command('loyalty:expire')->dailyAt('00:40')->onOneServer();
 Schedule::command('ai-studio:purge')->dailyAt('01:10')->onOneServer();

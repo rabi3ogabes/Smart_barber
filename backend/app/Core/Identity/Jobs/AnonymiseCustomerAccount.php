@@ -22,6 +22,12 @@ final class AnonymiseCustomerAccount implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable;
 
+    /** Retried with backoff (Phase 15 audit, REL-02): one transient failure must not lose this. */
+    public int $tries = 5;
+
+    /** @var list<int> */
+    public array $backoff = [10, 60, 300, 900];
+
     public function __construct(public readonly int $accountId) {}
 
     public function handle(): void

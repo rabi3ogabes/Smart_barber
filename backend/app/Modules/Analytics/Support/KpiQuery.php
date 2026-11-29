@@ -206,7 +206,7 @@ final class KpiQuery
         }
 
         return (int) DB::query()->fromSub($q->selectRaw('customer_id, max(starts_at) as last_at')->groupBy('customer_id'), 'v')
-            ->join('customers', 'customers.id', '=', 'v.customer_id')->whereNull('customers.deleted_at')
+            ->join('customers', 'customers.id', '=', 'v.customer_id')->where('customers.salon_id', $this->salon->id)->whereNull('customers.deleted_at')
             ->where('v.last_at', '<', $cutoff)->count();
     }
 

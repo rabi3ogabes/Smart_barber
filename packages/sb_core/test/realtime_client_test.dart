@@ -55,4 +55,37 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     await client.dispose();
   });
+
+  test('reconnects after a drop, rejoins its channels and tells listeners to refetch what was missed', () async {
+    final sockets = <StreamController<String>>[];
+    final authorised = <String>[];
+    final client = RealtimeClient(
+      uri: Uri.parse('ws://reverb.test:8080/app/key'),
+      authorize: (socketId, channel) async {
+        authorised.add('$socketId|$channel');
+        return 'key:sig';
+      },
+      connector: (uri) {
+        final c = StreamController<String>();
+        sockets.add(c);
+        return RealtimeSocket(messages: c.stream, send: (_) {}, close: () async {});
+      },
+    );
+    final events = <RealtimeEvent>[];
+    client.events.listen(events.add);
+    client.subscribe('customer.C1');
+    sockets.last.add(jsonEncode({'event': 'pusher:connection_established', 'data': jsonEncode({'socket_id': '1.1'})}));
+    await Future<void>.delayed(Duration.zero);
+    expect(events, isEmpty); // the first connection is not a "restore"
+
+    await sockets.last.close(); // network drop
+    await Future<void>.delayed(const Duration(milliseconds: 2200)); // first backoff is 2 s
+    expect(sockets, hasLength(2));
+    sockets.last.add(jsonEncode({'event': 'pusher:connection_established', 'data': jsonEncode({'socket_id': '2.2'})}));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(authorised, ['1.1|private-customer.C1', '2.2|private-customer.C1']);
+    expect(events.single.name, RealtimeEvent.restored);
+    await client.dispose();
+  });
 }

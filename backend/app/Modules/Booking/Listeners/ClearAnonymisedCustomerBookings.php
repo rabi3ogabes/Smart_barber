@@ -27,7 +27,7 @@ final class ClearAnonymisedCustomerBookings
             ($this->cancel)($booking, null, 'account_deleted', overridePolicy: true);
         }
 
-        Booking::query()->where('customer_id', $customerId)->update(['customer_notes' => null]);
+        Booking::query()->where('customer_id', $customerId)->update(['customer_notes' => null, 'internal_notes' => null]); // staff notes about the person too (Phase 15)
         BookingReview::query()->where('customer_id', $customerId)->update(['comment' => null]);
     }
 }

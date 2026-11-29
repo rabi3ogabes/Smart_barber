@@ -6,6 +6,8 @@ return [
     'admin_subdomain' => env('APP_ADMIN_SUBDOMAIN', 'admin'),
     // CDN in front of the media bucket (allowed in the dashboard's Content-Security-Policy img-src).
     'media_cdn_url' => env('MEDIA_CDN_URL', ''),
+    // Log queries at or above this many milliseconds to the slow_queries channel (unset = off).
+    'slow_query_ms' => env('SLOW_QUERY_MS'),
 
     'locales' => ['ar', 'en'],
     'default_locale' => 'ar',
