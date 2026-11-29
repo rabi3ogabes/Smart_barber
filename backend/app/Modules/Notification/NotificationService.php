@@ -7,6 +7,7 @@ use App\Core\Contracts\NotificationChannel;
 use App\Core\Identity\Models\User;
 use App\Core\Tenancy\Models\Salon;
 use App\Core\Tenancy\Tenancy;
+use App\Modules\Inventory\Models\BranchStock;
 use App\Modules\Notification\Jobs\SendNotification;
 use App\Modules\Notification\Models\NotificationLog;
 use App\Modules\Notification\Support\NotificationCatalog;
@@ -97,8 +98,35 @@ final class NotificationService implements NotificationChannel
                 }))
                 ->map(fn (User $u) => Recipient::resolve($u))->filter()->values()->all();
         }
+        if ($event === 'inventory.low_stock' && $notifiable instanceof BranchStock) {
+            return $this->holders($salon, ['inventory.manage', 'inventory.adjust'], [$notifiable->branch_id], null);
+        }
         $to = Recipient::resolve($notifiable);
 
         return $to === null ? [] : [$to];
+    }
+
+    /**
+     * Active members who hold any of $permissions in any of $branches.
+     *
+     * @param  list<string>  $permissions
+     * @param  list<int>  $branches
+     * @return list<Recipient>
+     */
+    private function holders(Salon $salon, array $permissions, array $branches, ?int $exceptUserId): array
+    {
+        return User::query()->whereHas('memberships', fn ($q) => $q->where('salon_id', $salon->id)->where('status', 'active'))
+            ->when($exceptUserId !== null, fn ($q) => $q->where('id', '!=', $exceptUserId))->get()
+            ->filter(fn (User $u) => Tenancy::runAs($salon, function () use ($u, $salon, $permissions, $branches) {
+                Tenancy::set($salon, $u->membershipIn((int) $salon->id));
+                foreach ($permissions as $p) {
+                    if (Access::scope($u, $p) !== null && Access::allowsInAnyBranch($u, $p, $branches)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            }))
+            ->map(fn (User $u) => Recipient::resolve($u))->filter()->values()->all();
     }
 }

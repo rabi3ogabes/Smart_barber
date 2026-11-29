@@ -13,11 +13,13 @@ use App\Modules\Payment\Models\Payment;
 use App\Modules\Payment\Models\PaymentMethod;
 use App\Modules\Pos\Enums\OrderStatus;
 use App\Modules\Pos\Events\PosOrderRefunded;
+use App\Modules\Pos\Events\PosOrderRefunding;
 use App\Modules\Pos\Models\CashShift;
 use App\Modules\Pos\Models\Invoice;
 use App\Modules\Pos\Models\PosOrder;
 use App\Modules\Pos\Models\PosOrderItem;
 use App\Modules\Pos\Support\Documents;
+use App\Modules\Pos\Support\PosStock;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -30,7 +32,7 @@ use Illuminate\Support\Facades\DB;
  */
 final class RefundOrderItems
 {
-    public function __construct(private readonly RefundPayment $refund, private readonly Documents $documents) {}
+    public function __construct(private readonly RefundPayment $refund, private readonly Documents $documents, private readonly PosStock $stock) {}
 
     /**
      * @param  list<array{item: PosOrderItem, quantity: int}>  $lines
@@ -63,6 +65,7 @@ final class RefundOrderItems
             }
 
             $this->refundMoney($order, $actor, $methodCode, $amount, $reason);
+            $this->stock->returned($order, $parts, $actor);
 
             $refundedTotal = $order->refunded_amount + $amount;
             $order->forceFill([
@@ -72,6 +75,7 @@ final class RefundOrderItems
 
             $original = Invoice::query()->where('pos_order_id', $order->id)->where('kind', Invoice::INVOICE)->firstOrFail();
             $this->documents->creditNote($order, $original, $parts, $reason);
+            event(new PosOrderRefunding($order, $parts));
 
             return $order;
         }, attempts: 3);

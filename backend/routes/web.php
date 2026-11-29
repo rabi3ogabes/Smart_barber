@@ -86,6 +86,7 @@ Route::domain('{salon_slug}.'.$domain)
                 require base_path('app/Modules/Notification/routes/web.php');
                 require base_path('app/Modules/Analytics/routes/web.php');
                 require base_path('app/Modules/Assistant/routes/web.php');
+                require base_path('app/Modules/Commission/routes/web.php');
             });
         });
     });

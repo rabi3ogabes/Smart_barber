@@ -36,6 +36,7 @@ final class NotificationCatalog
         'staff.new_booking' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'push'], 'link' => '/booking/{{booking}}'],
         'staff.time_off_requested' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'push', 'email'], 'link' => '/time-off'],
         'staff.time_off_decided' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'push'], 'link' => '/me/schedule'],
+        'inventory.low_stock' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/inventory'],
     ];
 
     /** @return array{audience: string, category: string, channels: list<string>, marketing?: bool, link?: string}|null */

@@ -88,4 +88,10 @@ return [
             'body' => 'Your time off {{from}} – {{to}} was {{status_label}}.',
         ],
     ],
+    'inventory' => [
+        'low_stock' => [
+            'title' => 'Low stock: {{product_name}}',
+            'body' => '{{product_name}} is down to {{on_hand}} at {{branch_name}} (alert at {{threshold}}).',
+        ],
+    ],
 ];

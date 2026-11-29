@@ -112,4 +112,11 @@ return [
     'ASSISTANT_MONTHLY_LIMIT' => 'Your salon has used this month’s assistant questions. Your plan can include more.',
     'ASSISTANT_UNAVAILABLE' => 'The assistant isn’t available right now. Your reports still work.',
     'ASSISTANT_BUSY' => 'The assistant is still answering your last question.',
+    'STOCK_INSUFFICIENT' => 'There isn’t enough stock for that.',
+    'INVENTORY_INVALID_TRANSITION' => 'That can’t be done at this stage.',
+    'STOCKTAKE_OPEN' => 'A stock count is already in progress at this branch.',
+    'PRODUCT_NOT_FOUND' => 'No product with that barcode or SKU.',
+    'COMMISSION_RULE_INVALID' => 'That commission rule isn’t valid.',
+    'COMMISSION_STATEMENT_LOCKED' => 'This statement is approved and locked. Changes go into the next period.',
+    'COMMISSION_PERIOD_INVALID' => 'That period isn’t valid.',
 ];

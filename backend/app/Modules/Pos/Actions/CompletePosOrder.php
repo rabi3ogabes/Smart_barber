@@ -25,6 +25,7 @@ use App\Modules\Pos\Models\PosOrderItem;
 use App\Modules\Pos\Support\Documents;
 use App\Modules\Pos\Support\OrderCalculator;
 use App\Modules\Pos\Support\OrderLock;
+use App\Modules\Pos\Support\PosStock;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -45,6 +46,7 @@ final class CompletePosOrder
         private readonly RecordPayment $record,
         private readonly Documents $documents,
         private readonly ChangeBookingStatus $bookings,
+        private readonly PosStock $stock,
     ) {}
 
     /**
@@ -105,6 +107,7 @@ final class CompletePosOrder
                 Customer::query()->whereKey($order->customer_id)->increment('total_spent_amount', $order->total_amount - $order->tip_amount);
             }
             $this->completeBooking($order, $actor);
+            $this->stock->sold($order, $items, $actor);
             event(new PosOrderCompleting($order));
             $this->documents->invoice($order);
 

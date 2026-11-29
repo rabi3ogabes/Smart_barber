@@ -87,4 +87,10 @@ return [
             'body' => 'طلب إجازتك من {{from}} إلى {{to}} {{status_label}}.',
         ],
     ],
+    'inventory' => [
+        'low_stock' => [
+            'title' => 'مخزون منخفض: {{product_name}}',
+            'body' => 'انخفض {{product_name}} إلى {{on_hand}} في {{branch_name}} (التنبيه عند {{threshold}}).',
+        ],
+    ],
 ];

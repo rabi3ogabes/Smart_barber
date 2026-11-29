@@ -136,11 +136,32 @@ const add = async (id: string): Promise<void> => {
         await call('POST', `/pos/orders/${o.id}/items`, {
             type,
             ref: id,
-            barber: type === 'service' && nextBarber.value ? nextBarber.value : null,
+            barber: (type === 'service' || type === 'product') && nextBarber.value ? nextBarber.value : null,
         })
     ) {
         cartOpen.value = false;
     }
+};
+
+/**
+ * A barcode scanner types the code and presses Enter (ADR-018): an exact barcode or SKU match adds
+ * that product at once; otherwise the server looks it up (e.g. a product added since the page loaded).
+ */
+const scan = async (): Promise<void> => {
+    const code = search.value.trim();
+    if (code === '') return;
+    let product = props.catalog.products.find((p) => p.barcode === code || p.sku === code)?.id;
+    if (!product) {
+        const res = await json<{ id: string }>('GET', `/products/lookup?${query({ code })}`);
+        if (!res.ok) {
+            toast.push(res.message ?? t('ui.pos.scan_not_found'), 'warning');
+            return;
+        }
+        product = res.data.id;
+    }
+    tab.value = 'products';
+    search.value = '';
+    await add(product);
 };
 
 // ---- cart edits ----
@@ -340,13 +361,15 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
                         <input
                             v-model="search"
                             type="search"
-                            :placeholder="t('ui.pos.search')"
-                            :aria-label="t('ui.pos.search')"
+                            enterkeyhint="search"
+                            :placeholder="t('ui.pos.search_scan')"
+                            :aria-label="t('ui.pos.search_scan')"
                             class="h-11 w-full rounded-input border border-border bg-surface ps-9 pe-3 text-body focus:border-accent focus:outline-none"
+                            @keydown.enter.prevent="scan"
                         />
                     </div>
                     <SbSelect
-                        v-if="tab === 'services'"
+                        v-if="tab === 'services' || tab === 'products'"
                         v-model="nextBarber"
                         :options="[
                             { value: '', label: t('ui.pos.no_barber') },
@@ -698,9 +721,7 @@ const openDraft = (id: string): void => router.get('/pos', { order: id });
             <form v-if="hasMarketing" class="mb-4 flex items-end gap-2 border-b border-border pb-4" @submit.prevent="applyOffer">
                 <SbInput v-model="offerCode" class="flex-1" :label="t('ui.pos.offer_code')" :error="offerError ?? undefined" ltr />
                 <SbButton type="submit" variant="secondary" :loading="busy" :disabled="!offerCode.trim()">
-                    {{
-                        t('ui.pos.offer_apply')
-                    }}
+                    {{ t('ui.pos.offer_apply') }}
                 </SbButton>
             </form>
             <form class="flex flex-col gap-3" @submit.prevent="applyDiscount">

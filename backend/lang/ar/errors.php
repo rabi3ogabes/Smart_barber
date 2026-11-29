@@ -112,4 +112,11 @@ return [
     'ASSISTANT_MONTHLY_LIMIT' => 'استخدم صالونك أسئلة المساعد لهذا الشهر. يمكن أن تتضمن باقتك المزيد.',
     'ASSISTANT_UNAVAILABLE' => 'المساعد غير متاح الآن. تقاريرك ما زالت تعمل.',
     'ASSISTANT_BUSY' => 'ما زال المساعد يجيب عن سؤالك السابق.',
+    'STOCK_INSUFFICIENT' => 'المخزون غير كافٍ لذلك.',
+    'INVENTORY_INVALID_TRANSITION' => 'لا يمكن تنفيذ ذلك في هذه المرحلة.',
+    'STOCKTAKE_OPEN' => 'يوجد جرد قيد التنفيذ في هذا الفرع.',
+    'PRODUCT_NOT_FOUND' => 'لا يوجد منتج بهذا الباركود أو الرمز.',
+    'COMMISSION_RULE_INVALID' => 'قاعدة العمولة غير صالحة.',
+    'COMMISSION_STATEMENT_LOCKED' => 'هذا الكشف معتمد ومقفل. التعديلات تدخل في الفترة التالية.',
+    'COMMISSION_PERIOD_INVALID' => 'الفترة غير صالحة.',
 ];

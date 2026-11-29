@@ -6,6 +6,7 @@ use App\Modules\Analytics\AnalyticsServiceProvider;
 use App\Modules\Assistant\AssistantServiceProvider;
 use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
+use App\Modules\Commission\CommissionServiceProvider;
 use App\Modules\Customer\CustomerServiceProvider;
 use App\Modules\HairHistory\HairHistoryServiceProvider;
 use App\Modules\Inventory\InventoryServiceProvider;
@@ -35,6 +36,7 @@ return [
     HairHistoryServiceProvider::class,
     MembershipServiceProvider::class,
     LoyaltyServiceProvider::class,
+    CommissionServiceProvider::class,
     AiStudioServiceProvider::class,
     SmartServiceProvider::class,
     NotificationServiceProvider::class,

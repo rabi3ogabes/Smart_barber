@@ -23,6 +23,8 @@ interface Product {
     barcode: string | null;
     category: string | null;
     price: MoneyDto;
+    cost: MoneyDto;
+    usage: 'retail' | 'professional' | 'both';
     tax_class: string;
     is_active: boolean;
 }
@@ -38,7 +40,17 @@ const scale = currencyScale(props.currency);
 
 const editing = ref<Product | null>(null);
 const drawer = ref(false);
-const form = useForm({ name: { ar: '', en: '' }, sku: '', barcode: '', category: '', price: '', tax_class: 'standard', is_active: true });
+const form = useForm({
+    name: { ar: '', en: '' },
+    sku: '',
+    barcode: '',
+    category: '',
+    price: '',
+    cost: '',
+    usage: 'retail',
+    tax_class: 'standard',
+    is_active: true,
+});
 const edit = (p: Product | null): void => {
     editing.value = p;
     form.clearErrors();
@@ -48,6 +60,8 @@ const edit = (p: Product | null): void => {
         barcode: p?.barcode ?? '',
         category: p?.category ?? '',
         price: p ? toDecimal(p.price, scale) : '',
+        cost: p ? toDecimal(p.cost, scale) : '',
+        usage: p?.usage ?? 'retail',
         tax_class: p?.tax_class ?? 'standard',
         is_active: p?.is_active ?? true,
     });
@@ -56,7 +70,7 @@ const edit = (p: Product | null): void => {
 };
 const save = (): void => {
     const opts = { preserveScroll: true, onSuccess: () => (drawer.value = false) };
-    form.transform((d) => ({ ...d, barcode: d.barcode || null, category: d.category || null }));
+    form.transform((d) => ({ ...d, barcode: d.barcode || null, category: d.category || null, cost: d.cost || null }));
     if (editing.value) form.put(`/products/${editing.value.id}`, opts);
     else form.post('/products', opts);
 };
@@ -102,13 +116,14 @@ const catName = (id: string | null): string => tr(props.categories.find((c) => c
                             <span v-if="p.category" class="hidden text-caption text-text-secondary sm:inline">{{
                                 catName(p.category)
                             }}</span>
+                            <SbBadge v-if="p.usage !== 'retail'" tone="info">{{ t(`ui.products.usages.${p.usage}`) }}</SbBadge>
                             <SbBadge v-if="!p.is_active" tone="neutral">{{ t('ui.products.inactive') }}</SbBadge>
                             <span class="text-label font-semibold tabular" dir="ltr">{{ p.price.formatted }}</span>
                         </button>
                     </li>
                 </ul>
             </section>
-            <p class="text-caption text-text-secondary">{{ t('ui.products.stock_later') }}</p>
+            <p class="text-caption text-text-secondary">{{ t('ui.products.stock_hint') }}</p>
         </div>
 
         <SbDrawer v-model:open="drawer" :title="editing ? t('ui.products.edit') : t('ui.products.new')" size="md">
@@ -125,6 +140,18 @@ const catName = (id: string | null): string => tr(props.categories.find((c) => c
                         :error="form.errors.price"
                         required
                         ltr
+                    />
+                    <SbInput
+                        v-model="form.cost"
+                        inputmode="decimal"
+                        :label="t('ui.products.cost', { currency })"
+                        :error="form.errors.cost"
+                        ltr
+                    />
+                    <SbSelect
+                        v-model="form.usage"
+                        :label="t('ui.products.usage')"
+                        :options="['retail', 'professional', 'both'].map((v) => ({ value: v, label: t(`ui.products.usages.${v}`) }))"
                     />
                     <SbSelect
                         v-model="form.category"

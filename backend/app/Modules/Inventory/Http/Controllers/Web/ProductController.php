@@ -16,7 +16,8 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Products the POS sells (Phase 6: name, SKU, barcode, price, tax class, active). Stock comes later.
+ * Products: name, SKU, barcode, category, cost, retail price, tax class, retail vs professional use
+ * (Phase 13 adds cost and use). Stock lives in the ledger (InventoryController).
  */
 final class ProductController
 {
@@ -34,6 +35,8 @@ final class ProductController
                 'barcode' => $p->barcode,
                 'category' => $p->category?->public_id,
                 'price' => Money::ofMinor($p->retail_price, $currency),
+                'cost' => Money::ofMinor($p->cost_amount, $currency),
+                'usage' => $p->usage,
                 'tax_class' => $p->tax_class->value,
                 'is_active' => $p->is_active,
             ])->values(),
@@ -81,6 +84,8 @@ final class ProductController
             'barcode' => ['nullable', 'string', 'max:64'],
             'category' => ['nullable', 'string', 'size:26'],
             'price' => ['required', 'numeric', 'min:0', 'max:1000000', 'decimal:0,3'],
+            'cost' => ['nullable', 'numeric', 'min:0', 'max:1000000', 'decimal:0,3'],
+            'usage' => ['nullable', Rule::in(['retail', 'professional', 'both'])],
             'tax_class' => ['required', Rule::enum(TaxClass::class)],
             'is_active' => ['required', 'boolean'],
         ]);
@@ -92,6 +97,8 @@ final class ProductController
             'barcode' => $data['barcode'] ?? null,
             'category_id' => isset($data['category']) ? ProductCategory::query()->where('public_id', $data['category'])->firstOrFail()->id : null,
             'retail_price' => Money::ofMajor((string) $data['price'], $currency)->minor(),
+            'cost_amount' => Money::ofMajor((string) ($data['cost'] ?? 0), $currency)->minor(),
+            'usage' => $data['usage'] ?? 'retail',
             'tax_class' => $data['tax_class'],
             'is_active' => (bool) $data['is_active'],
         ];

@@ -24,6 +24,9 @@ use App\Modules\Catalog\Models\Service;
 use App\Modules\Catalog\Models\ServiceAddon;
 use App\Modules\Catalog\Models\ServiceBundle;
 use App\Modules\Catalog\Models\ServiceCategory;
+use App\Modules\Commission\Models\CommissionDeduction;
+use App\Modules\Commission\Models\CommissionRule;
+use App\Modules\Commission\Models\CommissionStatement;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Customer\Models\CustomerDue;
 use App\Modules\HairHistory\Models\FavouriteStyle;
@@ -31,7 +34,12 @@ use App\Modules\HairHistory\Models\HaircutStyle;
 use App\Modules\HairHistory\Models\HairHistory;
 use App\Modules\HairHistory\Models\HairHistoryPhoto;
 use App\Modules\HairHistory\Models\PhotoConsent;
+use App\Modules\Inventory\Models\BranchStock;
+use App\Modules\Inventory\Models\InventoryMovement;
 use App\Modules\Inventory\Models\Product;
+use App\Modules\Inventory\Models\PurchaseOrder;
+use App\Modules\Inventory\Models\Stocktake;
+use App\Modules\Inventory\Models\Supplier;
 use App\Modules\Loyalty\Models\LoyaltyAccount;
 use App\Modules\Loyalty\Models\LoyaltyProgram;
 use App\Modules\Loyalty\Models\LoyaltyReward;
@@ -207,7 +215,39 @@ dataset('tenant models', [
     'daily metrics' => [fn () => MetricDaily::query()->create(['date' => '2027-01-01', 'grain' => 'salon', 'currency' => 'QAR', 'computed_at' => now()])],
     'assistant conversations' => [fn () => tenantConversation()],
     'assistant messages' => [fn () => tenantConversation()->messages()->create(['role' => 'user', 'content' => 'Hi'])],
+    'suppliers' => [fn () => Supplier::query()->create(['name' => 'S'])],
+    'branch stock' => [fn () => BranchStock::query()->create(['branch_id' => Branch::query()->value('id'), 'product_id' => tenantProduct()->id])],
+    'inventory movements' => [fn () => InventoryMovement::query()->create(['branch_id' => Branch::query()->value('id'), 'product_id' => tenantProduct()->id, 'type' => 'adjustment', 'quantity' => 1])],
+    'purchase orders' => [fn () => tenantPurchaseOrder()],
+    'purchase order items' => [fn () => tenantPurchaseOrder()->items()->create(['product_id' => tenantProduct()->id, 'qty_ordered' => 1, 'unit_cost' => 1])],
+    'stocktakes' => [fn () => tenantStocktake()],
+    'stocktake lines' => [fn () => tenantStocktake()->lines()->create(['product_id' => tenantProduct()->id, 'expected_qty' => 0])],
+    'commission rules' => [fn () => CommissionRule::query()->create(['applies_to' => 'service', 'calc' => 'percent', 'value' => 1000, 'effective_from' => '2027-01-01', 'created_by' => User::query()->value('id')])],
+    'commission statements' => [fn () => tenantStatement()],
+    'commission deductions' => [fn () => CommissionDeduction::query()->create(['statement_id' => tenantStatement()->id, 'amount' => 1, 'reason' => 'r', 'created_by' => User::query()->value('id')])],
 ]);
+
+function tenantProduct(): Product
+{
+    return Product::query()->create(['name' => ['ar' => 'م', 'en' => 'P'], 'sku' => 'P'.random_int(1, 999999), 'retail_price' => 100]);
+}
+
+function tenantPurchaseOrder(): PurchaseOrder
+{
+    return PurchaseOrder::query()->create(['branch_id' => Branch::query()->value('id'), 'supplier_id' => Supplier::query()->create(['name' => 'S'])->id, 'reference' => 'PO-'.random_int(1, 999999), 'currency' => 'QAR', 'created_by' => User::query()->value('id')]);
+}
+
+function tenantStocktake(): Stocktake
+{
+    return Stocktake::query()->create(['branch_id' => Branch::query()->value('id'), 'started_by' => User::query()->value('id')]);
+}
+
+function tenantStatement(): CommissionStatement
+{
+    $barber = Barber::factory()->create();
+
+    return CommissionStatement::query()->create(['barber_id' => $barber->id, 'period_start' => '2027-01-01', 'period_end' => '2027-01-31', 'currency' => 'QAR']);
+}
 
 function tenantConversation(): AssistantConversation
 {

@@ -119,6 +119,13 @@ enum ErrorCode: string
     case AssistantMonthlyLimit = 'ASSISTANT_MONTHLY_LIMIT';
     case AssistantUnavailable = 'ASSISTANT_UNAVAILABLE';
     case AssistantBusy = 'ASSISTANT_BUSY';
+    case StockInsufficient = 'STOCK_INSUFFICIENT';
+    case InventoryInvalidTransition = 'INVENTORY_INVALID_TRANSITION';
+    case StocktakeOpen = 'STOCKTAKE_OPEN';
+    case ProductNotFound = 'PRODUCT_NOT_FOUND';
+    case CommissionRuleInvalid = 'COMMISSION_RULE_INVALID';
+    case CommissionStatementLocked = 'COMMISSION_STATEMENT_LOCKED';
+    case CommissionPeriodInvalid = 'COMMISSION_PERIOD_INVALID';
 
     public function status(): int
     {
@@ -161,6 +168,9 @@ enum ErrorCode: string
             self::AssistantDailyLimit, self::AssistantMonthlyLimit => 429,
             self::AssistantUnavailable => 503,
             self::AssistantBusy => 409,
+            self::StockInsufficient, self::InventoryInvalidTransition, self::StocktakeOpen, self::CommissionStatementLocked => 409,
+            self::ProductNotFound => 404,
+            self::CommissionRuleInvalid, self::CommissionPeriodInvalid => 422,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,
