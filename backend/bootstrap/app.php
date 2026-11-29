@@ -2,8 +2,10 @@
 
 use App\Core\Exceptions\ApiExceptionRenderer;
 use App\Core\Exceptions\AppException;
+use App\Core\Http\Middleware\CountApiRequest;
 use App\Core\Http\Middleware\EnsureFeature;
 use App\Core\Http\Middleware\EnsureSalonMember;
+use App\Core\Http\Middleware\EnsureSalonWritable;
 use App\Core\Http\Middleware\EnsureTwoFactorEnrolled;
 use App\Core\Http\Middleware\HandleInertiaRequests;
 use App\Core\Http\Middleware\Idempotency;
@@ -31,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'tenant.subdomain' => ResolveSalonFromSubdomain::class,
             'tenant.member' => EnsureSalonMember::class,
+            'tenant.writable' => EnsureSalonWritable::class,
             'tenant.token' => ResolveSalonFromToken::class,
             'feature' => EnsureFeature::class,
             'idempotent' => Idempotency::class,
@@ -38,7 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->web(append: [SetLocale::class, HandleInertiaRequests::class]);
-        $middleware->api(prepend: [SetLocale::class]);
+        $middleware->api(prepend: [SetLocale::class], append: [CountApiRequest::class]);
 
         // The tenant must be resolved before route model binding runs.
         $middleware->prependToPriorityList(

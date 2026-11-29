@@ -30,7 +30,7 @@ it('serves the public salon profile with money in minor units', function () {
     $this->getJson('/api/v1/salons/no-such-salon')->assertNotFound()->assertJsonPath('code', 'NOT_FOUND');
 });
 
-it('hides suspended salons and inactive branches from the public API', function () {
+it('hides closed salons and inactive branches, and marks suspended salons as not taking bookings', function () {
     ['salon' => $salon, 'branch' => $branch] = $this->makeSalon();
     $closed = $this->addBranch($salon);
     Tenancy::runAs($salon, fn () => $closed->forceFill(['is_active' => false])->save());
@@ -38,7 +38,14 @@ it('hides suspended salons and inactive branches from the public API', function 
     $this->getJson('/api/v1/salons/salon-a/branches')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $branch->public_id);
     $this->getJson("/api/v1/branches/{$closed->public_id}")->assertNotFound();
 
+    $this->getJson('/api/v1/salons/salon-a')->assertOk()->assertJsonPath('data.accepting_bookings', true);
+
+    // Phase 14 (ADR-019): suspended stays visible (history, loyalty) but takes no new bookings.
     Salon::query()->whereKey($salon->id)->update(['status' => Salon::STATUS_SUSPENDED]);
+    $this->getJson('/api/v1/salons/salon-a')->assertOk()->assertJsonPath('data.accepting_bookings', false);
+    $this->getJson("/api/v1/branches/{$branch->public_id}")->assertOk()->assertJsonPath('data.accepting_bookings', false);
+
+    Salon::query()->whereKey($salon->id)->update(['status' => Salon::STATUS_CLOSED]);
     $this->getJson('/api/v1/salons/salon-a')->assertNotFound();
     $this->getJson("/api/v1/branches/{$branch->public_id}")->assertNotFound();
 });

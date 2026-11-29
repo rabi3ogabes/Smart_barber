@@ -52,7 +52,8 @@ class PlatformInvoice extends Model
     /** Fields that may change after issue. */
     private const MUTABLE = ['status', 'paid_at', 'voided_at', 'void_reason', 'reminders_sent', 'last_reminded_at', 'updated_at'];
 
-    protected $guarded = ['id'];
+    /** Written by Billing only, never from request input; created with forceCreate. */
+    protected $guarded = ['*'];
 
     protected static function booted(): void
     {

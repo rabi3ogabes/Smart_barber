@@ -2,6 +2,7 @@
 
 namespace App\Modules\Notification\Support;
 
+use App\Core\Contracts\PlanLimits;
 use App\Core\Features\Feature;
 use App\Core\Settings\Settings;
 use App\Core\Tenancy\Models\Salon;
@@ -95,6 +96,9 @@ final class NotificationRouter
         }
         if (! Feature::enabled($salon, Feature::WHATSAPP)) {
             return $no('feature_off');
+        }
+        if (! app(PlanLimits::class)->allows((int) $salon->id, PlanLimits::WHATSAPP)) {
+            return $no('plan_limit'); // the month's WhatsApp allowance is used up (ADR-019)
         }
         $account = WhatsAppAccount::query()->where('status', 'active')->first();
         if ($account === null) {

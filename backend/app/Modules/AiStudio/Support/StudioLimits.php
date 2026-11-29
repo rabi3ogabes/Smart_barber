@@ -2,6 +2,7 @@
 
 namespace App\Modules\AiStudio\Support;
 
+use App\Core\Contracts\PlanLimits;
 use App\Core\Exceptions\AppException;
 use App\Core\Exceptions\ErrorCode;
 use App\Core\Features\Feature;
@@ -63,6 +64,9 @@ final class StudioLimits
 
     public static function assertCanGenerate(Salon $salon, int $customerId): void
     {
+        if (! app(PlanLimits::class)->allows((int) $salon->id, PlanLimits::AI_GENERATIONS)) {
+            throw new AppException(ErrorCode::AiStudioMonthlyLimit); // plan allowance used up, or the salon is suspended
+        }
         $u = self::usage($salon, $customerId);
         if ($u['monthly_limit'] > 0 && $u['monthly_used'] >= $u['monthly_limit']) {
             throw new AppException(ErrorCode::AiStudioMonthlyLimit);

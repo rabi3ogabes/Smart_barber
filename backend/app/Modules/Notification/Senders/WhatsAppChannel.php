@@ -2,6 +2,7 @@
 
 namespace App\Modules\Notification\Senders;
 
+use App\Core\Contracts\UsageMeter;
 use App\Core\Contracts\WhatsAppProvider;
 use App\Core\Contracts\WhatsAppSender;
 use App\Modules\Notification\Models\NotificationLog;
@@ -26,6 +27,8 @@ final class WhatsAppChannel implements ChannelSender
         $id = $template !== null
             ? $this->provider->sendTemplate($from, $phone, $template, $log->locale, $message['whatsapp_params'] ?? [])
             : $this->provider->sendText($from, $phone, $message['title']."\n".$message['body']);
+
+        app(UsageMeter::class)->record((int) $log->salon_id, 'whatsapp_message', 1, $log); // plan meter (ADR-019)
 
         return ['provider' => $this->provider->name(), 'id' => $id];
     }

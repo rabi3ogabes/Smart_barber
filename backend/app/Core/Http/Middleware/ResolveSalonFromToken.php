@@ -30,8 +30,9 @@ final class ResolveSalonFromToken
         if ($salon === null || $salon->status === Salon::STATUS_CLOSED) {
             throw new AppException(ErrorCode::Unauthenticated);
         }
-        if (! $salon->isActive()) {
-            throw new AppException(ErrorCode::SalonSuspended);
+        // Suspended (ADR-019): staff can still read their day; writes are refused.
+        if ($salon->status === Salon::STATUS_SUSPENDED && ! $request->isMethodSafe()) {
+            throw new AppException(ErrorCode::SalonReadOnly);
         }
 
         $membership = $user->membershipIn((int) $salon->getKey());
@@ -40,6 +41,7 @@ final class ResolveSalonFromToken
         }
 
         Tenancy::set($salon, $membership);
+        $request->attributes->set('salon_id', (int) $salon->getKey()); // API usage meter
 
         try {
             return $next($request);

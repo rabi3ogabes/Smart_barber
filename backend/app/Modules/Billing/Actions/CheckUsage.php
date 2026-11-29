@@ -34,7 +34,7 @@ final class CheckUsage
                     continue;
                 }
                 try {
-                    UsageAlert::query()->create(['salon_id' => $salonId, 'meter' => $m['key'], 'period' => $period, 'level' => $level]);
+                    UsageAlert::query()->forceCreate(['salon_id' => $salonId, 'meter' => $m['key'], 'period' => $period, 'level' => $level]);
                 } catch (QueryException) {
                     continue; // already told this month
                 }

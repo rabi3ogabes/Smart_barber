@@ -47,7 +47,7 @@ final class Invoicing
             $total = $gross - $credit;
             $now = now();
 
-            $invoice = PlatformInvoice::query()->create([
+            $invoice = PlatformInvoice::query()->forceCreate([
                 'number' => InvoiceNumbers::next((int) $now->format('Y')),
                 'salon_id' => $salonId, 'subscription_id' => $sub?->id, 'reason' => $reason,
                 'status' => $total === 0 ? PlatformInvoice::PAID : PlatformInvoice::OPEN,
@@ -58,7 +58,7 @@ final class Invoicing
                 'paid_at' => $total === 0 ? $now : null,
             ]);
             if ($credit > 0) {
-                BillingCredit::query()->create(['salon_id' => $salonId, 'amount' => -$credit, 'currency' => $currency, 'reason' => 'applied', 'invoice_id' => $invoice->id]);
+                BillingCredit::query()->forceCreate(['salon_id' => $salonId, 'amount' => -$credit, 'currency' => $currency, 'reason' => 'applied', 'invoice_id' => $invoice->id]);
             }
             AuditLogger::record('billing.invoice_issued', $invoice, new: ['number' => $invoice->number, 'total' => $total, 'reason' => $reason], salonId: $salonId);
             if ($total > 0) {
@@ -83,7 +83,7 @@ final class Invoicing
             $invoice->forceFill(['status' => PlatformInvoice::VOID, 'voided_at' => now(), 'void_reason' => $reason])->save();
             if ($invoice->credit_applied_amount > 0) {
                 // The credit it used goes back to the salon (a new ledger row, never an edit).
-                BillingCredit::query()->create(['salon_id' => $invoice->salon_id, 'amount' => $invoice->credit_applied_amount, 'currency' => $invoice->currency,
+                BillingCredit::query()->forceCreate(['salon_id' => $invoice->salon_id, 'amount' => $invoice->credit_applied_amount, 'currency' => $invoice->currency,
                     'reason' => 'void', 'invoice_id' => $invoice->id]);
             }
             AuditLogger::record('billing.invoice_voided', $invoice, ['status' => 'open'], ['status' => 'void', 'reason' => $reason], $invoice->salon_id);

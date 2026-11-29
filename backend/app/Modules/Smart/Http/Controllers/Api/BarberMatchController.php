@@ -38,7 +38,7 @@ final class BarberMatchController
         if (! $account instanceof CustomerAccount) {
             throw new AppException(ErrorCode::Unauthenticated);
         }
-        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $data['salon'])->orWhere('public_id', $data['salon']))->where('status', Salon::STATUS_ACTIVE)->first()
+        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $data['salon'])->orWhere('public_id', $data['salon']))->where('status', '!=', Salon::STATUS_CLOSED)->first()
             ?? throw new AppException(ErrorCode::NotFound);
 
         return Tenancy::runAs($salon, function () use ($data, $account, $matching) {

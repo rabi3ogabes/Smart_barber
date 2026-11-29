@@ -5,6 +5,7 @@ use App\Core\Identity\Models\Device;
 use App\Core\Identity\Services\TokenService;
 use App\Core\Tenancy\Models\SalonMembership;
 use App\Core\Tenancy\Tenancy;
+use Illuminate\Support\Str;
 
 it('signs a single-salon barber straight in with salon-bound tokens', function () {
     ['salon' => $salon, 'branch' => $branch] = $this->makeSalon();
@@ -121,13 +122,15 @@ it('stops working when the membership is deactivated, including refresh', functi
         ->assertStatus(401)->assertJsonPath('code', 'MEMBERSHIP_INACTIVE');
 });
 
-it('blocks suspended salons', function () {
+it('keeps suspended salons readable but refuses writes (Phase 14, ADR-019)', function () {
     ['salon' => $salon] = $this->makeSalon();
     $barber = $this->memberOf($salon);
     $headers = $this->staffHeaders($barber, $salon);
     $salon->update(['status' => 'suspended']);
 
-    $this->getJson('/api/v1/staff/me', $headers)->assertStatus(403)->assertJsonPath('code', 'SALON_SUSPENDED');
+    $this->getJson('/api/v1/staff/me', $headers)->assertOk();
+    $this->postJson('/api/v1/staff/bookings', [], $headers + ['Idempotency-Key' => (string) Str::uuid()])
+        ->assertStatus(423)->assertJsonPath('code', 'SALON_READ_ONLY');
 });
 
 it('lists the salons a user can switch to', function () {

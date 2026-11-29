@@ -46,6 +46,9 @@ final class PublicSalonController
                 'no_show_fee' => $model->no_show_fee_amount,
             ],
             'features' => Feature::enabledFor($model),
+            // false while the salon's subscription is suspended: the app shows "temporarily
+            // unavailable" for new bookings and keeps history, loyalty and receipts (ADR-019).
+            'accepting_bookings' => $model->status === Salon::STATUS_ACTIVE,
         ]);
     }
 
@@ -78,7 +81,7 @@ final class PublicSalonController
     {
         $salon = Salon::query()
             ->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))
-            ->where('status', Salon::STATUS_ACTIVE)
+            ->where('status', '!=', Salon::STATUS_CLOSED)
             ->firstOrFail();
         Tenancy::set($salon);
 
@@ -88,7 +91,7 @@ final class PublicSalonController
     public function resolveBranch(string $key): Branch
     {
         $branch = Tenancy::bypass(fn () => Branch::query()->where('public_id', $key)->where('is_active', true)->first());
-        $salon = $branch ? Salon::query()->whereKey($branch->salon_id)->where('status', Salon::STATUS_ACTIVE)->first() : null;
+        $salon = $branch ? Salon::query()->whereKey($branch->salon_id)->where('status', '!=', Salon::STATUS_CLOSED)->first() : null;
         abort_if($branch === null || $salon === null, 404);
         Tenancy::set($salon);
 
@@ -118,6 +121,7 @@ final class PublicSalonController
             'phone' => $b->phone,
             'timezone' => $tz,
             'today' => $closedToday ? [] : $week[$today->dayOfWeek],
+            'accepting_bookings' => Tenancy::current()?->status === Salon::STATUS_ACTIVE,
         ];
 
         if ($withWeek) {

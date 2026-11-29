@@ -29,7 +29,7 @@ final class CustomerMembershipController
             throw new AppException(ErrorCode::Unauthenticated);
         }
         $key = (string) $request->query('salon');
-        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))->where('status', Salon::STATUS_ACTIVE)->first()
+        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))->where('status', '!=', Salon::STATUS_CLOSED)->first()
             ?? throw new AppException(ErrorCode::NotFound);
 
         return Tenancy::runAs($salon, function () use ($salon, $account) {

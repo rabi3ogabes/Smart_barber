@@ -4,6 +4,7 @@ namespace App\Modules\Staff\Actions;
 
 use App\Core\Audit\AuditLogger;
 use App\Core\Authorization\Access;
+use App\Core\Contracts\PlanLimits;
 use App\Core\Exceptions\AppException;
 use App\Core\Exceptions\ErrorCode;
 use App\Core\Identity\Models\User;
@@ -33,6 +34,7 @@ final class InviteStaff
     {
         $salon = Tenancy::current() ?? throw new AppException(ErrorCode::Forbidden);
         $branchIds = $this->authorize($actor, $data['roles'], $data['branches']);
+        app(PlanLimits::class)->assertCanAdd((int) $salon->id, PlanLimits::STAFF_SEATS); // ADR-019 hard stop
 
         $email = isset($data['email']) && $data['email'] !== '' ? strtolower($data['email']) : null;
         $phone = $data['phone'] ?? null;

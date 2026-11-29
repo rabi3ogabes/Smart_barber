@@ -30,7 +30,7 @@ class Impersonation extends Model
 {
     use HasPublicId;
 
-    protected $fillable = ['platform_admin_id', 'salon_id', 'user_id', 'reason', 'token_hash', 'expires_at', 'ip'];
+    protected $fillable = ['platform_admin_id', 'user_id', 'reason', 'token_hash', 'expires_at', 'ip'];
 
     protected function casts(): array
     {

@@ -51,6 +51,10 @@ final class ManageQueue
      */
     public function join(Branch $branch, Customer $customer, array $serviceIds, ?Barber $preferred, string $source, string $priority = 'normal', ?string $guestName = null): QueueEntry
     {
+        if (Salon::query()->whereKey($branch->salon_id)->value('status') !== Salon::STATUS_ACTIVE) {
+            throw new AppException(ErrorCode::SalonSuspended); // ADR-019: no new visits while suspended
+        }
+
         return $this->locked($branch, function () use ($branch, $customer, $serviceIds, $preferred, $source, $priority, $guestName) {
             if (QueueEntry::query()->where('customer_id', $customer->id)->whereIn('status', QueueEntry::OPEN)->exists()) {
                 throw new AppException(ErrorCode::QueueAlreadyJoined);

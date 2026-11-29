@@ -46,7 +46,7 @@ final class CustomerHomeController
         $account = CustomerBookings::account($request);
         $rows = Tenancy::bypass(fn () => Customer::query()->where('customer_account_id', $account->id)
             ->orderByDesc('last_visit_at')->orderByDesc('updated_at')->get(['salon_id', 'last_visit_at']));
-        $salons = Salon::query()->whereIn('id', $rows->pluck('salon_id'))->where('status', Salon::STATUS_ACTIVE)->get()->keyBy('id');
+        $salons = Salon::query()->whereIn('id', $rows->pluck('salon_id'))->where('status', '!=', Salon::STATUS_CLOSED)->get()->keyBy('id');
 
         return ApiResponse::success($rows
             ->filter(fn (Customer $c) => $salons->has($c->salon_id))

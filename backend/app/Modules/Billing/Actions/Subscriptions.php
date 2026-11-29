@@ -38,7 +38,7 @@ final class Subscriptions
 
         return $this->create($salon, function () use ($salon, $plan, $months, $price, $actor) {
             $now = now();
-            $sub = SalonSubscription::query()->create([
+            $sub = SalonSubscription::query()->forceCreate([
                 'salon_id' => $salon->id, 'plan_id' => $plan->id, 'period_months' => $months, 'status' => SalonSubscription::TRIALING,
                 'price_amount' => $price, 'currency' => $plan->currency, 'trial_ends_at' => $now->copy()->addDays($plan->trial_days),
                 'current_period_start' => $now, 'current_period_end' => $now->copy()->addDays($plan->trial_days),
@@ -56,7 +56,7 @@ final class Subscriptions
 
         return $this->create($salon, function () use ($salon, $plan, $months, $price, $coupon, $actor) {
             $now = now();
-            $sub = SalonSubscription::query()->create([
+            $sub = SalonSubscription::query()->forceCreate([
                 'salon_id' => $salon->id, 'plan_id' => $plan->id, 'period_months' => $months, 'status' => SalonSubscription::ACTIVE,
                 'price_amount' => $price, 'currency' => $plan->currency, 'current_period_start' => $now, 'current_period_end' => $now->copy()->addMonths($months),
             ]);
@@ -205,7 +205,7 @@ final class Subscriptions
             if ($sub->status !== SalonSubscription::TRIALING) {
                 $credit = Proration::change($row->price_amount, 0, $sub->current_period_start, $sub->current_period_end, now())['unused'];
                 if ($credit > 0) {
-                    BillingCredit::query()->create(['salon_id' => $sub->salon_id, 'amount' => $credit, 'currency' => $sub->currency, 'reason' => 'proration', 'note' => $addon->code]);
+                    BillingCredit::query()->forceCreate(['salon_id' => $sub->salon_id, 'amount' => $credit, 'currency' => $sub->currency, 'reason' => 'proration', 'note' => $addon->code]);
                 }
             }
             AuditLogger::record('billing.addon_removed', $sub, ['addon' => $addon->code], ['credit' => $credit], $sub->salon_id, $actor);
@@ -399,7 +399,7 @@ final class Subscriptions
             return [$this->invoicing->issue($sub->salon_id, $sub, $reason, $lines, $sub->currency, $sub->current_period_start, $sub->current_period_end), 0];
         }
         if ($net < 0) {
-            BillingCredit::query()->create(['salon_id' => $sub->salon_id, 'amount' => -$net, 'currency' => $sub->currency, 'reason' => 'proration']);
+            BillingCredit::query()->forceCreate(['salon_id' => $sub->salon_id, 'amount' => -$net, 'currency' => $sub->currency, 'reason' => 'proration']);
 
             return [null, -$net];
         }

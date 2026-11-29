@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class SupportNote extends Model
 {
-    protected $fillable = ['salon_id', 'platform_admin_id', 'body'];
+    protected $fillable = ['platform_admin_id', 'body'];
 
     /** @return BelongsTo<PlatformAdmin, $this> */
     public function admin(): BelongsTo

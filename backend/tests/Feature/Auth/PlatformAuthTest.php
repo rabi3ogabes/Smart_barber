@@ -20,7 +20,7 @@ it('requires super admins to enrol in 2FA before reaching the console', function
     $this->get($this->adminUrl('/two-factor/setup'))->assertInertia(fn (Assert $p) => $p->component('Platform/Auth/TwoFactorSetup'));
     $this->post($this->adminUrl('/two-factor/setup'), ['code' => $this->totp($admin->fresh()->two_factor_secret)])->assertOk();
 
-    $this->get($this->adminUrl('/'))->assertOk()->assertInertia(fn (Assert $p) => $p->component('Platform/Home')->where('auth.type', 'platform'));
+    $this->get($this->adminUrl('/'))->assertOk()->assertInertia(fn (Assert $p) => $p->component('Platform/Overview')->where('auth.type', 'platform'));
 });
 
 it('challenges enrolled admins and keeps staff out of the console', function () {

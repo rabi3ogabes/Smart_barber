@@ -5,8 +5,9 @@ use App\Core\Identity\Http\Controllers\Web\DevComponentsController;
 use App\Core\Identity\Http\Controllers\Web\PasswordResetController;
 use App\Core\Identity\Http\Controllers\Web\PreferencesController;
 use App\Core\Identity\Http\Controllers\Web\StaffSessionController;
-use App\Core\Platform\Http\Controllers\PlatformHomeController;
 use App\Core\Platform\Http\Controllers\PlatformSessionController;
+use App\Modules\Billing\Http\Controllers\Web\SupportAccessController;
+use App\Modules\Billing\Http\Middleware\ExpireSupportSession;
 use App\Modules\Marketing\Http\Controllers\Web\ClickController;
 use App\Modules\Pos\Http\Controllers\Web\PublicInvoiceController;
 use Illuminate\Support\Facades\Route;
@@ -34,7 +35,7 @@ Route::domain($adminHost)->name('platform.')->group(function (): void {
         Route::post('locale', [PreferencesController::class, 'locale'])->name('locale');
 
         Route::middleware('two-factor.enrolled:platform.two-factor.setup')->group(function (): void {
-            Route::get('/', PlatformHomeController::class)->name('home');
+            require base_path('app/Modules/Billing/routes/admin.php');
         });
     });
 });
@@ -60,7 +61,10 @@ Route::domain('{salon_slug}.'.$domain)
             Route::post('reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:login')->name('password.update');
         });
 
-        Route::middleware(['auth:web', 'tenant.member'])->group(function (): void {
+        // Support access (ADR-019): the Super Admin's one-time link signs in as the owner.
+        Route::get('support-access/{token}', [SupportAccessController::class, 'redeem'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:login')->name('support-access.redeem');
+
+        Route::middleware(['auth:web', 'tenant.member', 'tenant.writable', ExpireSupportSession::class])->group(function (): void {
             Route::post('logout', [StaffSessionController::class, 'logout'])->name('logout');
             Route::get('two-factor/setup', [StaffSessionController::class, 'showSetup'])->name('two-factor.setup');
             Route::post('two-factor/setup', [StaffSessionController::class, 'confirmSetup'])->name('two-factor.confirm');
@@ -87,6 +91,7 @@ Route::domain('{salon_slug}.'.$domain)
                 require base_path('app/Modules/Analytics/routes/web.php');
                 require base_path('app/Modules/Assistant/routes/web.php');
                 require base_path('app/Modules/Commission/routes/web.php');
+                require base_path('app/Modules/Billing/routes/web.php');
             });
         });
     });

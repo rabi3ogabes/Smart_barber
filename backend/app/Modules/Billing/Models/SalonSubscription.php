@@ -51,7 +51,7 @@ class SalonSubscription extends Model
     /** Statuses that still grant the plan's features. */
     public const LIVE = [self::TRIALING, self::ACTIVE, self::PAST_DUE, self::GRACE];
 
-    protected $fillable = ['salon_id', 'plan_id', 'period_months', 'status', 'price_amount', 'currency', 'trial_ends_at', 'current_period_start', 'current_period_end'];
+    protected $fillable = ['plan_id', 'period_months', 'status', 'price_amount', 'currency', 'trial_ends_at', 'current_period_start', 'current_period_end'];
 
     protected function casts(): array
     {

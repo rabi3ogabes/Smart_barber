@@ -2,6 +2,7 @@
 
 namespace App\Core\Media;
 
+use App\Core\Contracts\PlanLimits;
 use App\Core\Contracts\StorageService;
 use App\Core\Tenancy\Tenancy;
 use Illuminate\Database\Eloquent\Model;
@@ -16,6 +17,9 @@ final class DiskStorageService implements StorageService
 {
     public function store(UploadedFile $file, string $collection, ?Model $owner = null, bool $containsPii = false): Media
     {
+        if (Tenancy::id() !== null) {
+            app(PlanLimits::class)->assertCanAdd((int) Tenancy::id(), PlanLimits::STORAGE, (int) $file->getSize()); // ADR-019 hard stop
+        }
         $disk = (string) config('filesystems.media_disk', 'media');
         $directory = 'salons/'.Tenancy::id().'/'.$collection.'/'.now()->format('Y/m');
         $name = Str::ulid().'.'.($file->guessExtension() ?? 'bin');

@@ -30,7 +30,7 @@ final class CustomerContext
             throw new AppException(ErrorCode::Unauthenticated);
         }
         $key = (string) $request->query('salon', (string) $request->input('salon', ''));
-        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))->where('status', Salon::STATUS_ACTIVE)->first()
+        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))->where('status', '!=', Salon::STATUS_CLOSED)->first()
             ?? throw new AppException(ErrorCode::NotFound);
         if (! Feature::enabled($salon, $feature)) {
             throw new AppException(ErrorCode::FeatureNotAvailable);

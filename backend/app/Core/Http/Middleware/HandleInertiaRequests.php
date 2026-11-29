@@ -9,6 +9,7 @@ use App\Core\Identity\Models\User;
 use App\Core\Navigation\Menu;
 use App\Core\Tenancy\Tenancy;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Inertia\Middleware;
 
@@ -53,6 +54,29 @@ final class HandleInertiaRequests extends Middleware
             'unreadNotifications' => fn () => $salon !== null && $user instanceof User
                 ? DB::table('notifications')->where('salon_id', $salon->id)->where('notifiable_type', $user->getMorphClass())->where('notifiable_id', $user->id)->whereNull('read_at')->count()
                 : 0,
+            // Subscription banner and support-access banner (Phase 14, ADR-019).
+            'account' => fn () => $salon !== null && $user instanceof User ? $this->account($salon->id, $salon->status, $request) : null,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function account(int $salonId, string $salonStatus, Request $request): array
+    {
+        $sub = DB::table('salon_subscriptions')->where('salon_id', $salonId)->orderByDesc('id')->first(['status', 'trial_ends_at', 'grace_ends_at', 'cancel_at_period_end', 'current_period_end']);
+        $overdue = DB::table('platform_invoices')->where('salon_id', $salonId)->where('status', 'open')->orderBy('due_at')->first(['number', 'due_at', 'total_amount', 'currency']);
+        $iso = fn (?string $t) => $t === null ? null : Carbon::parse($t, 'UTC')->toIso8601ZuluString();
+        $impersonation = $request->hasSession() ? $request->session()->get('impersonation') : null;
+
+        return [
+            'status' => $sub->status ?? null,
+            'readOnly' => $salonStatus === 'suspended',
+            'trialEndsAt' => $sub !== null && $sub->status === 'trialing' ? $iso($sub->trial_ends_at) : null,
+            'graceEndsAt' => $iso($sub->grace_ends_at ?? null),
+            'endsAt' => $sub !== null && $sub->cancel_at_period_end ? $iso($sub->current_period_end) : null,
+            'openInvoice' => $overdue === null ? null : ['number' => $overdue->number, 'dueAt' => $iso($overdue->due_at), 'overdue' => $overdue->due_at < now()->utc()->toDateTimeString()],
+            'impersonation' => is_array($impersonation) ? ['admin' => $impersonation['admin'] ?? '', 'reason' => $impersonation['reason'] ?? ''] : null,
         ];
     }
 

@@ -37,6 +37,17 @@ export interface PlatformAuth {
     user: { name: string; email: string };
 }
 
+/** Subscription and support-access state for the dashboard banners (Phase 14, ADR-019). */
+export interface AccountState {
+    status: string | null;
+    readOnly: boolean;
+    trialEndsAt: string | null;
+    graceEndsAt: string | null;
+    endsAt: string | null;
+    openInvoice: { number: string; dueAt: string; overdue: boolean } | null;
+    impersonation: { admin: string; reason: string } | null;
+}
+
 export interface SharedProps {
     locale: Locale;
     dir: 'rtl' | 'ltr';
@@ -44,6 +55,7 @@ export interface SharedProps {
     flash: { success: string | null; error: string | null };
     salon: { id: string; slug: string; name: string; currency: string } | null;
     auth: StaffAuth | PlatformAuth | null;
+    account?: AccountState | null;
     errors: Record<string, string>;
     [key: string]: unknown;
 }

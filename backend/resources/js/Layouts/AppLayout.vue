@@ -8,6 +8,7 @@ import CommandPalette from '@/Components/Layout/CommandPalette.vue';
 import HeaderControls from '@/Components/Layout/HeaderControls.vue';
 import SidebarNav from '@/Components/Layout/SidebarNav.vue';
 import SbToaster from '@/Components/Ui/SbToaster.vue';
+import AccountBanner from '@/Components/Billing/AccountBanner.vue';
 import { menuIcons } from '@/Components/Ui/icons';
 import { usePageProps } from '@/Composables/usePageProps';
 import { useToast } from '@/Composables/useToast';
@@ -127,6 +128,7 @@ watch(
                 <HeaderControls />
             </header>
 
+            <AccountBanner />
             <main class="flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-10 lg:px-10">
                 <slot />
             </main>

@@ -88,13 +88,16 @@ it('shows a service with its barbers and their price only when it differs', func
         ->and($barbers[$f['juniorBarber']->public_id]['price'])->toBeNull();
 });
 
-it('hides the catalog of suspended salons and of other salons\' branches', function () {
+it('hides the catalog of closed salons and of other salons\' branches', function () {
     $f = publicCatalog($this);
     ['branch' => $otherBranch] = $this->makeSalon('salon-b');
 
     $this->getJson("/api/v1/branches/{$otherBranch->public_id}/services")->assertOk()->assertJsonPath('data.services', []);
     $this->getJson("/api/v1/branches/{$otherBranch->public_id}/services/{$f['haircut']->public_id}")->assertNotFound();
 
+    // Suspended salons keep their menu visible (Phase 14); closed ones disappear.
     Salon::query()->whereKey($f['salon']->id)->update(['status' => Salon::STATUS_SUSPENDED]);
+    $this->getJson("/api/v1/branches/{$f['branch']->public_id}/services")->assertOk();
+    Salon::query()->whereKey($f['salon']->id)->update(['status' => Salon::STATUS_CLOSED]);
     $this->getJson("/api/v1/branches/{$f['branch']->public_id}/services")->assertNotFound();
 });

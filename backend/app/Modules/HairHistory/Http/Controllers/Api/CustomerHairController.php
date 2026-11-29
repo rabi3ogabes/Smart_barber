@@ -111,7 +111,7 @@ final class CustomerHairController
             throw new AppException(ErrorCode::Unauthenticated);
         }
         $key = (string) $request->query('salon', (string) $request->input('salon', ''));
-        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))->where('status', Salon::STATUS_ACTIVE)->first()
+        $salon = Salon::query()->where(fn ($q) => $q->where('slug', $key)->orWhere('public_id', $key))->where('status', '!=', Salon::STATUS_CLOSED)->first()
             ?? throw new AppException(ErrorCode::NotFound);
 
         return Tenancy::runAs($salon, fn () => $work(Customer::query()->where('customer_account_id', $account->id)->first()));

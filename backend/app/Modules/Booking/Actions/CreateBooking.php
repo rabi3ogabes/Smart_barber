@@ -56,6 +56,9 @@ final class CreateBooking
         ?string $internalNotes = null,
     ): Booking {
         $salon = Salon::query()->findOrFail($branch->salon_id);
+        if ($salon->status !== Salon::STATUS_ACTIVE) {
+            throw new AppException(ErrorCode::SalonSuspended); // ADR-019: no new bookings while suspended
+        }
         $startsAt = $startsAt->utc()->startOfMinute();
         BookingWindow::assert($salon, $branch, $startsAt, $source->isCustomer());
         if (! $branch->is_active) {

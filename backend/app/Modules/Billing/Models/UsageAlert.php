@@ -17,5 +17,6 @@ class UsageAlert extends Model
 {
     public const UPDATED_AT = null;
 
-    protected $guarded = ['id'];
+    /** Written by Billing only, never from request input; created with forceCreate. */
+    protected $guarded = ['*'];
 }

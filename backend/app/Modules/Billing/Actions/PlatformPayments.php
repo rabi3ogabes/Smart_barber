@@ -40,7 +40,7 @@ final class PlatformPayments
             report($e);
             throw new AppException(ErrorCode::PaymentGatewayUnavailable);
         }
-        $payment = PlatformPayment::query()->create([
+        $payment = PlatformPayment::query()->forceCreate([
             'invoice_id' => $invoice->id, 'salon_id' => $invoice->salon_id, 'method' => 'gateway', 'provider' => $gateway->name(),
             'provider_ref' => $checkout['reference'], 'checkout_url' => $checkout['redirect_url'],
             'amount' => $invoice->total_amount, 'currency' => $invoice->currency, 'status' => 'pending',
@@ -88,7 +88,7 @@ final class PlatformPayments
             if ($invoice->status !== PlatformInvoice::OPEN) {
                 throw new AppException(ErrorCode::InvoiceNotPayable);
             }
-            $payment = PlatformPayment::query()->create([
+            $payment = PlatformPayment::query()->forceCreate([
                 'invoice_id' => $invoice->id, 'salon_id' => $invoice->salon_id, 'method' => 'bank_transfer', 'amount' => $invoice->total_amount,
                 'currency' => $invoice->currency, 'status' => 'succeeded', 'note' => $note, 'recorded_by' => $admin->getKey(), 'succeeded_at' => now(),
             ]);
