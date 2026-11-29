@@ -24,6 +24,8 @@
 	<true/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera scans your salon’s QR code.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Smart Barber</string>
 	<key>CFBundleExecutable</key>

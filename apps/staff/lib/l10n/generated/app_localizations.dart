@@ -1273,6 +1273,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New bookings for you and time-off decisions will appear here.'**
   String get notificationsEmptyBody;
+
+  /// No description provided for @stockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock check'**
+  String get stockTitle;
+
+  /// No description provided for @stockCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode or SKU'**
+  String get stockCode;
+
+  /// No description provided for @stockCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or type a code'**
+  String get stockCodeHint;
+
+  /// No description provided for @stockScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get stockScan;
+
+  /// No description provided for @stockFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get stockFind;
+
+  /// No description provided for @stockEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a product'**
+  String get stockEmptyTitle;
+
+  /// No description provided for @stockEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See its price and how many are at your branch.'**
+  String get stockEmptyBody;
+
+  /// No description provided for @stockPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get stockPrice;
+
+  /// No description provided for @stockOnHand.
+  ///
+  /// In en, this message translates to:
+  /// **'At this branch'**
+  String get stockOnHand;
+
+  /// No description provided for @stockProfessional.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional use'**
+  String get stockProfessional;
+
+  /// No description provided for @stockUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Used in a service'**
+  String get stockUse;
+
+  /// No description provided for @stockUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many {name} did you use?'**
+  String stockUseTitle(String name);
+
+  /// No description provided for @stockUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded. Stock updated.'**
+  String get stockUsed;
+
+  /// No description provided for @stockLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get stockLess;
+
+  /// No description provided for @stockMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get stockMore;
+
+  /// No description provided for @stockRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get stockRecord;
+
+  /// No description provided for @cameraPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get cameraPermissionTitle;
+
+  /// No description provided for @cameraPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access in Settings, or type the code instead.'**
+  String get cameraPermissionBody;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera isn’t available'**
+  String get cameraUnavailable;
+
+  /// No description provided for @commissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My commissions'**
+  String get commissionsTitle;
+
+  /// No description provided for @commissionsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month so far'**
+  String get commissionsThisMonth;
+
+  /// No description provided for @commissionsThisMonthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet on a statement. Refunds lower it.'**
+  String get commissionsThisMonthHint;
+
+  /// No description provided for @commissionsServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get commissionsServices;
+
+  /// No description provided for @commissionsProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get commissionsProducts;
+
+  /// No description provided for @commissionsTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get commissionsTips;
+
+  /// No description provided for @commissionsStatements.
+  ///
+  /// In en, this message translates to:
+  /// **'Statements'**
+  String get commissionsStatements;
+
+  /// No description provided for @commissionsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No statements yet'**
+  String get commissionsEmptyTitle;
+
+  /// No description provided for @commissionsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your statements appear here when the salon prepares them.'**
+  String get commissionsEmptyBody;
+
+  /// No description provided for @commissionsApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get commissionsApproved;
+
+  /// No description provided for @commissionsDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft — may still change'**
+  String get commissionsDraft;
+
+  /// No description provided for @commissionsStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get commissionsStatement;
+
+  /// No description provided for @commissionsDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions'**
+  String get commissionsDeductions;
+
+  /// No description provided for @commissionsMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'−{amount}'**
+  String commissionsMinus(String amount);
+
+  /// No description provided for @commissionsNoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing earned in this period.'**
+  String get commissionsNoLines;
+
+  /// No description provided for @commissionsRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'refund'**
+  String get commissionsRefund;
+
+  /// No description provided for @commissionsLockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved and locked. Refunds after approval appear in your next statement.'**
+  String get commissionsLockedNote;
 }
 
 class _AppLocalizationsDelegate

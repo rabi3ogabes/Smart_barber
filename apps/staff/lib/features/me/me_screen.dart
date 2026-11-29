@@ -89,6 +89,24 @@ class MeScreen extends ConsumerWidget {
                         trailing: const SbDirectionalIcon(Icons.chevron_right_rounded),
                         onTap: () => const TimeOffRoute().go(context),
                       ),
+                      if (me.features.contains('commission') && me.can('commission.view')) ...[
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.payments_outlined),
+                          title: Text(l.commissionsTitle),
+                          trailing: const SbDirectionalIcon(Icons.chevron_right_rounded),
+                          onTap: () => const MyCommissionsRoute().go(context),
+                        ),
+                      ],
+                      if (me.features.contains('inventory') && (me.can('inventory.view') || me.can('pos.access'))) ...[
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.qr_code_scanner_rounded),
+                          title: Text(l.stockTitle),
+                          trailing: const SbDirectionalIcon(Icons.chevron_right_rounded),
+                          onTap: () => const StockCheckRoute().go(context),
+                        ),
+                      ],
                     ],
                   ),
                 ),

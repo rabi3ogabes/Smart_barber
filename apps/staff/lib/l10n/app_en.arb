@@ -390,5 +390,55 @@
   "notificationsTitle": "Notifications",
   "notificationsReadAll": "Mark all read",
   "notificationsEmptyTitle": "No notifications",
-  "notificationsEmptyBody": "New bookings for you and time-off decisions will appear here."
+  "notificationsEmptyBody": "New bookings for you and time-off decisions will appear here.",
+  "stockTitle": "Stock check",
+  "stockCode": "Barcode or SKU",
+  "stockCodeHint": "Scan or type a code",
+  "stockScan": "Scan barcode",
+  "stockFind": "Look up",
+  "stockEmptyTitle": "Scan a product",
+  "stockEmptyBody": "See its price and how many are at your branch.",
+  "stockPrice": "Price",
+  "stockOnHand": "At this branch",
+  "stockProfessional": "Professional use",
+  "stockUse": "Used in a service",
+  "stockUseTitle": "How many {name} did you use?",
+  "@stockUseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stockUsed": "Recorded. Stock updated.",
+  "stockLess": "Fewer",
+  "stockMore": "More",
+  "stockRecord": "Record",
+  "cameraPermissionTitle": "Camera access is off",
+  "cameraPermissionBody": "Allow camera access in Settings, or type the code instead.",
+  "cameraUnavailable": "The camera isn’t available",
+  "commissionsTitle": "My commissions",
+  "commissionsThisMonth": "This month so far",
+  "commissionsThisMonthHint": "Not yet on a statement. Refunds lower it.",
+  "commissionsServices": "Services",
+  "commissionsProducts": "Products",
+  "commissionsTips": "Tips",
+  "commissionsStatements": "Statements",
+  "commissionsEmptyTitle": "No statements yet",
+  "commissionsEmptyBody": "Your statements appear here when the salon prepares them.",
+  "commissionsApproved": "Approved",
+  "commissionsDraft": "Draft — may still change",
+  "commissionsStatement": "Statement",
+  "commissionsDeductions": "Deductions",
+  "commissionsMinus": "−{amount}",
+  "@commissionsMinus": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "commissionsNoLines": "Nothing earned in this period.",
+  "commissionsRefund": "refund",
+  "commissionsLockedNote": "Approved and locked. Refunds after approval appear in your next statement."
 }

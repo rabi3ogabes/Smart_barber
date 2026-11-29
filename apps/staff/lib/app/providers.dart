@@ -68,3 +68,6 @@ DateTime Function() clock(Ref ref) => DateTime.now;
 
 @Riverpod(keepAlive: true)
 NotificationRepository notificationRepository(Ref ref) => NotificationRepository.staff(ref.watch(apiDioProvider));
+
+@Riverpod(keepAlive: true)
+StaffInventoryRepository staffInventoryRepository(Ref ref) => StaffInventoryRepository(ref.watch(apiDioProvider));

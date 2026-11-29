@@ -201,6 +201,23 @@ RouteBase get $staffShellRoute => StatefulShellRouteData.$route(
               hasOverriddenOnExit: false,
               factory: $TimeOffRoute._fromState,
             ),
+            GoRouteData.$route(
+              path: 'stock',
+              hasOverriddenOnExit: false,
+              factory: $StockCheckRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'commissions',
+              hasOverriddenOnExit: false,
+              factory: $MyCommissionsRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: ':id',
+                  hasOverriddenOnExit: false,
+                  factory: $CommissionStatementRoute._fromState,
+                ),
+              ],
+            ),
           ],
         ),
       ],
@@ -457,6 +474,72 @@ mixin $TimeOffRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/me/time-off');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $StockCheckRoute on GoRouteData {
+  static StockCheckRoute _fromState(GoRouterState state) =>
+      const StockCheckRoute();
+
+  @override
+  String get location => GoRouteData.$location('/me/stock');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $MyCommissionsRoute on GoRouteData {
+  static MyCommissionsRoute _fromState(GoRouterState state) =>
+      const MyCommissionsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/me/commissions');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CommissionStatementRoute on GoRouteData {
+  static CommissionStatementRoute _fromState(GoRouterState state) =>
+      CommissionStatementRoute(id: state.pathParameters['id']!);
+
+  CommissionStatementRoute get _self => this as CommissionStatementRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/me/commissions/${Uri.encodeComponent(_self.id)}');
 
   @override
   void go(BuildContext context) => context.go(location);

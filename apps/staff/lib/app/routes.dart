@@ -5,6 +5,7 @@ import 'package:smartbarber_staff/features/auth/salon_picker_screen.dart';
 import 'package:smartbarber_staff/features/auth/two_factor_screen.dart';
 import 'package:smartbarber_staff/features/booking/booking_screen.dart';
 import 'package:smartbarber_staff/features/booking/sale_screen.dart';
+import 'package:smartbarber_staff/features/commissions/my_commissions_screen.dart';
 import 'package:smartbarber_staff/features/customers/customer_card_screen.dart';
 import 'package:smartbarber_staff/features/customers/customers_screen.dart';
 import 'package:smartbarber_staff/features/me/me_screen.dart';
@@ -14,6 +15,7 @@ import 'package:smartbarber_staff/features/schedule/schedule_screen.dart';
 import 'package:smartbarber_staff/features/shell/placeholder_tabs.dart';
 import 'package:smartbarber_staff/features/shell/staff_shell.dart';
 import 'package:smartbarber_staff/features/splash/splash_screen.dart';
+import 'package:smartbarber_staff/features/stock/stock_check_screen.dart';
 import 'package:smartbarber_staff/features/today/today_screen.dart';
 
 part 'routes.g.dart';
@@ -74,7 +76,15 @@ class SalonPickerRoute extends GoRouteData with $SalonPickerRoute {
     TypedStatefulShellBranch<PosBranch>(routes: [TypedGoRoute<PosRoute>(path: '/pos')]),
     TypedStatefulShellBranch<MeBranch>(
       routes: [
-        TypedGoRoute<MeRoute>(path: '/me', routes: [TypedGoRoute<ScheduleRoute>(path: 'schedule'), TypedGoRoute<TimeOffRoute>(path: 'time-off')]),
+        TypedGoRoute<MeRoute>(
+          path: '/me',
+          routes: [
+            TypedGoRoute<ScheduleRoute>(path: 'schedule'),
+            TypedGoRoute<TimeOffRoute>(path: 'time-off'),
+            TypedGoRoute<StockCheckRoute>(path: 'stock'),
+            TypedGoRoute<MyCommissionsRoute>(path: 'commissions', routes: [TypedGoRoute<CommissionStatementRoute>(path: ':id')]),
+          ],
+        ),
       ],
     ),
   ],
@@ -201,4 +211,29 @@ class NotificationsRoute extends GoRouteData with $NotificationsRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const NotificationsScreen();
+}
+
+/// Scan or type a barcode: product, price and stock at my branch.
+class StockCheckRoute extends GoRouteData with $StockCheckRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const StockCheckScreen();
+}
+
+/// My commissions: this month so far and my statements.
+class MyCommissionsRoute extends GoRouteData with $MyCommissionsRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const MyCommissionsScreen();
+}
+
+class CommissionStatementRoute extends GoRouteData with $CommissionStatementRoute {
+  const new({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => CommissionStatementScreen(id: id);
 }

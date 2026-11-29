@@ -675,4 +675,119 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationsEmptyBody =>
       'ستظهر هنا الحجوزات الجديدة لك وقرارات الإجازات.';
+
+  @override
+  String get stockTitle => 'فحص المخزون';
+
+  @override
+  String get stockCode => 'الباركود أو الرمز';
+
+  @override
+  String get stockCodeHint => 'امسح أو اكتب الرمز';
+
+  @override
+  String get stockScan => 'مسح الباركود';
+
+  @override
+  String get stockFind => 'بحث';
+
+  @override
+  String get stockEmptyTitle => 'امسح منتجاً';
+
+  @override
+  String get stockEmptyBody => 'اعرف سعره وكم يتوفر منه في فرعك.';
+
+  @override
+  String get stockPrice => 'السعر';
+
+  @override
+  String get stockOnHand => 'في هذا الفرع';
+
+  @override
+  String get stockProfessional => 'استخدام مهني';
+
+  @override
+  String get stockUse => 'استُخدم في خدمة';
+
+  @override
+  String stockUseTitle(String name) {
+    return 'كم استخدمت من $name؟';
+  }
+
+  @override
+  String get stockUsed => 'سُجّل وحُدّث المخزون.';
+
+  @override
+  String get stockLess => 'أقل';
+
+  @override
+  String get stockMore => 'أكثر';
+
+  @override
+  String get stockRecord => 'تسجيل';
+
+  @override
+  String get cameraPermissionTitle => 'الوصول إلى الكاميرا مغلق';
+
+  @override
+  String get cameraPermissionBody =>
+      'اسمح بالوصول إلى الكاميرا من الإعدادات، أو اكتب الرمز.';
+
+  @override
+  String get cameraUnavailable => 'الكاميرا غير متاحة';
+
+  @override
+  String get commissionsTitle => 'عمولاتي';
+
+  @override
+  String get commissionsThisMonth => 'هذا الشهر حتى الآن';
+
+  @override
+  String get commissionsThisMonthHint =>
+      'لم تدخل في كشف بعد. المستردات تخفضها.';
+
+  @override
+  String get commissionsServices => 'الخدمات';
+
+  @override
+  String get commissionsProducts => 'المنتجات';
+
+  @override
+  String get commissionsTips => 'الإكراميات';
+
+  @override
+  String get commissionsStatements => 'الكشوف';
+
+  @override
+  String get commissionsEmptyTitle => 'لا توجد كشوف بعد';
+
+  @override
+  String get commissionsEmptyBody => 'تظهر كشوفك هنا عندما يعدّها الصالون.';
+
+  @override
+  String get commissionsApproved => 'معتمد';
+
+  @override
+  String get commissionsDraft => 'مسودة — قد تتغير';
+
+  @override
+  String get commissionsStatement => 'الكشف';
+
+  @override
+  String get commissionsDeductions => 'الخصومات';
+
+  @override
+  String commissionsMinus(String amount) {
+    return '−$amount';
+  }
+
+  @override
+  String get commissionsNoLines => 'لا عمولات في هذه الفترة.';
+
+  @override
+  String get commissionsRefund => 'استرداد';
+
+  @override
+  String get commissionsLockedNote =>
+      'معتمد ومقفل. المستردات بعد الاعتماد تظهر في كشفك التالي.';
 }

@@ -674,4 +674,120 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsEmptyBody =>
       'New bookings for you and time-off decisions will appear here.';
+
+  @override
+  String get stockTitle => 'Stock check';
+
+  @override
+  String get stockCode => 'Barcode or SKU';
+
+  @override
+  String get stockCodeHint => 'Scan or type a code';
+
+  @override
+  String get stockScan => 'Scan barcode';
+
+  @override
+  String get stockFind => 'Look up';
+
+  @override
+  String get stockEmptyTitle => 'Scan a product';
+
+  @override
+  String get stockEmptyBody => 'See its price and how many are at your branch.';
+
+  @override
+  String get stockPrice => 'Price';
+
+  @override
+  String get stockOnHand => 'At this branch';
+
+  @override
+  String get stockProfessional => 'Professional use';
+
+  @override
+  String get stockUse => 'Used in a service';
+
+  @override
+  String stockUseTitle(String name) {
+    return 'How many $name did you use?';
+  }
+
+  @override
+  String get stockUsed => 'Recorded. Stock updated.';
+
+  @override
+  String get stockLess => 'Fewer';
+
+  @override
+  String get stockMore => 'More';
+
+  @override
+  String get stockRecord => 'Record';
+
+  @override
+  String get cameraPermissionTitle => 'Camera access is off';
+
+  @override
+  String get cameraPermissionBody =>
+      'Allow camera access in Settings, or type the code instead.';
+
+  @override
+  String get cameraUnavailable => 'The camera isn’t available';
+
+  @override
+  String get commissionsTitle => 'My commissions';
+
+  @override
+  String get commissionsThisMonth => 'This month so far';
+
+  @override
+  String get commissionsThisMonthHint =>
+      'Not yet on a statement. Refunds lower it.';
+
+  @override
+  String get commissionsServices => 'Services';
+
+  @override
+  String get commissionsProducts => 'Products';
+
+  @override
+  String get commissionsTips => 'Tips';
+
+  @override
+  String get commissionsStatements => 'Statements';
+
+  @override
+  String get commissionsEmptyTitle => 'No statements yet';
+
+  @override
+  String get commissionsEmptyBody =>
+      'Your statements appear here when the salon prepares them.';
+
+  @override
+  String get commissionsApproved => 'Approved';
+
+  @override
+  String get commissionsDraft => 'Draft — may still change';
+
+  @override
+  String get commissionsStatement => 'Statement';
+
+  @override
+  String get commissionsDeductions => 'Deductions';
+
+  @override
+  String commissionsMinus(String amount) {
+    return '−$amount';
+  }
+
+  @override
+  String get commissionsNoLines => 'Nothing earned in this period.';
+
+  @override
+  String get commissionsRefund => 'refund';
+
+  @override
+  String get commissionsLockedNote =>
+      'Approved and locked. Refunds after approval appear in your next statement.';
 }

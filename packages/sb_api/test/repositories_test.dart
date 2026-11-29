@@ -153,4 +153,47 @@ void main() {
       expect(adapter.requests.single.queryParameters, isEmpty);
     });
   });
+
+  group('StaffInventoryRepository', () {
+    Map<String, Object?> m(int a) => {'amount': a, 'currency': 'QAR', 'formatted': 'QAR ${(a / 100).toStringAsFixed(2)}'};
+
+    test('looks up a barcode at a branch and sends an idempotency key when recording use', () async {
+      final adapter = _Adapter((o) => switch (o.path) {
+        '/staff/products/lookup' => _json(200, {
+          'success': true, 'message': '', 'meta': <String, Object?>{},
+          'data': {'id': 'P1', 'name': {'ar': 'شمع', 'en': 'Wax'}, 'sku': 'WAX-1', 'barcode': '628', 'usage': 'both', 'price': m(4500), 'on_hand': -1},
+        }),
+        _ => _json(201, {'success': true, 'message': '', 'data': <String, Object?>{}, 'meta': <String, Object?>{}}),
+      });
+      final repo = StaffInventoryRepository(_dio(adapter));
+      final p = (await repo.lookup('628', branch: 'B1')).valueOrNull!;
+      expect(p.onHand, -1);
+      expect(p.professional, isTrue);
+      expect(adapter.requests.single.queryParameters, {'code': '628', 'branch': 'B1'});
+
+      await repo.useInService(branch: 'B1', product: 'P1', quantity: 2, idempotencyKey: 'k-1');
+      expect(adapter.requests.last.extra[Idempotency.extraKey], 'k-1'); // the app's client turns this into the Idempotency-Key header
+    });
+
+    test('reads my commissions and a statement with its lines', () async {
+      final statement = {
+        'id': 'S1', 'status': 'approved', 'locked': true, 'period': {'from': '2026-11-01', 'to': '2026-11-30'},
+        'services': m(1200), 'products': m(0), 'tips': m(0), 'deductions': m(0), 'total': m(1200), 'approved_at': '2026-11-30T10:00:00Z',
+        'lines': [
+          {'kind': 'service', 'type': 'reverse', 'quantity': -1, 'item': {'en': 'Haircut'}, 'base': m(-6000), 'commission': m(-1200), 'at': '2026-11-29T10:00:00Z'},
+        ],
+        'deduction_items': <Object?>[],
+      };
+      final adapter = _Adapter((o) => _json(200, {
+        'success': true, 'message': '', 'meta': <String, Object?>{},
+        'data': o.path.endsWith('/S1') ? statement : {
+          'this_month': {'from': '2026-11-01', 'to': '2026-11-30', 'services': m(0), 'products': m(0), 'tips': m(0), 'total': m(0)},
+          'statements': [statement],
+        },
+      }));
+      final repo = StaffInventoryRepository(_dio(adapter));
+      expect((await repo.myCommissions()).valueOrNull!.statements.single.locked, isTrue);
+      expect((await repo.statement('S1')).valueOrNull!.lines.single.commission.amount, -1200);
+    });
+  });
 }

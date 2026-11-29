@@ -630,3 +630,51 @@ final class NotificationRepositoryProvider
 
 String _$notificationRepositoryHash() =>
     r'6f7cca4dd2249e5d38def05eca99e864387b472a';
+
+@ProviderFor(staffInventoryRepository)
+final staffInventoryRepositoryProvider = StaffInventoryRepositoryProvider._();
+
+final class StaffInventoryRepositoryProvider
+    extends
+        $FunctionalProvider<
+          StaffInventoryRepository,
+          StaffInventoryRepository,
+          StaffInventoryRepository
+        >
+    with $Provider<StaffInventoryRepository> {
+  StaffInventoryRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'staffInventoryRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$staffInventoryRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<StaffInventoryRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  StaffInventoryRepository create(Ref ref) {
+    return staffInventoryRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(StaffInventoryRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<StaffInventoryRepository>(value),
+    );
+  }
+}
+
+String _$staffInventoryRepositoryHash() =>
+    r'23e5ddc754ce6889cae49acce3310078d2a0a5c5';
