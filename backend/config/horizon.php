@@ -28,7 +28,7 @@ return [
     |
     */
 
-    'domain' => env('HORIZON_DOMAIN'),
+    'domain' => env('HORIZON_DOMAIN', env('APP_ADMIN_SUBDOMAIN', 'admin').'.'.env('APP_DOMAIN', 'smartbarber.test')), // console host only (Phase 15)
 
     /*
     |--------------------------------------------------------------------------

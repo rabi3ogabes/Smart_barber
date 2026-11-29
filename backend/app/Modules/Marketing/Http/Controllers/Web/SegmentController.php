@@ -70,7 +70,8 @@ final class SegmentController
     public function destroy(Request $request, string $segment): JsonResponse
     {
         $this->manager($request);
-        Segment::query()->where('public_id', $segment)->first()?->delete();
+        // Tenant-scoped lookup; an unknown (or another salon's) id is 404, never a silent success.
+        Segment::query()->where('public_id', $segment)->firstOrFail()->delete();
 
         return ApiResponse::success(null);
     }

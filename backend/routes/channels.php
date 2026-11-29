@@ -20,7 +20,7 @@ Broadcast::channel('salon.{salonId}.branch.{branchId}', function ($user, string 
     if (! $user instanceof User) {
         return false;
     }
-    $salon = Salon::query()->where('public_id', $salonId)->where('status', Salon::STATUS_ACTIVE)->first();
+    $salon = Salon::query()->where('public_id', $salonId)->where('status', '!=', Salon::STATUS_CLOSED)->first(); // suspended stays readable (ADR-019)
     $membership = $salon ? $user->membershipIn((int) $salon->id) : null;
     if ($salon === null || $membership === null || ! $membership->isActive()) {
         return false;

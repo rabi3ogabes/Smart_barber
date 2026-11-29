@@ -55,7 +55,9 @@ final class CloudApiWhatsAppProvider implements WhatsAppProvider
                     'components' => (array) ($t['components'] ?? []),
                 ];
             }
-            $url = $res->json('paging.next');
+            $next = $res->json('paging.next');
+            // Only ever send the access token back to the Graph API (Phase 15 audit, SEC-07).
+            $url = is_string($next) && parse_url($next, PHP_URL_SCHEME) === 'https' && parse_url($next, PHP_URL_HOST) === 'graph.facebook.com' ? $next : null;
             $query = [];
         }
 

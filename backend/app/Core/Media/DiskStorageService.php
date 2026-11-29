@@ -17,6 +17,9 @@ final class DiskStorageService implements StorageService
 {
     public function store(UploadedFile $file, string $collection, ?Model $owner = null, bool $containsPii = false): Media
     {
+        if ($containsPii) {
+            $file = ImageSanitizer::sanitize($file); // no EXIF/GPS on photos of people (Phase 15)
+        }
         if (Tenancy::id() !== null) {
             app(PlanLimits::class)->assertCanAdd((int) Tenancy::id(), PlanLimits::STORAGE, (int) $file->getSize()); // ADR-019 hard stop
         }

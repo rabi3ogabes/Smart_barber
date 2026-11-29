@@ -90,11 +90,17 @@ final class CoreServiceProvider extends ServiceProvider
 
     private function configureRateLimits(): void
     {
-        RateLimiter::for('api', fn (Request $request) => [
+        // Per user (or IP when signed out), plus a per-salon ceiling only when a salon is resolved:
+        // anonymous traffic must never share one global bucket (Phase 15 audit, REL-01).
+        RateLimiter::for('api', fn (Request $request) => array_values(array_filter([
             Limit::perMinute(120)->by('user:'.($request->user()?->getMorphClass() ?? 'guest').':'.($request->user()?->getAuthIdentifier() ?? $request->ip())),
-            Limit::perMinute(600)->by('salon:'.(Tenancy::id() ?? 'none')),
-        ]);
-        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(10)->by('login:'.$request->ip()));
+            Tenancy::id() !== null ? Limit::perMinute(600)->by('salon:'.Tenancy::id()) : null,
+        ])));
+        // Per IP and per account, so guessing one account's password from many IPs is slowed too (SEC-06).
+        RateLimiter::for('login', fn (Request $request) => array_values(array_filter([
+            Limit::perMinute(10)->by('login:'.$request->ip()),
+            is_string($request->input('email')) && $request->input('email') !== '' ? Limit::perMinute(5)->by('login-account:'.mb_strtolower(trim($request->input('email')))) : null,
+        ])));
         RateLimiter::for('otp', fn (Request $request) => Limit::perMinute(10)->by('otp:'.$request->ip()));
         RateLimiter::for('refresh', fn (Request $request) => Limit::perMinute(30)->by('refresh:'.$request->ip()));
         RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(600)->by('webhooks:'.$request->ip()));

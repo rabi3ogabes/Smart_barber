@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Gate;
+use App\Core\Identity\Models\PlatformAdmin;
 use Laravel\Horizon\Horizon;
 use Laravel\Horizon\HorizonApplicationServiceProvider;
 
@@ -23,14 +23,16 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
     /**
      * Register the Horizon gate.
      *
-     * This gate determines who can access Horizon in non-local environments.
+     * Who can open Horizon (replaces the default viewHorizon gate).
      */
-    protected function gate(): void
+    protected function authorization(): void
     {
-        Gate::define('viewHorizon', function ($user = null) {
-            return in_array(optional($user)->email, [
-                //
-            ]);
+        // Platform admins only, signed in on the console with 2FA (Phase 15 audit, SEC-08). Horizon is
+        // served on the admin host, so the platform session is the one sent with the request.
+        Horizon::auth(function ($request): bool {
+            $admin = $request->user('platform');
+
+            return app()->environment('local') || ($admin instanceof PlatformAdmin && $admin->hasTwoFactorEnabled());
         });
     }
 }

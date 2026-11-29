@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 | Module routes register themselves from their ServiceProviders under the same prefix.
 */
 
-Route::get('meta/app-config', AppConfigController::class)->name('api.meta.app-config');
+Route::get('meta/app-config', AppConfigController::class)->middleware('throttle:api')->name('api.meta.app-config');
 
 // Private-channel authorisation for the apps' live updates (bearer tokens, not the web session).
 // The channel rules in routes/channels.php decide; payloads carry ids only.

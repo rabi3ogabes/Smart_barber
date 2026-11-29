@@ -26,5 +26,5 @@ Route::prefix('staff')->name('api.staff.')->middleware(['auth:staff', 'tenant.to
 });
 
 // Meta calls these: GET to verify the subscription, POST with signed deliveries (ADR-016).
-Route::get('webhooks/whatsapp', [WhatsAppWebhookController::class, 'verify'])->name('webhooks.whatsapp.verify');
+Route::get('webhooks/whatsapp', [WhatsAppWebhookController::class, 'verify'])->middleware('throttle:60,1')->name('webhooks.whatsapp.verify');
 Route::post('webhooks/whatsapp', [WhatsAppWebhookController::class, 'receive'])->middleware('throttle:600,1')->name('webhooks.whatsapp');

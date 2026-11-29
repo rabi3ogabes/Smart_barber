@@ -26,6 +26,7 @@ final class PosSettingsController
         /** @var User $user */
         $user = $request->user();
         $salon = Tenancy::current() ?? abort(404);
+        $this->authorizeAny($user);
 
         return Inertia::render('Settings/Pos', [
             'methods' => PaymentMethods::for($salon)->map(fn (PaymentMethod $m) => ['code' => $m->code, 'name' => $m->getTranslations('name'), 'type' => $m->type->value, 'is_active' => $m->is_active])->values(),
@@ -44,6 +45,7 @@ final class PosSettingsController
         /** @var User $user */
         $user = $request->user();
         $salon = Tenancy::current() ?? abort(404);
+        $this->authorizeAny($user);
         $data = $request->validate([
             'methods' => ['sometimes', 'array'],
             'methods.*' => ['boolean'],
@@ -70,5 +72,11 @@ final class PosSettingsController
         }
 
         return back()->with('success', __('ui.settings.saved'));
+    }
+
+    /** Payment methods and POS settings are for whoever manages either (Phase 15 audit: was visible to every member). */
+    private function authorizeAny(User $user): void
+    {
+        abort_if(Access::scope($user, 'payment_method.manage') === null && Access::scope($user, 'salon.settings.view') === null, 403);
     }
 }

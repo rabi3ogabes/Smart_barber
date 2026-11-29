@@ -11,6 +11,7 @@ use App\Core\Http\Middleware\HandleInertiaRequests;
 use App\Core\Http\Middleware\Idempotency;
 use App\Core\Http\Middleware\ResolveSalonFromSubdomain;
 use App\Core\Http\Middleware\ResolveSalonFromToken;
+use App\Core\Http\Middleware\SecurityHeaders;
 use App\Core\Http\Middleware\SetLocale;
 use App\Core\Http\WebAppExceptionRenderer;
 use App\Core\Http\WebExceptionRenderer;
@@ -41,6 +42,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->web(append: [SetLocale::class, HandleInertiaRequests::class]);
+        $middleware->append(SecurityHeaders::class); // every response (Phase 15)
         $middleware->api(prepend: [SetLocale::class], append: [CountApiRequest::class]);
 
         // The tenant must be resolved before route model binding runs.
