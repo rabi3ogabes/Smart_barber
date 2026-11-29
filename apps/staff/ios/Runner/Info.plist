@@ -25,7 +25,7 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>The camera scans product barcodes to check stock.</string>
+	<string>The camera scans product barcodes to check stock and takes haircut photos when the customer has agreed.</string>
 	<key>CFBundleDisplayName</key>
 	<string>SB Staff</string>
 	<key>CFBundleExecutable</key>

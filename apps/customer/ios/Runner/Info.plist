@@ -25,7 +25,9 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>The camera scans your salon’s QR code.</string>
+	<string>The camera scans your salon’s QR code and takes the photo you try styles on in AI Hair Studio.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a photo for your profile or to try styles on in AI Hair Studio.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Smart Barber</string>
 	<key>CFBundleExecutable</key>
