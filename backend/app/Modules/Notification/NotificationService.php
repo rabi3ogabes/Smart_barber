@@ -41,7 +41,8 @@ final class NotificationService implements NotificationChannel
 
             return [];
         }
-        $salon = Tenancy::current() ?? (isset($notifiable->salon_id) ? Salon::query()->find($notifiable->salon_id) : null);
+        $salon = $notifiable instanceof Salon ? $notifiable
+            : (Tenancy::current() ?? (isset($notifiable->salon_id) ? Salon::query()->find($notifiable->salon_id) : null));
         if ($salon === null) {
             return [];
         }
@@ -97,6 +98,10 @@ final class NotificationService implements NotificationChannel
                     return Access::scope($u, 'schedule.update') !== null && Access::allowsInAnyBranch($u, 'schedule.update', $branches);
                 }))
                 ->map(fn (User $u) => Recipient::resolve($u))->filter()->values()->all();
+        }
+        // Account events (billing, support access) go to whoever manages the salon's billing: the owners.
+        if ($notifiable instanceof Salon) {
+            return $this->holders($salon, ['billing.manage'], [], null);
         }
         if ($event === 'inventory.low_stock' && $notifiable instanceof BranchStock) {
             return $this->holders($salon, ['inventory.manage', 'inventory.adjust'], [$notifiable->branch_id], null);

@@ -3,6 +3,7 @@
 namespace App\Modules\Notification\Jobs;
 
 use App\Core\Tenancy\Models\Salon;
+use App\Core\Tenancy\Tenancy;
 use App\Modules\Notification\Models\NotificationLog;
 use App\Modules\Notification\Models\NotificationTemplate;
 use App\Modules\Notification\Senders\ChannelSender;
@@ -44,10 +45,22 @@ final class SendNotification implements ShouldQueue
 
     public function handle(): void
     {
-        $log = NotificationLog::query()->find($this->logId);
+        // The log row knows its salon. A job pushed after a commit outside any tenant (billing runs,
+        // console commands) carries no salon in its payload, so it is taken from the row.
+        $log = Tenancy::bypass(fn () => NotificationLog::query()->find($this->logId));
         if ($log === null || $log->status !== NotificationLog::QUEUED) {
             return;
         }
+        if (Tenancy::id() !== $log->salon_id) {
+            Tenancy::runAs(Salon::query()->findOrFail($log->salon_id), fn () => $this->deliver($log));
+
+            return;
+        }
+        $this->deliver($log);
+    }
+
+    private function deliver(NotificationLog $log): void
+    {
         $class = Relation::getMorphedModel($log->notifiable_type);
         $notifiable = $class === null ? null : $class::query()->find($log->notifiable_id);
         $to = $notifiable === null ? null : Recipient::resolve($notifiable);

@@ -94,4 +94,20 @@ return [
             'body' => '{{product_name}} is down to {{on_hand}} at {{branch_name}} (alert at {{threshold}}).',
         ],
     ],
+    'billing' => [
+        'invoice_issued' => ['title' => 'New invoice {{number}}', 'body' => 'Your Smart Barber invoice {{number}} for {{amount}} is due on {{due_date}}.'],
+        'payment_received' => ['title' => 'Payment received', 'body' => 'Thank you — we received {{amount}} for invoice {{number}}.'],
+        'payment_failed' => ['title' => 'Payment didn’t go through', 'body' => 'The payment for invoice {{number}} failed. Please try again from Settings → Billing.'],
+        'payment_overdue' => ['title' => 'Invoice {{number}} is overdue', 'body' => 'Invoice {{number}} for {{amount}} is {{days}} days overdue. Please pay it to keep your salon running.'],
+        'grace_started' => ['title' => 'Your account is in its grace period', 'body' => 'Invoice {{number}} is still unpaid. Your dashboard becomes read-only on {{date}} unless it is paid.'],
+        'suspended' => ['title' => 'Your subscription is suspended', 'body' => 'Invoice {{number}} wasn’t paid. Your dashboard is read-only and customers can’t make new bookings until it is paid.'],
+        'reactivated' => ['title' => 'Your subscription is active again', 'body' => 'Thank you. Everything is back on.'],
+        'cancelled' => ['title' => 'Your subscription has ended', 'body' => 'Your Smart Barber subscription ended. Choose a plan in Settings → Billing to continue.'],
+        'trial_ending' => ['title' => 'Your trial ends soon', 'body' => 'Your free trial ends on {{date}}. Your first invoice is issued then.'],
+        'usage_warning' => ['title' => '{{meter}}: {{percent}}% used', 'body' => 'You have used {{percent}}% of this month’s {{meter}} allowance.'],
+        'limit_reached' => ['title' => '{{meter}}: limit reached', 'body' => 'You have reached your plan’s {{meter}} limit. Upgrade or add an add-on to continue. Bookings are never blocked.'],
+    ],
+    'security' => [
+        'support_access' => ['title' => 'Smart Barber support signed in', 'body' => '{{admin}} from Smart Barber support signed in to your dashboard as {{user}}. Reason: {{reason}}'],
+    ],
 ];

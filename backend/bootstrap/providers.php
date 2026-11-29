@@ -4,6 +4,7 @@ use App\Core\CoreServiceProvider;
 use App\Modules\AiStudio\AiStudioServiceProvider;
 use App\Modules\Analytics\AnalyticsServiceProvider;
 use App\Modules\Assistant\AssistantServiceProvider;
+use App\Modules\Billing\BillingServiceProvider;
 use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
 use App\Modules\Commission\CommissionServiceProvider;
@@ -43,5 +44,6 @@ return [
     MarketingServiceProvider::class,
     AnalyticsServiceProvider::class,
     AssistantServiceProvider::class,
+    BillingServiceProvider::class,
     HorizonServiceProvider::class,
 ];

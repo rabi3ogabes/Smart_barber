@@ -126,6 +126,16 @@ enum ErrorCode: string
     case CommissionRuleInvalid = 'COMMISSION_RULE_INVALID';
     case CommissionStatementLocked = 'COMMISSION_STATEMENT_LOCKED';
     case CommissionPeriodInvalid = 'COMMISSION_PERIOD_INVALID';
+    case BillingNoSubscription = 'BILLING_NO_SUBSCRIPTION';
+    case BillingSubscriptionExists = 'BILLING_SUBSCRIPTION_EXISTS';
+    case BillingPlanInvalid = 'BILLING_PLAN_INVALID';
+    case BillingPlanLimitExceeded = 'BILLING_PLAN_LIMIT_EXCEEDED';
+    case BillingInvalidTransition = 'BILLING_INVALID_TRANSITION';
+    case CouponInvalid = 'COUPON_INVALID';
+    case InvoiceNotPayable = 'INVOICE_NOT_PAYABLE';
+    case PlanLimitReached = 'PLAN_LIMIT_REACHED';
+    case SalonReadOnly = 'SALON_READ_ONLY';
+    case ImpersonationInvalid = 'IMPERSONATION_INVALID';
 
     public function status(): int
     {
@@ -171,6 +181,12 @@ enum ErrorCode: string
             self::StockInsufficient, self::InventoryInvalidTransition, self::StocktakeOpen, self::CommissionStatementLocked => 409,
             self::ProductNotFound => 404,
             self::CommissionRuleInvalid, self::CommissionPeriodInvalid => 422,
+            self::BillingNoSubscription => 404,
+            self::BillingSubscriptionExists, self::BillingPlanLimitExceeded, self::BillingInvalidTransition, self::InvoiceNotPayable => 409,
+            self::BillingPlanInvalid, self::CouponInvalid => 422,
+            self::PlanLimitReached => 403,
+            self::SalonReadOnly => 423,
+            self::ImpersonationInvalid => 410,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,

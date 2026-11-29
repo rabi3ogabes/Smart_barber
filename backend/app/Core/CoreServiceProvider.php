@@ -6,6 +6,7 @@ use App\Core\Contracts\AiTextProvider;
 use App\Core\Contracts\NotificationChannel;
 use App\Core\Contracts\OtpProvider;
 use App\Core\Contracts\PaymentGateway;
+use App\Core\Contracts\PlanLimits;
 use App\Core\Contracts\PushProvider;
 use App\Core\Contracts\SmsProvider;
 use App\Core\Contracts\StorageService;
@@ -25,6 +26,7 @@ use App\Core\Providers\Fakes\LogNotificationChannel;
 use App\Core\Providers\Fakes\LogOtpProvider;
 use App\Core\Providers\Fakes\LogPushProvider;
 use App\Core\Providers\Fakes\LogSmsProvider;
+use App\Core\Providers\UnlimitedPlanLimits;
 use App\Core\Tenancy\CurrentSalon;
 use App\Core\Tenancy\Models\Branch;
 use App\Core\Tenancy\Models\Salon;
@@ -59,6 +61,7 @@ final class CoreServiceProvider extends ServiceProvider
         $this->app->singleton(WhatsAppProvider::class, FakeWhatsAppProvider::class);
         $this->app->singleton(AiTextProvider::class, FakeAiTextProvider::class);
         $this->app->singleton(UsageMeter::class, DatabaseUsageMeter::class);
+        $this->app->singletonIf(PlanLimits::class, UnlimitedPlanLimits::class);
         $this->app->singleton(StorageService::class, DiskStorageService::class);
     }
 

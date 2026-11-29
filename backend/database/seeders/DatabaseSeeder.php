@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         app(SyncRolesAndPermissions::class)();
+        $this->call(BillingCatalogSeeder::class); // placeholder prices, edited in the Super Admin console
 
         if (app()->isProduction()) {
             return;

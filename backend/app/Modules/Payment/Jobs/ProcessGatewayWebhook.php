@@ -5,6 +5,7 @@ namespace App\Modules\Payment\Jobs;
 use App\Core\Tenancy\Models\Salon;
 use App\Core\Tenancy\Tenancy;
 use App\Modules\Payment\Actions\SettlePayment;
+use App\Modules\Payment\Events\GatewayWebhookUnmatched;
 use App\Modules\Payment\Models\GatewayWebhookEvent;
 use App\Modules\Payment\Models\Payment;
 use App\Modules\Payment\Support\Gateways;
@@ -13,6 +14,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Throwable;
 
 /**
@@ -50,7 +52,8 @@ final class ProcessGatewayWebhook implements ShouldQueue
             $webhook = $gateway->parseWebhook((string) json_encode($event->payload));
             $payment = Tenancy::bypass(fn () => Payment::query()->where('provider', $event->provider)->where('provider_ref', $webhook->reference)->first());
             if ($payment === null) {
-                $event->forceFill(['processed_at' => now(), 'error' => 'unknown reference'])->save();
+                $claimed = in_array(true, Event::dispatch(new GatewayWebhookUnmatched($event->provider, $webhook)), true);
+                $event->forceFill(['processed_at' => now(), 'error' => $claimed ? null : 'unknown reference'])->save();
 
                 return;
             }

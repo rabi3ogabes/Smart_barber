@@ -37,6 +37,18 @@ final class NotificationCatalog
         'staff.time_off_requested' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'push', 'email'], 'link' => '/time-off'],
         'staff.time_off_decided' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'push'], 'link' => '/me/schedule'],
         'inventory.low_stock' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/inventory'],
+        'billing.invoice_issued' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.payment_received' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.payment_failed' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.payment_overdue' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.grace_started' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.suspended' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.reactivated' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.cancelled' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.trial_ending' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.usage_warning' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'billing.limit_reached' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/billing'],
+        'security.support_access' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'email'], 'link' => '/settings/support-access'],
     ];
 
     /** @return array{audience: string, category: string, channels: list<string>, marketing?: bool, link?: string}|null */

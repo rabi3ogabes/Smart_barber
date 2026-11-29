@@ -7,6 +7,8 @@ use App\Core\Tenancy\Tenancy;
 use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
 use App\Modules\Analytics\Actions\AggregateRange;
 use App\Modules\Analytics\Support\DateRange;
+use App\Modules\Billing\Actions\CheckUsage;
+use App\Modules\Billing\Actions\RunBilling;
 use App\Modules\Loyalty\Actions\ExpireLoyalty;
 use App\Modules\Marketing\Actions\DispatchCampaigns;
 use App\Modules\Marketing\Actions\RunAutomationRules;
@@ -137,6 +139,17 @@ Artisan::command('analytics:aggregate {--from= : first local date (Y-m-d)} {--to
     }
 })->purpose('Rebuild the daily analytics aggregates (default: yesterday and today)');
 
+Artisan::command('billing:run', function (): void {
+    $r = app(RunBilling::class)();
+    $this->info("{$r['rolled']} periods rolled, {$r['trial_reminders']} trial reminders, {$r['reminders']} overdue reminders, {$r['grace']} into grace, {$r['suspended']} suspended.");
+})->purpose('Renew subscriptions, end trials and cancellations, and run dunning on overdue platform invoices');
+
+Artisan::command('billing:usage-check', function (): void {
+    $this->info(app(CheckUsage::class)().' usage alerts sent.');
+})->purpose('Warn salon owners at 80% and 100% of their plan limits (once per meter and month)');
+
+Schedule::command('billing:run')->dailyAt('03:10')->onOneServer()->withoutOverlapping();
+Schedule::command('billing:usage-check')->hourlyAt(25)->onOneServer();
 Schedule::command('analytics:aggregate')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
 Schedule::command('idempotency:prune')->hourly()->onOneServer();
 Schedule::command('auth:prune-tokens')->daily()->onOneServer();
