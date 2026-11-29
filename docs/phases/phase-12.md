@@ -140,7 +140,7 @@ States:
 | `phpstan analyse` (Larastan level 6) | **0 errors** |
 | `php artisan test` | BACKEND_RESULT |
 | `npm run lint` (ESLint, RTL, i18n) / `vue-tsc --noEmit` / `npm run build` | passed (110 files, 1,487 keys) / 0 errors / passed |
-| `tool/flutter_check.sh --build` | FLUTTER_RESULT |
+| `tool/flutter_check.sh --build` | `flutter analyze --fatal-infos` **0 issues** on all 5 members; **160 Flutter tests passing** (no app changes this phase); **both APKs build** |
 
 **The tests the prompt asked for:**
 - **Aggregate correctness against raw data.** A day with three appointments (completed, no-show, cancelled), two sales (one with a product and a tip), one refund, loyalty points and two memberships:
