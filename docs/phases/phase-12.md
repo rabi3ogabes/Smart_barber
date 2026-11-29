@@ -138,7 +138,7 @@ States:
 |---|---|
 | `vendor/bin/pint --test` | passed |
 | `phpstan analyse` (Larastan level 6) | **0 errors** |
-| `php artisan test` | BACKEND_RESULT |
+| `php artisan test` | **437 tests, 3,328 assertions, all passing** (15 new: 6 analytics, 6 assistant, 3 isolation cases) |
 | `npm run lint` (ESLint, RTL, i18n) / `vue-tsc --noEmit` / `npm run build` | passed (110 files, 1,487 keys) / 0 errors / passed |
 | `tool/flutter_check.sh --build` | `flutter analyze --fatal-infos` **0 issues** on all 5 members; **160 Flutter tests passing** (no app changes this phase); **both APKs build** |
 
