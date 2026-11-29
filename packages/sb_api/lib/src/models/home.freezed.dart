@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HomeSalon {
 
- String get id; String get slug;@LocalizedConverter() LocalizedText get name; String get currency; int get branchesCount; String? get logoUrl; String? get coverUrl; HomeBookingPolicy? get bookingPolicy;
+ String get id; String get slug;@LocalizedConverter() LocalizedText get name; String get currency; int get branchesCount; String? get logoUrl; String? get coverUrl; HomeBookingPolicy? get bookingPolicy;/// False while the salon's subscription is suspended: show "temporarily unavailable" for new
+/// bookings only; history, loyalty and receipts stay (ADR-019).
+ bool get acceptingBookings;
 /// Create a copy of HomeSalon
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +32,20 @@ $HomeSalonCopyWith<HomeSalon> get copyWith => _$HomeSalonCopyWithImpl<HomeSalon>
 @override
 bool operator ==(Object other) {
   final _this = this as HomeSalon;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeSalon&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&const DeepCollectionEquality().equals(other.name, _this.name)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.branchesCount, _this.branchesCount) || other.branchesCount == _this.branchesCount)&&(identical(other.logoUrl, _this.logoUrl) || other.logoUrl == _this.logoUrl)&&(identical(other.coverUrl, _this.coverUrl) || other.coverUrl == _this.coverUrl)&&(identical(other.bookingPolicy, _this.bookingPolicy) || other.bookingPolicy == _this.bookingPolicy));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeSalon&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&const DeepCollectionEquality().equals(other.name, _this.name)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.branchesCount, _this.branchesCount) || other.branchesCount == _this.branchesCount)&&(identical(other.logoUrl, _this.logoUrl) || other.logoUrl == _this.logoUrl)&&(identical(other.coverUrl, _this.coverUrl) || other.coverUrl == _this.coverUrl)&&(identical(other.bookingPolicy, _this.bookingPolicy) || other.bookingPolicy == _this.bookingPolicy)&&(identical(other.acceptingBookings, _this.acceptingBookings) || other.acceptingBookings == _this.acceptingBookings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as HomeSalon;
-  return Object.hash(runtimeType,_this.id,_this.slug,const DeepCollectionEquality().hash(_this.name),_this.currency,_this.branchesCount,_this.logoUrl,_this.coverUrl,_this.bookingPolicy);
+  return Object.hash(runtimeType,_this.id,_this.slug,const DeepCollectionEquality().hash(_this.name),_this.currency,_this.branchesCount,_this.logoUrl,_this.coverUrl,_this.bookingPolicy,_this.acceptingBookings);
 }
 
 @override
 String toString() {
   final _this = this as HomeSalon;
-  return 'HomeSalon(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, currency: ${_this.currency}, branchesCount: ${_this.branchesCount}, logoUrl: ${_this.logoUrl}, coverUrl: ${_this.coverUrl}, bookingPolicy: ${_this.bookingPolicy})';
+  return 'HomeSalon(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, currency: ${_this.currency}, branchesCount: ${_this.branchesCount}, logoUrl: ${_this.logoUrl}, coverUrl: ${_this.coverUrl}, bookingPolicy: ${_this.bookingPolicy}, acceptingBookings: ${_this.acceptingBookings})';
 }
 
 
@@ -54,7 +56,7 @@ abstract mixin class $HomeSalonCopyWith<$Res>  {
   factory $HomeSalonCopyWith(HomeSalon value, $Res Function(HomeSalon) _then) = _$HomeSalonCopyWithImpl;
 @useResult
 $Res call({
- String id, String slug,@LocalizedConverter() LocalizedText name, String currency, int branchesCount, String? logoUrl, String? coverUrl, HomeBookingPolicy? bookingPolicy
+ String id, String slug,@LocalizedConverter() LocalizedText name, String currency, int branchesCount, String? logoUrl, String? coverUrl, HomeBookingPolicy? bookingPolicy, bool acceptingBookings
 });
 
 
@@ -71,7 +73,7 @@ class _$HomeSalonCopyWithImpl<$Res>
 
 /// Create a copy of HomeSalon
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? currency = null,Object? branchesCount = null,Object? logoUrl = freezed,Object? coverUrl = freezed,Object? bookingPolicy = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? currency = null,Object? branchesCount = null,Object? logoUrl = freezed,Object? coverUrl = freezed,Object? bookingPolicy = freezed,Object? acceptingBookings = null,}) {
   return _then(HomeSalon(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -81,7 +83,8 @@ as String,branchesCount: null == branchesCount ? _self.branchesCount : branchesC
 as int,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_nullable_to_non_nullable
 as String?,coverUrl: freezed == coverUrl ? _self.coverUrl : coverUrl // ignore: cast_nullable_to_non_nullable
 as String?,bookingPolicy: freezed == bookingPolicy ? _self.bookingPolicy : bookingPolicy // ignore: cast_nullable_to_non_nullable
-as HomeBookingPolicy?,
+as HomeBookingPolicy?,acceptingBookings: null == acceptingBookings ? _self.acceptingBookings : acceptingBookings // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of HomeSalon
@@ -178,10 +181,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug, @LocalizedConverter()  LocalizedText name,  String currency,  int branchesCount,  String? logoUrl,  String? coverUrl,  HomeBookingPolicy? bookingPolicy)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug, @LocalizedConverter()  LocalizedText name,  String currency,  int branchesCount,  String? logoUrl,  String? coverUrl,  HomeBookingPolicy? bookingPolicy,  bool acceptingBookings)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeSalon() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCount,_that.logoUrl,_that.coverUrl,_that.bookingPolicy);case _:
+return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCount,_that.logoUrl,_that.coverUrl,_that.bookingPolicy,_that.acceptingBookings);case _:
   return orElse();
 
 }
@@ -199,10 +202,10 @@ return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCoun
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug, @LocalizedConverter()  LocalizedText name,  String currency,  int branchesCount,  String? logoUrl,  String? coverUrl,  HomeBookingPolicy? bookingPolicy)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug, @LocalizedConverter()  LocalizedText name,  String currency,  int branchesCount,  String? logoUrl,  String? coverUrl,  HomeBookingPolicy? bookingPolicy,  bool acceptingBookings)  $default,) {final _that = this;
 switch (_that) {
 case _HomeSalon():
-return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCount,_that.logoUrl,_that.coverUrl,_that.bookingPolicy);case _:
+return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCount,_that.logoUrl,_that.coverUrl,_that.bookingPolicy,_that.acceptingBookings);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -219,10 +222,10 @@ return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCoun
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug, @LocalizedConverter()  LocalizedText name,  String currency,  int branchesCount,  String? logoUrl,  String? coverUrl,  HomeBookingPolicy? bookingPolicy)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug, @LocalizedConverter()  LocalizedText name,  String currency,  int branchesCount,  String? logoUrl,  String? coverUrl,  HomeBookingPolicy? bookingPolicy,  bool acceptingBookings)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeSalon() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCount,_that.logoUrl,_that.coverUrl,_that.bookingPolicy);case _:
+return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCount,_that.logoUrl,_that.coverUrl,_that.bookingPolicy,_that.acceptingBookings);case _:
   return null;
 
 }
@@ -234,7 +237,7 @@ return $default(_that.id,_that.slug,_that.name,_that.currency,_that.branchesCoun
 @JsonSerializable()
 
 class _HomeSalon implements HomeSalon {
-  const _HomeSalon({required this.id, required this.slug, @LocalizedConverter() required  LocalizedText name, required this.currency, this.branchesCount = 0, this.logoUrl, this.coverUrl, this.bookingPolicy}): _name = name;
+  const _HomeSalon({required this.id, required this.slug, @LocalizedConverter() required  LocalizedText name, required this.currency, this.branchesCount = 0, this.logoUrl, this.coverUrl, this.bookingPolicy, this.acceptingBookings = true}): _name = name;
   factory _HomeSalon.fromJson(Map<String, dynamic> json) => _$HomeSalonFromJson(json);
 
 @override final  String id;
@@ -251,6 +254,9 @@ class _HomeSalon implements HomeSalon {
 @override final  String? logoUrl;
 @override final  String? coverUrl;
 @override final  HomeBookingPolicy? bookingPolicy;
+/// False while the salon's subscription is suspended: show "temporarily unavailable" for new
+/// bookings only; history, loyalty and receipts stay (ADR-019).
+@override@JsonKey() final  bool acceptingBookings;
 
 /// Create a copy of HomeSalon
 /// with the given fields replaced by the non-null parameter values.
@@ -265,18 +271,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeSalon&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&const DeepCollectionEquality().equals(other.name, _name)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.branchesCount, branchesCount) || other.branchesCount == branchesCount)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.bookingPolicy, bookingPolicy) || other.bookingPolicy == bookingPolicy));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeSalon&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&const DeepCollectionEquality().equals(other.name, _name)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.branchesCount, branchesCount) || other.branchesCount == branchesCount)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.bookingPolicy, bookingPolicy) || other.bookingPolicy == bookingPolicy)&&(identical(other.acceptingBookings, acceptingBookings) || other.acceptingBookings == acceptingBookings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,slug,const DeepCollectionEquality().hash(_name),currency,branchesCount,logoUrl,coverUrl,bookingPolicy);
+    return Object.hash(runtimeType,id,slug,const DeepCollectionEquality().hash(_name),currency,branchesCount,logoUrl,coverUrl,bookingPolicy,acceptingBookings);
 }
 
 @override
 String toString() {
-    return 'HomeSalon(id: $id, slug: $slug, name: $name, currency: $currency, branchesCount: $branchesCount, logoUrl: $logoUrl, coverUrl: $coverUrl, bookingPolicy: $bookingPolicy)';
+    return 'HomeSalon(id: $id, slug: $slug, name: $name, currency: $currency, branchesCount: $branchesCount, logoUrl: $logoUrl, coverUrl: $coverUrl, bookingPolicy: $bookingPolicy, acceptingBookings: $acceptingBookings)';
 }
 
 
@@ -287,7 +293,7 @@ abstract mixin class _$HomeSalonCopyWith<$Res> implements $HomeSalonCopyWith<$Re
   factory _$HomeSalonCopyWith(_HomeSalon value, $Res Function(_HomeSalon) _then) = __$HomeSalonCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String slug,@LocalizedConverter() LocalizedText name, String currency, int branchesCount, String? logoUrl, String? coverUrl, HomeBookingPolicy? bookingPolicy
+ String id, String slug,@LocalizedConverter() LocalizedText name, String currency, int branchesCount, String? logoUrl, String? coverUrl, HomeBookingPolicy? bookingPolicy, bool acceptingBookings
 });
 
 
@@ -304,7 +310,7 @@ class __$HomeSalonCopyWithImpl<$Res>
 
 /// Create a copy of HomeSalon
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? currency = null,Object? branchesCount = null,Object? logoUrl = freezed,Object? coverUrl = freezed,Object? bookingPolicy = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? currency = null,Object? branchesCount = null,Object? logoUrl = freezed,Object? coverUrl = freezed,Object? bookingPolicy = freezed,Object? acceptingBookings = null,}) {
   return _then(_HomeSalon(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -314,7 +320,8 @@ as String,branchesCount: null == branchesCount ? _self.branchesCount : branchesC
 as int,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_nullable_to_non_nullable
 as String?,coverUrl: freezed == coverUrl ? _self.coverUrl : coverUrl // ignore: cast_nullable_to_non_nullable
 as String?,bookingPolicy: freezed == bookingPolicy ? _self.bookingPolicy : bookingPolicy // ignore: cast_nullable_to_non_nullable
-as HomeBookingPolicy?,
+as HomeBookingPolicy?,acceptingBookings: null == acceptingBookings ? _self.acceptingBookings : acceptingBookings // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

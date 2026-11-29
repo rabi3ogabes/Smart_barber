@@ -149,4 +149,18 @@ class SbLocalizationsEn extends SbLocalizations {
   @override
   String get errorRequestInProgress =>
       'This request is already being processed.';
+
+  @override
+  String get errorSalonReadOnly =>
+      'This salon’s account is suspended, so changes can’t be saved right now. You can still view everything.';
+
+  @override
+  String get errorPlanLimitReached => 'This salon’s plan limit is reached.';
+
+  @override
+  String get salonUnavailableTitle => 'Temporarily unavailable';
+
+  @override
+  String get salonUnavailableBody =>
+      'This salon isn’t taking new bookings right now. Your bookings, history and rewards are still here.';
 }

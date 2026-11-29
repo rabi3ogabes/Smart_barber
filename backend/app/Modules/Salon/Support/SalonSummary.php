@@ -27,6 +27,8 @@ final class SalonSummary
             'currency' => $salon->currency,
             'branches_count' => $branches->count(),
             'address' => $first?->getTranslations('address'),
+            // false while the salon's subscription is suspended (ADR-019): no new bookings.
+            'accepting_bookings' => $salon->status === Salon::STATUS_ACTIVE,
         ];
     }
 }

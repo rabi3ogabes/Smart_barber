@@ -41,5 +41,9 @@
   "errorFeatureNotAvailable": "هذه الميزة غير متاحة لهذا الصالون.",
   "errorSessionEnded": "حفاظاً على أمانك، يرجى تسجيل الدخول مرة أخرى.",
   "errorChallengeExpired": "انتهت صلاحية هذه الخطوة. يرجى البدء من جديد.",
-  "errorRequestInProgress": "هذا الطلب قيد المعالجة بالفعل."
+  "errorRequestInProgress": "هذا الطلب قيد المعالجة بالفعل.",
+  "errorSalonReadOnly": "حساب هذا الصالون موقوف، لذا لا يمكن حفظ التغييرات الآن. ما زال بإمكانك عرض كل شيء.",
+  "errorPlanLimitReached": "بلغ هذا الصالون حد باقته.",
+  "salonUnavailableTitle": "غير متاح مؤقتاً",
+  "salonUnavailableBody": "لا يستقبل هذا الصالون حجوزات جديدة حالياً. حجوزاتك وسجلّك ومكافآتك ما زالت هنا."
 }

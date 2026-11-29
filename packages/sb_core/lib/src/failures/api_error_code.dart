@@ -21,6 +21,8 @@ abstract final class ApiErrorCode {
   static const noActiveMembership = 'NO_ACTIVE_MEMBERSHIP';
   static const membershipInactive = 'MEMBERSHIP_INACTIVE';
   static const salonSuspended = 'SALON_SUSPENDED';
+  static const salonReadOnly = 'SALON_READ_ONLY';
+  static const planLimitReached = 'PLAN_LIMIT_REACHED';
   static const featureNotAvailable = 'FEATURE_NOT_AVAILABLE';
   static const refreshTokenInvalid = 'REFRESH_TOKEN_INVALID';
   static const refreshTokenReused = 'REFRESH_TOKEN_REUSED';

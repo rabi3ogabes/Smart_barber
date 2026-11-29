@@ -84,10 +84,36 @@ class _HomeContent extends ConsumerWidget {
     final next = home.nextAppointment;
     final again = home.bookAgain;
     final prompt = home.reviewPrompt;
+    // A suspended salon (ADR-019) keeps history and rewards but takes no new bookings.
+    final open = home.salon.acceptingBookings;
+    final sb = SbLocalizations.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (!open) ...[
+          SbCard(
+            key: const Key('salon-unavailable'),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.pause_circle_outline_rounded, color: c.warning),
+                const SizedBox(width: SbSpace.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(sb.salonUnavailableTitle, style: context.sbText.titleSmall),
+                      const SizedBox(height: SbSpace.xs),
+                      Text(sb.salonUnavailableBody, style: context.sbText.bodyMedium?.copyWith(color: c.textSecondary)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: SbSpace.lg),
+        ],
         if (prompt != null) ...[
           SbCard(
             onTap: () async {
@@ -113,8 +139,10 @@ class _HomeContent extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l.noNextAppointment, style: context.sbText.bodyMedium),
-                const SizedBox(height: SbSpace.sm),
-                SbButton(label: l.bookNow, icon: Icons.add_rounded, onPressed: () => const BookRoute().go(context)),
+                if (open) ...[
+                  const SizedBox(height: SbSpace.sm),
+                  SbButton(label: l.bookNow, icon: Icons.add_rounded, onPressed: () => const BookRoute().go(context)),
+                ],
               ],
             ),
           )
@@ -130,15 +158,15 @@ class _HomeContent extends ConsumerWidget {
                       ),
                       const SizedBox(width: SbSpace.sm),
                       Expanded(
-                        child: SbButton(label: SbLocalizations.of(context).cancel, variant: SbButtonVariant.ghost, onPressed: () => BookingDetailRoute(id: next.id).push<void>(context)),
+                        child: SbButton(label: sb.cancel, variant: SbButtonVariant.ghost, onPressed: () => BookingDetailRoute(id: next.id).push<void>(context)),
                       ),
                     ],
                   )
                 : null,
           ),
-        if (home.features.rebooking) ...[const SizedBox(height: SbSpace.lg), const RebookingCard()],
-        if (home.features.smartQueue) ...[const SizedBox(height: SbSpace.lg), const QueueCard()],
-        if (again != null) ...[
+        if (open && home.features.rebooking) ...[const SizedBox(height: SbSpace.lg), const RebookingCard()],
+        if (open && home.features.smartQueue) ...[const SizedBox(height: SbSpace.lg), const QueueCard()],
+        if (open && again != null) ...[
           const SizedBox(height: SbSpace.lg),
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -168,7 +196,7 @@ class _HomeContent extends ConsumerWidget {
                   width: 168,
                   child: SbCard(
                     padding: const EdgeInsetsDirectional.all(SbSpace.md),
-                    onTap: home.branch == null
+                    onTap: home.branch == null || !open
                         ? null
                         : () {
                             ref.read(bookingDraftProvider.notifier).startWith(home.branch!, s.id);

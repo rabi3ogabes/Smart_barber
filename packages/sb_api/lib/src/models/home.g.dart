@@ -19,6 +19,7 @@ _HomeSalon _$HomeSalonFromJson(Map<String, dynamic> json) => _HomeSalon(
       : HomeBookingPolicy.fromJson(
           json['booking_policy'] as Map<String, dynamic>,
         ),
+  acceptingBookings: json['accepting_bookings'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$HomeSalonToJson(_HomeSalon instance) =>
@@ -31,6 +32,7 @@ Map<String, dynamic> _$HomeSalonToJson(_HomeSalon instance) =>
       'logo_url': instance.logoUrl,
       'cover_url': instance.coverUrl,
       'booking_policy': instance.bookingPolicy?.toJson(),
+      'accepting_bookings': instance.acceptingBookings,
     };
 
 _HomeBookingPolicy _$HomeBookingPolicyFromJson(Map<String, dynamic> json) =>

@@ -24,6 +24,8 @@ String failureMessage(SbLocalizations l, AppFailure failure) {
       ApiErrorCode.noActiveMembership => l.errorNoActiveMembership,
       ApiErrorCode.membershipInactive => l.errorMembershipInactive,
       ApiErrorCode.salonSuspended => l.errorSalonSuspended,
+      ApiErrorCode.salonReadOnly => l.errorSalonReadOnly,
+      ApiErrorCode.planLimitReached => l.errorPlanLimitReached,
       ApiErrorCode.featureNotAvailable => l.errorFeatureNotAvailable,
       ApiErrorCode.refreshTokenInvalid || ApiErrorCode.refreshTokenReused => l.errorSessionEnded,
       ApiErrorCode.challengeExpired => l.errorChallengeExpired,

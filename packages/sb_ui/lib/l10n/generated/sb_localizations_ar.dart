@@ -144,4 +144,18 @@ class SbLocalizationsAr extends SbLocalizations {
 
   @override
   String get errorRequestInProgress => 'هذا الطلب قيد المعالجة بالفعل.';
+
+  @override
+  String get errorSalonReadOnly =>
+      'حساب هذا الصالون موقوف، لذا لا يمكن حفظ التغييرات الآن. ما زال بإمكانك عرض كل شيء.';
+
+  @override
+  String get errorPlanLimitReached => 'بلغ هذا الصالون حد باقته.';
+
+  @override
+  String get salonUnavailableTitle => 'غير متاح مؤقتاً';
+
+  @override
+  String get salonUnavailableBody =>
+      'لا يستقبل هذا الصالون حجوزات جديدة حالياً. حجوزاتك وسجلّك ومكافآتك ما زالت هنا.';
 }

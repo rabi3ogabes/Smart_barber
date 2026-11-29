@@ -41,5 +41,9 @@
   "errorFeatureNotAvailable": "This feature isn’t available for this salon.",
   "errorSessionEnded": "For your security, please sign in again.",
   "errorChallengeExpired": "This step has expired. Please start again.",
-  "errorRequestInProgress": "This request is already being processed."
+  "errorRequestInProgress": "This request is already being processed.",
+  "errorSalonReadOnly": "This salon’s account is suspended, so changes can’t be saved right now. You can still view everything.",
+  "errorPlanLimitReached": "This salon’s plan limit is reached.",
+  "salonUnavailableTitle": "Temporarily unavailable",
+  "salonUnavailableBody": "This salon isn’t taking new bookings right now. Your bookings, history and rewards are still here."
 }

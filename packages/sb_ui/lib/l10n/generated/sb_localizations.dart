@@ -349,6 +349,30 @@ abstract class SbLocalizations {
   /// In en, this message translates to:
   /// **'This request is already being processed.'**
   String get errorRequestInProgress;
+
+  /// No description provided for @errorSalonReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This salon’s account is suspended, so changes can’t be saved right now. You can still view everything.'**
+  String get errorSalonReadOnly;
+
+  /// No description provided for @errorPlanLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'This salon’s plan limit is reached.'**
+  String get errorPlanLimitReached;
+
+  /// No description provided for @salonUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporarily unavailable'**
+  String get salonUnavailableTitle;
+
+  /// No description provided for @salonUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This salon isn’t taking new bookings right now. Your bookings, history and rewards are still here.'**
+  String get salonUnavailableBody;
 }
 
 class _SbLocalizationsDelegate extends LocalizationsDelegate<SbLocalizations> {

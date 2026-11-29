@@ -81,6 +81,19 @@ void main() {
       expect(find.text(l.loyaltyTitle), findsNothing);
     });
 
+    testWidgets('a suspended salon shows "temporarily unavailable" and hides new-booking entry points only', (tester) async {
+      final home = homeJson(next: bookingJson(), smartQueue: true);
+      final salon = {...(home['salon']! as Map<String, Object?>), 'accepting_bookings': false};
+      final api = salonApi()..json('GET /customer/home', {...home, 'salon': salon});
+      await pumpApp(tester, api: api);
+
+      expect(find.byKey(const Key('salon-unavailable')), findsOneWidget);
+      expect(find.text(sb.salonUnavailableTitle), findsOneWidget);
+      expect(find.text(l.bookAgain('Haircut')), findsNothing);
+      // The existing appointment is still there.
+      expect(find.text(l.reschedule), findsOneWidget);
+    });
+
     testWidgets('shows an error with retry, never a raw exception', (tester) async {
       var calls = 0;
       final api = salonApi()

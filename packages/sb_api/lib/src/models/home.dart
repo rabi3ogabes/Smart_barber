@@ -18,6 +18,10 @@ abstract class HomeSalon with _$HomeSalon {
     String? logoUrl,
     String? coverUrl,
     HomeBookingPolicy? bookingPolicy,
+
+    /// False while the salon's subscription is suspended: show "temporarily unavailable" for new
+    /// bookings only; history, loyalty and receipts stay (ADR-019).
+    @Default(true) bool acceptingBookings,
   }) = _HomeSalon;
 
   factory fromJson(Map<String, Object?> json) => _$HomeSalonFromJson(json);
