@@ -24,7 +24,7 @@
 | Critical | 1 | 1 | 0 | 0 |
 | High | 10 | 10 | 0 | 0 |
 | Medium | 15 | 14 | 1 | 0 |
-| Low | 10 | 8 | 2 | 0 |
+| Low | 11 | 8 | 3 | 0 |
 
 All critical and high findings are fixed. The things that cannot be done from code (store accounts, real keys, signing keys, DNS, the first production restore drill) are listed in `docs/release/go-live-checklist.md`. IDs match the comments at each fix in the code (search the repository for the ID).
 
@@ -78,6 +78,7 @@ All critical and high findings are fixed. The things that cannot be done from co
 | SEC-10 | Deleting a missing marketing segment returned 200. | `firstOrFail` → 404. | Fixed |
 | SEC-11 | The session cookie's `secure` flag depended on an env var. | Defaults to on in production; preflight checks it. | Fixed |
 | SEC-12 | Reverb `allowed_origins` is `*`. | Every channel is private and authorised server-side (`routes/channels.php`), so the origin is not the security boundary. Restrict it if a public channel is ever added. | Accepted |
+| SEC-14 | Two-factor is optional by default (owner's decision), so a stolen owner or Super Admin password is enough to sign in. | Accounts that turn 2FA on are always challenged. Enforcement is one env setting (`TWO_FACTOR_REQUIRED_ROLES`, `PLATFORM_TWO_FACTOR_REQUIRED`). Per-account login throttles stay. Recommended on before real salons go live. | Accepted |
 | SEC-13 | Some form requests validate before authorising, so an unauthorised user can learn field rules. | The rules are not secret, and the write is still refused (`ZeroPermissionCrawlTest`). | Accepted |
 | OPS-02 | `horizon:snapshot` could run on every server. | `onOneServer`. | Fixed |
 | OPS-03 | No alert when the scheduler stops, and Horizon wait alerts covered only `default`. | `analytics:aggregate` pings `SCHEDULER_HEARTBEAT_URL`; long-wait thresholds added for payments, webhooks and notifications. | Fixed |
@@ -119,7 +120,7 @@ All critical and high findings are fixed. The things that cannot be done from co
 | Chapter | Result | Notes |
 |---|---|---|
 | V1 Architecture | Pass | Tenancy, provider interfaces and server-side business rules (ADRs 001–020). |
-| V2 Authentication | Pass | Bcrypt; per-account and per-IP throttles; TOTP for privileged roles; OTP hashed, 5 min TTL, 5 attempts; review sign-in is config-gated. |
+| V2 Authentication | Pass with exception | Bcrypt; per-account and per-IP throttles; TOTP available to everyone but optional by default (SEC-14); OTP hashed, 5 min TTL, 5 attempts; review sign-in is config-gated. |
 | V3 Session management | Pass | Rotation on login; idle timeout; secure cookie flags; token refresh rotation and revocation for the apps. |
 | V4 Access control | Pass | Policies on every route; route matrix and two crawls; deny by default. |
 | V5 Validation and encoding | Pass | Form requests; Vue escaping; no raw HTML from users; parameterised SQL only. |

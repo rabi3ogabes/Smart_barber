@@ -243,6 +243,7 @@
     "ui.auth.send_link": "إرسال الرابط",
     "ui.auth.setup_manual": "لا يمكنك المسح؟ أدخل هذا المفتاح يدوياً:",
     "ui.auth.setup_optional": "أضف خطوة ثانية لتسجيل الدخول.",
+    "ui.auth.setup_skip": "ليس الآن",
     "ui.auth.setup_required": "يتطلب دورك تفعيل المصادقة الثنائية. لن يستغرق الأمر سوى دقيقة.",
     "ui.auth.setup_step1": "١. امسح هذا الرمز بتطبيق مصادقة (Google Authenticator أو 1Password أو Authy).",
     "ui.auth.setup_step2": "٢. أدخل الرمز المكوّن من 6 أرقام الذي يظهر",

@@ -243,6 +243,7 @@
     "ui.auth.send_link": "Send reset link",
     "ui.auth.setup_manual": "Can’t scan? Enter this key manually:",
     "ui.auth.setup_optional": "Add a second step to your sign-in.",
+    "ui.auth.setup_skip": "Not now",
     "ui.auth.setup_required": "Your role requires two-factor authentication. It takes a minute.",
     "ui.auth.setup_step1": "1. Scan this code with an authenticator app (Google Authenticator, 1Password, Authy).",
     "ui.auth.setup_step2": "2. Enter the 6-digit code it shows",

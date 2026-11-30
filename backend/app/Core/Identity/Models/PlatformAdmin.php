@@ -40,7 +40,7 @@ class PlatformAdmin extends Authenticatable implements TwoFactorUser
 
     public function requiresTwoFactor(): bool
     {
-        return true;
+        return (bool) config('smartbarber.platform_two_factor_required');
     }
 
     public function hasTwoFactorEnabled(): bool

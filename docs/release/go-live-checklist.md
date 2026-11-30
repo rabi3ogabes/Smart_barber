@@ -35,7 +35,7 @@ Tick every line on the day before launch (T-1) and again at launch (T-0). One na
 ## 5. Security (security owner)
 - [ ] Production `.env` is 0600, owned by deploy, and not in any backup that leaves the server unencrypted.
 - [ ] All provider keys are live keys, scoped (bucket-only IAM key, Tap live key, Meta system-user token) and stored in the password manager.
-- [ ] Platform admins and salon owners have 2FA on (enforced).
+- [ ] Decide on two-factor. It is optional by default. To enforce it, set `TWO_FACTOR_REQUIRED_ROLES=owner,general_manager` and `PLATFORM_TWO_FACTOR_REQUIRED=true`. Strongly recommended for Super Admins, who can see every salon.
 - [ ] Response headers checked on a salon host: CSP with nonce, HSTS, `X-Frame-Options: DENY`, nosniff.
 - [ ] WhatsApp webhook signature verification is on (`WHATSAPP_APP_SECRET` set) and the Tap webhook secret is set. A replayed webhook is ignored (tested on staging).
 - [ ] `OTP_REVIEW_PHONE`/`OTP_REVIEW_CODE` are set only during an app review window.

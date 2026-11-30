@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 import { ShieldCheck } from 'lucide-vue-next';
 import { useI18n } from 'vue-i18n';
 import SbButton from '@/Components/Ui/SbButton.vue';
@@ -32,6 +32,7 @@ const submit = (): void => {
                         {{ t('ui.auth.enable_2fa') }}
                     </SbButton>
                 </form>
+                <Link v-if="!required" href="/" class="mt-4 block text-center text-label text-text-secondary underline-offset-4 hover:underline">{{ t('ui.auth.setup_skip') }}</Link>
             </li>
         </ol>
     </AuthLayout>

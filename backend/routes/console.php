@@ -52,7 +52,7 @@ Artisan::command('smartbarber:demo-salon {slug} {--en=Smart Barber} {--ar=سما
         fn () => Str::password(16, symbols: false),
     );
     $this->table(['Role', 'Name', 'Email', 'Password'], array_map(fn ($a) => [$a['role'], $a['name'], $a['email'], $a['password']], $accounts));
-    $this->warn('Passwords are shown once. Owners set up two-factor authentication on first sign-in.');
+    $this->warn('Passwords are shown once. Two-factor sign-in is optional unless TWO_FACTOR_REQUIRED_ROLES lists the role.');
 
     return 0;
 })->purpose('Create a demo salon with random passwords (staging/demo servers)');

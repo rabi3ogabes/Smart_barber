@@ -32,7 +32,7 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
         Horizon::auth(function ($request): bool {
             $admin = $request->user('platform');
 
-            return app()->environment('local') || ($admin instanceof PlatformAdmin && $admin->hasTwoFactorEnabled());
+            return app()->environment('local') || ($admin instanceof PlatformAdmin && ($admin->hasTwoFactorEnabled() || ! $admin->requiresTwoFactor()));
         });
     }
 }

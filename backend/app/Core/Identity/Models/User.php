@@ -93,6 +93,9 @@ class User extends Authenticatable implements CanResetPasswordContract, TwoFacto
     public function requiresTwoFactor(): bool
     {
         $roles = config('smartbarber.two_factor_required_roles');
+        if ($roles === []) {
+            return false;
+        }
         $table = config('permission.table_names.model_has_roles');
 
         return DB::table($table)

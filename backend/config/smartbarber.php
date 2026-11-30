@@ -41,8 +41,11 @@ return [
         'max_key_length' => 100,
     ],
 
-    // Roles that must use TOTP two-factor authentication.
-    'two_factor_required_roles' => ['owner', 'general_manager'],
+    // Two-factor authentication is optional by default: anyone can turn it on for their own account.
+    // To make it mandatory, list salon roles (e.g. "owner,general_manager") and/or turn it on for
+    // Super Admins. Recommended for production once the team is ready (ADR-020).
+    'two_factor_required_roles' => array_values(array_filter(array_map('trim', explode(',', (string) env('TWO_FACTOR_REQUIRED_ROLES', ''))))),
+    'platform_two_factor_required' => (bool) env('PLATFORM_TWO_FACTOR_REQUIRED', false),
 
     // Notifications (ADR-016). Push uses FCM HTTP v1 when a service-account key file is configured;
     // WhatsApp uses the official Cloud API with each salon's own number and token (stored

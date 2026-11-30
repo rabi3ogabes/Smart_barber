@@ -37,6 +37,12 @@ Phase 15 audits the platform before launch and defines how it is shipped and run
 8. **Darker gold accent (`#7E6536`) on light surfaces.** The original `#B8975A` failed WCAG AA for text (2.76:1). The dark theme keeps the brighter gold, which passes on dark surfaces. `contrast_test.dart` guards every token pair.
 9. **Release signing fails closed.** An Android release build without `key.properties` stops with an error rather than falling back to the debug key.
 
+10. **Two-factor is optional by default** (owner's decision, 2026-11-30; this replaces ADR-002's mandatory rule for owners, general managers and Super Admins).
+    - Anyone can still turn it on, and enabled accounts are always challenged.
+    - `TWO_FACTOR_REQUIRED_ROLES` and `PLATFORM_TWO_FACTOR_REQUIRED` switch enforcement back on without a release.
+    - Horizon follows the same switch.
+    - The test suite runs with enforcement on; `TwoFactorOptionalTest` covers the default.
+
 ## Consequences
 - Every new route must pass `RouteInventoryTest` (guards, tenancy, 2FA, throttle, idempotency); every new id route is covered by `CrossSalonCrawlTest` automatically.
 - New provider integrations must add their "fake" value and keys to `Preflight`.

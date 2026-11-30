@@ -33,6 +33,9 @@
         <env name="DB_DATABASE" value="smartbarber_test"/>
         <env name="APP_DOMAIN" value="smartbarber.test"/>
         <env name="APP_LOCALE" value="ar"/>
+        <!-- The suite runs with enforcement on; TwoFactorOptionalTest covers the optional default. -->
+        <env name="TWO_FACTOR_REQUIRED_ROLES" value="owner,general_manager"/>
+        <env name="PLATFORM_TWO_FACTOR_REQUIRED" value="true"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
