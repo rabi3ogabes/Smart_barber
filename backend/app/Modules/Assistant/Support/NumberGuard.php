@@ -12,9 +12,15 @@ namespace App\Modules\Assistant\Support;
  *   6000.00; 33.3 for 33.33; 33 for 33.3) — rounding is allowed, inventing is not.
  * - Known values are every number in the tool results, including those inside text (dates,
  *   "QAR 6,000.00"), plus minor-unit amounts read as major units.
+ * - A timestamp in a tool result ("data_updated_at": "2026-12-07T10:35:12Z") gives only its
+ *   date: its clock time and offset are metadata, and reading them would make whatever minute
+ *   or second the data happened to be computed at a "known" number.
  */
 final class NumberGuard
 {
+    /** An ISO-8601 date-time; group 1 is the date, the rest (time, fraction, offset) is dropped. */
+    private const TIMESTAMP = '/(\d{4}-\d{2}-\d{2})[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?/';
+
     /** @var list<float> */
     private array $known = [];
 
@@ -89,6 +95,7 @@ final class NumberGuard
             return;
         }
         if (is_string($value)) {
+            $value = (string) preg_replace(self::TIMESTAMP, '$1', $value);
             foreach (self::numbers($value) as [, $n]) {
                 $this->known[] = $n;
             }
