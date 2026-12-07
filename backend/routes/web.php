@@ -42,6 +42,18 @@ Route::domain($adminHost)->name('platform.')->group(function (): void {
 });
 
 /*
+| The app's own host (APP_URL), when it is not the root domain — e.g. a demo served at
+| barbers.example.com while example.com is another site. Card links are built from APP_URL, so
+| the public card must answer there too. Registered before the salon wildcard so it wins.
+*/
+$appHost = parse_url((string) config('app.url'), PHP_URL_HOST);
+if (is_string($appHost) && $appHost !== $domain && $appHost !== $adminHost) {
+    Route::domain($appHost)->name('app_host.')->group(function (): void {
+        require base_path('app/Modules/Wallet/routes/public.php');
+    });
+}
+
+/*
 | Salon dashboard — {slug}.{domain}. The tenant comes from the subdomain only (ADR-001).
 */
 Route::domain('{salon_slug}.'.$domain)

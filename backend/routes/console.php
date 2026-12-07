@@ -3,7 +3,11 @@
 use App\Core\Authorization\PermissionCatalog;
 use App\Core\Authorization\SyncRolesAndPermissions;
 use App\Core\Features\Feature;
+use App\Core\Features\SalonFeature;
+use App\Core\Identity\Models\PlatformAdmin;
+use App\Core\Identity\Models\User;
 use App\Core\Support\Preflight;
+use App\Core\Tenancy\Models\Branch;
 use App\Core\Tenancy\Models\Salon;
 use App\Core\Tenancy\Tenancy;
 use App\Modules\AiStudio\Actions\PurgeExpiredOriginals;
@@ -11,13 +15,26 @@ use App\Modules\Analytics\Actions\AggregateRange;
 use App\Modules\Analytics\Support\DateRange;
 use App\Modules\Billing\Actions\CheckUsage;
 use App\Modules\Billing\Actions\RunBilling;
+use App\Modules\Billing\Support\FeatureSync;
+use App\Modules\Catalog\Models\Service;
+use App\Modules\Customer\Actions\FindOrCreateCustomer;
+use App\Modules\Loyalty\Actions\AdjustBalance;
 use App\Modules\Loyalty\Actions\ExpireLoyalty;
+use App\Modules\Loyalty\Actions\SaveProgram;
+use App\Modules\Loyalty\Models\LoyaltyAccount;
+use App\Modules\Loyalty\Models\LoyaltyProgram;
+use App\Modules\Loyalty\Models\LoyaltyTransaction;
 use App\Modules\Marketing\Actions\DispatchCampaigns;
 use App\Modules\Marketing\Actions\RunAutomationRules;
 use App\Modules\Membership\Actions\RunRenewals;
+use App\Modules\Nearby\Actions\SaveNearby;
 use App\Modules\Notification\Actions\NotifyExpiringMemberships;
 use App\Modules\Smart\Actions\ComputeCustomerInsights;
 use App\Modules\Smart\Actions\SendRebookingReminders;
+use App\Modules\Wallet\Actions\IssuePass;
+use App\Modules\Wallet\Actions\SaveCardDesign;
+use App\Modules\Wallet\Models\WalletCardDesign;
+use App\Modules\Wallet\Support\CardDesign;
 use Database\Seeders\DemoSalonBuilder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -56,6 +73,91 @@ Artisan::command('smartbarber:demo-salon {slug} {--en=Smart Barber} {--ar=سما
 
     return 0;
 })->purpose('Create a demo salon with random passwords (staging/demo servers)');
+
+// Demo data for Phase 16 on a hosted demo salon: turns on the wallet and nearby add-ons (as a
+// Super Admin override), saves the card design, switches nearby alerts on with a zone on the
+// first branch, and creates a demo customer with a card and 3 stamps. Safe to run again: it
+// reuses what is there. --admin-email also creates a Super Admin with a random password.
+Artisan::command('smartbarber:demo-wallet {slug} {--phone=+97450000016} {--name=Demo Customer} {--admin-email=}', function (string $slug): int {
+    $salon = Salon::query()->where('slug', $slug)->first();
+    if ($salon === null) {
+        $this->error("No salon with the slug [{$slug}]. Run smartbarber:demo-salon first.");
+
+        return 1;
+    }
+    app(SyncRolesAndPermissions::class)();
+    Tenancy::runAs($salon, function () {
+        foreach ([Feature::LOYALTY, Feature::WALLET_CARDS, Feature::NEARBY_ALERTS] as $key) {
+            SalonFeature::query()->updateOrCreate(['feature_key' => $key], ['enabled' => true, 'source' => FeatureSync::OVERRIDE]);
+        }
+    });
+
+    $out = Tenancy::runAs($salon, function () use ($salon) {
+        $owner = User::query()->whereHas('roles', fn ($q) => $q->where('name', 'owner'))->orderBy('id')->first() ?? User::query()->orderBy('id')->firstOrFail();
+        $program = LoyaltyProgram::query()->where('type', LoyaltyProgram::PUNCH_CARD)->where('is_active', true)->orderBy('id')->first();
+        if ($program === null) {
+            $haircut = Service::query()->get()->first(fn (Service $s) => $s->getTranslation('name', 'en') === 'Haircut') ?? Service::query()->orderBy('id')->firstOrFail();
+            $program = app(SaveProgram::class)(null, [
+                'type' => LoyaltyProgram::PUNCH_CARD, 'name' => ['ar' => 'اشترِ 5 واحصل على 1 مجاناً', 'en' => 'Buy 5, get 1 free'], 'is_active' => true,
+                'rules' => ['required_count' => 5, 'eligible_service_ids' => [$haircut->id], 'reward_type' => 'free_service', 'reward_service_id' => $haircut->id, 'min_spend_amount' => 0, 'expiry_days' => 90],
+            ]);
+        }
+        $card = WalletCardDesign::query()->where('program_id', $program->id)->first()
+            ?? app(SaveCardDesign::class)($program, ['preset' => 'noir_gold', 'wordmark' => $salon->getTranslation('name', 'en')] + CardDesign::defaults(), [
+                'en' => 'One stamp per paid haircut. Your 6th haircut is on us. Stamps expire after 90 days.',
+                'ar' => 'ختم واحد لكل قصة مدفوعة. القصة السادسة علينا. تنتهي الأختام بعد 90 يوماً.',
+            ], true);
+
+        $branch = Branch::query()->orderBy('id')->firstOrFail();
+        app(SaveNearby::class)->settings([
+            'enabled' => true, 'max_per_day' => 1, 'max_per_week' => 2, 'min_gap_hours' => 24,
+            'skip_if_booked_today' => true, 'skip_if_visited_days' => 3,
+        ]);
+        $zone = app(SaveNearby::class)->zone($branch, [
+            'lat' => (float) ($branch->lat ?? 25.3260), 'lng' => (float) ($branch->lng ?? 51.5310), 'radius_m' => 1000,
+            'title' => ['en' => 'Passing by? Your chair is ready', 'ar' => 'قريب منّا؟ كرسيك جاهز'],
+            'body' => ['en' => 'You are close to the salon. Book a slot in two taps.', 'ar' => 'أنت قريب من الصالون. احجز موعدك بلمستين.'],
+            'active_from' => '08:00:00', 'active_until' => '23:00:00', 'is_active' => true,
+        ]);
+
+        return ['owner' => $owner, 'card' => $card, 'program' => $program, 'zone' => $zone, 'branch' => $branch];
+    });
+
+    $phone = (string) $this->option('phone');
+    $pass = Tenancy::runAs($salon, function () use ($phone, $out) {
+        $customer = app(FindOrCreateCustomer::class)($phone, (string) $this->option('name'), 'dashboard', null, 'en');
+        $pass = app(IssuePass::class)($customer, $out['card']);
+        $account = LoyaltyAccount::query()->where('program_id', $out['program']->id)->where('customer_id', $customer->id)->first();
+        if ($account === null || ($account->punches === 0 && LoyaltyTransaction::query()->where('program_id', $out['program']->id)->where('customer_id', $customer->id)->doesntExist())) {
+            app(AdjustBalance::class)($out['program'], $customer, $out['owner'], 0, 3, 'Demo stamps');
+        }
+
+        return $pass->refresh();
+    });
+
+    $this->info('Wallet cards and nearby alerts are on for ['.$slug.'].');
+    $this->table(['What', 'Value'], [
+        ['Demo customer', (string) $this->option('name').' · '.$phone],
+        ['Web card (any phone)', $pass->url()],
+        ['Desk code (for the desk scan)', $pass->desk_code],
+        ['Stamps', '3 of '.(int) ($out['program']->rules['required_count'] ?? 5)],
+        ['Nearby zone', $out['branch']->getTranslation('name', 'en').' · '.$out['zone']->radius_m.' m · 08:00–23:00'],
+    ]);
+
+    $email = (string) $this->option('admin-email');
+    if ($email !== '') {
+        if (PlatformAdmin::query()->where('email', $email)->exists()) {
+            $this->warn("Super Admin [{$email}] already exists; its password is unchanged.");
+        } else {
+            $password = Str::password(16, symbols: false);
+            PlatformAdmin::query()->create(['name' => 'Super Admin', 'email' => $email, 'password' => $password]);
+            $this->table(['Super Admin', 'Password'], [[$email, $password]]);
+            $this->warn('The password is shown once.');
+        }
+    }
+
+    return 0;
+})->purpose('Turn on wallet cards and nearby alerts with demo data for a demo salon');
 
 // Production configuration check, run by infra/deploy/deploy.sh before migrating (Phase 15).
 Artisan::command('smartbarber:preflight', function (): int {
