@@ -113,6 +113,7 @@ Super Admin and Customer are not salon roles; they are covered at the end.
 | `loyalty.view` | ✓ | ✓ | B | B | O | ✓ | ✓ | – |
 | `loyalty.manage` (programs) | ✓ | ✓ | – | – | – | – | ✓ | – |
 | `loyalty.adjust` (manual ledger adjustment) | ✓ | ✓ | – | – | – | – | – | – |
+| `wallet.stamp` (Phase 16: stamp a digital card at the desk / staff app) | ✓ | ✓ | B | B | B | – | – | – |
 | `membership.view` | ✓ | ✓ | B | B | O | ✓ | ✓ | – |
 | `membership.manage` (plans) | ✓ | ✓ | – | – | – | – | – | – |
 | `membership.sell` | ✓ | ✓ | B | B | – | – | – | – |

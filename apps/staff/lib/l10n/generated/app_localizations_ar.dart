@@ -790,4 +790,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get commissionsLockedNote =>
       'معتمد ومقفل. المستردات بعد الاعتماد تظهر في كشفك التالي.';
+
+  @override
+  String get walletStampTitle => 'ختم بطاقة';
+
+  @override
+  String get walletStampSubtitle => 'امسح بطاقة الأختام الرقمية للعميل';
+
+  @override
+  String get walletCode => 'رمز البطاقة';
+
+  @override
+  String get walletCodeHint => 'امسح رمز QR أو اكتب رمز الاستقبال';
+
+  @override
+  String get walletScan => 'مسح البطاقة';
+
+  @override
+  String get walletFind => 'بحث عن البطاقة';
+
+  @override
+  String get walletEmptyTitle => 'امسح بطاقة العميل';
+
+  @override
+  String get walletEmptyBody =>
+      'اطلب من العميل فتح بطاقته الرقمية ثم امسح رمز QR.';
+
+  @override
+  String get walletStamps => 'الأختام';
+
+  @override
+  String get walletVisits => 'الحلاقات';
+
+  @override
+  String walletStampsOf(int stamps, int required) {
+    return '$stamps من $required أختام';
+  }
+
+  @override
+  String get walletRewardReady => 'المكافأة جاهزة';
+
+  @override
+  String walletRewardIs(String reward) {
+    return 'المكافأة: $reward';
+  }
+
+  @override
+  String get walletPaused => 'موقوفة';
+
+  @override
+  String get walletStampVisit => 'ختم زيارة اليوم';
+
+  @override
+  String get walletStamped => 'تم ختم الزيارة';
+
+  @override
+  String get walletStampedReward => 'تم ختم الزيارة — المكافأة جاهزة';
+
+  @override
+  String get walletAlreadyStamped => 'تم ختم هذه البطاقة اليوم بالفعل.';
 }

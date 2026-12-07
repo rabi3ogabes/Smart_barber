@@ -61,6 +61,6 @@ class PushRegistration extends _$PushRegistration {
   void _open(String link) {
     final uri = Uri.tryParse(link);
     if (uri == null || uri.scheme != 'smartbarber') return;
-    ref.read(routerProvider).go('/${uri.host}${uri.path}');
+    ref.read(routerProvider).go(appLinkLocation(uri));
   }
 }

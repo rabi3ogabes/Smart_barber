@@ -56,6 +56,12 @@ return [
             'body' => 'Your {{plan_name}} membership ends on {{ends_on}}.',
         ],
     ],
+    'nearby' => [
+        'welcome' => [
+            'title' => '{{title}}',
+            'body' => '{{body}}',
+        ],
+    ],
     'loyalty' => [
         'reward_ready' => [
             'title' => 'Your reward is ready',

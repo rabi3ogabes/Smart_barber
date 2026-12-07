@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'reward_free' => 'Free :item',
+    'reward_discount' => ':percent% off your visit',
+    'how_title' => 'How it works',
+    'how_body' => 'Get a stamp on every visit. Collect :count stamps and enjoy: :reward.',
+    'visits' => 'Visits',
+    'terms' => 'Terms',
+    'open_card' => 'Open your card',
+    'rewards_ready' => '{1} Reward ready|[2,*] :count rewards ready',
+    'next_reward' => 'Your reward',
+    'change_stamps' => 'Stamps: %@',
+    'saved' => 'Wallet card saved.',
+    'card' => [
+        'title' => 'Your card',
+        'stamps_left' => '{0} Your reward is ready|{1} One more visit to your reward|[2,*] :count more visits to your reward',
+        'ready' => 'Show this card at the desk to enjoy your reward.',
+        'add_apple' => 'Add to Apple Wallet',
+        'add_google' => 'Add to Google Wallet',
+        'desk_code' => 'Desk code',
+        'show_qr' => 'Show this code at the desk',
+        'member' => 'Member',
+        'visits_total' => 'visits so far',
+        'inactive' => 'This card is paused by the salon.',
+        'language' => 'العربية',
+        'powered' => 'Smart Barber',
+    ],
+    'admin' => [
+        'saved' => 'Settings saved.',
+        'certificate_invalid' => 'The certificate could not be opened with this password.',
+        'wwdr_invalid' => 'This is not a valid Apple WWDR certificate.',
+        'service_account_invalid' => 'Paste the full JSON key of a Google service account.',
+        'week_below_day' => 'The weekly limit cannot be lower than the daily limit.',
+    ],
+];

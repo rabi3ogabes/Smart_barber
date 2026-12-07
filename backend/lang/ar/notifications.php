@@ -55,6 +55,12 @@ return [
             'body' => 'ينتهي اشتراك {{plan_name}} في {{ends_on}}.',
         ],
     ],
+    'nearby' => [
+        'welcome' => [
+            'title' => '{{title}}',
+            'body' => '{{body}}',
+        ],
+    ],
     'loyalty' => [
         'reward_ready' => [
             'title' => 'مكافأتك جاهزة',

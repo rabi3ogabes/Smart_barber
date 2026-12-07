@@ -2287,6 +2287,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This salon doesn’t send WhatsApp messages yet.'**
   String get consentWhatsappUnavailable;
+
+  /// No description provided for @walletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My digital card'**
+  String get walletTitle;
+
+  /// No description provided for @walletEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital stamp card'**
+  String get walletEntryTitle;
+
+  /// No description provided for @walletEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it to your phone’s wallet and see every visit.'**
+  String get walletEntryBody;
+
+  /// No description provided for @walletUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No digital card here yet'**
+  String get walletUnavailableTitle;
+
+  /// No description provided for @walletUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This salon doesn’t offer digital stamp cards yet.'**
+  String get walletUnavailableBody;
+
+  /// No description provided for @walletInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This card is paused by the salon. Your stamps are kept.'**
+  String get walletInactive;
+
+  /// No description provided for @walletVisitsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Haircuts'**
+  String get walletVisitsLabel;
+
+  /// No description provided for @walletHaircuts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No haircuts yet} =1{1 haircut so far} other{{count} haircuts so far}}'**
+  String walletHaircuts(int count);
+
+  /// No description provided for @walletStampsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Your reward is on the next visit} =1{1 more stamp to your reward} other{{count} more stamps to your reward}}'**
+  String walletStampsLeft(int count);
+
+  /// No description provided for @walletRewardReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your reward is ready — ask at the desk on your next visit.} other{{count} rewards are ready — ask at the desk on your next visit.}}'**
+  String walletRewardReadyBody(int count);
+
+  /// No description provided for @walletRewardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} ready'**
+  String walletRewardReady(String n);
+
+  /// No description provided for @walletGetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stamp card, in your pocket'**
+  String get walletGetTitle;
+
+  /// No description provided for @walletGetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A digital card with your stamps and every haircut, always up to date.'**
+  String get walletGetBody;
+
+  /// No description provided for @walletGetPointStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps are added automatically when you pay at the salon.'**
+  String get walletGetPointStamps;
+
+  /// No description provided for @walletGetPointWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it to Apple Wallet or Google Wallet in one tap.'**
+  String get walletGetPointWallet;
+
+  /// No description provided for @walletGetPointPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'Works on every phone through the web card.'**
+  String get walletGetPointPhones;
+
+  /// No description provided for @walletGetCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my card'**
+  String get walletGetCta;
+
+  /// No description provided for @walletAddApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Apple Wallet'**
+  String get walletAddApple;
+
+  /// No description provided for @walletAddGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Google Wallet'**
+  String get walletAddGoogle;
+
+  /// No description provided for @walletInApple.
+  ///
+  /// In en, this message translates to:
+  /// **'In Apple Wallet · open'**
+  String get walletInApple;
+
+  /// No description provided for @walletInGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'In Google Wallet · open'**
+  String get walletInGoogle;
+
+  /// No description provided for @walletOpenWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Open web card'**
+  String get walletOpenWeb;
+
+  /// No description provided for @walletWebHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the web card to your home screen to keep it one tap away.'**
+  String get walletWebHint;
+
+  /// No description provided for @walletOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the card. Please try again.'**
+  String get walletOpenFailed;
+
+  /// No description provided for @walletShowAtDesk.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this at the desk'**
+  String get walletShowAtDesk;
+
+  /// No description provided for @walletQrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Card QR code for the reception to scan'**
+  String get walletQrLabel;
+
+  /// No description provided for @walletDeskCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Desk code'**
+  String get walletDeskCode;
+
+  /// No description provided for @walletCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get walletCopyCode;
+
+  /// No description provided for @walletCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get walletCodeCopied;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome me when I pass by'**
+  String get nearbyTitle;
+
+  /// No description provided for @nearbyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a short note from the salon when you’re nearby — never more often than the salon’s limit.'**
+  String get nearbyBody;
+
+  /// No description provided for @nearbyPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only entering the salon’s area is used. Your route is never tracked or stored.'**
+  String get nearbyPrivacy;
+
+  /// No description provided for @nearbyNeedsAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location “Always” so this works when the app is closed.'**
+  String get nearbyNeedsAlways;
+
+  /// No description provided for @nearbyPermissionNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is needed for nearby alerts.'**
+  String get nearbyPermissionNeeded;
+
+  /// No description provided for @nearbyOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get nearbyOpenSettings;
+
+  /// No description provided for @nearbyOnToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby alerts are on'**
+  String get nearbyOnToast;
+
+  /// No description provided for @nearbyOffToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby alerts are off'**
+  String get nearbyOffToast;
+
+  /// No description provided for @nearbyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load nearby alerts. Retry'**
+  String get nearbyRetry;
 }
 
 class _AppLocalizationsDelegate

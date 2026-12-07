@@ -36,6 +36,7 @@ Route::domain($adminHost)->name('platform.')->group(function (): void {
 
         Route::middleware('two-factor.enrolled:platform.two-factor.setup')->group(function (): void {
             require base_path('app/Modules/Billing/routes/admin.php');
+            require base_path('app/Modules/Wallet/routes/admin.php');
         });
     });
 });
@@ -84,6 +85,8 @@ Route::domain('{salon_slug}.'.$domain)
                 require base_path('app/Modules/Pos/routes/web.php');
                 require base_path('app/Modules/Membership/routes/web.php');
                 require base_path('app/Modules/Loyalty/routes/web.php');
+                require base_path('app/Modules/Wallet/routes/web.php');
+                require base_path('app/Modules/Nearby/routes/web.php');
                 require base_path('app/Modules/AiStudio/routes/web.php');
                 require base_path('app/Modules/Smart/routes/web.php');
                 require base_path('app/Modules/Marketing/routes/web.php');
@@ -101,6 +104,9 @@ Route::domain('{salon_slug}.'.$domain)
 */
 Route::domain($domain)->group(function (): void {
     Route::get('/', fn () => Inertia::render('Welcome'))->name('welcome');
+
+    // Public wallet cards (Phase 16): any phone, Apple / Google Wallet downloads.
+    require base_path('app/Modules/Wallet/routes/public.php');
 
     // Tracked campaign links (Phase 11): record the click, open the salon in the app.
     Route::get('c/{token}', ClickController::class)->where('token', '[A-Za-z0-9]{32}')->middleware('throttle:60,1')->name('marketing.click');

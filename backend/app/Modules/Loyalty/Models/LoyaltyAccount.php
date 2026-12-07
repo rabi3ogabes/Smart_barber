@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
  * as the ledger row; it can always be rebuilt from loyalty_transactions.
  *
  * @property int $id
+ * @property int $salon_id
  * @property int $program_id
  * @property int $customer_id
  * @property int $points_balance

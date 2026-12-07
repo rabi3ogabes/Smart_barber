@@ -10,6 +10,7 @@ import {
     CreditCard,
     Gift,
     LayoutGrid,
+    MapPin,
     Megaphone,
     MessageSquare,
     Package,
@@ -24,6 +25,7 @@ import {
     Users,
     UsersRound,
     Wallet,
+    WalletCards,
 } from 'lucide-vue-next';
 
 /** Server menu icon names → icon components (App\Core\Navigation\Menu). */
@@ -52,4 +54,6 @@ export const menuIcons: Record<string, Component> = {
     settings: Settings,
     shield: Shield,
     bell: Bell,
+    'wallet-cards': WalletCards,
+    'map-pin': MapPin,
 };

@@ -315,6 +315,13 @@ RouteBase get $customerShellRoute => StatefulShellRouteData.$route(
               path: 'rewards',
               hasOverriddenOnExit: false,
               factory: $LoyaltyRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: 'card',
+                  hasOverriddenOnExit: false,
+                  factory: $WalletRoute._fromState,
+                ),
+              ],
             ),
             GoRouteData.$route(
               path: 'rebook',
@@ -440,6 +447,26 @@ mixin $LoyaltyRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+mixin $WalletRoute on GoRouteData {
+  static WalletRoute _fromState(GoRouterState state) => const WalletRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/rewards/card');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 mixin $RebookRoute on GoRouteData {
   static RebookRoute _fromState(GoRouterState state) => const RebookRoute();
 
@@ -502,10 +529,16 @@ mixin $NotificationsRoute on GoRouteData {
 }
 
 mixin $BookRoute on GoRouteData {
-  static BookRoute _fromState(GoRouterState state) => const BookRoute();
+  static BookRoute _fromState(GoRouterState state) =>
+      BookRoute(nearby: state.uri.queryParameters['nearby']);
+
+  BookRoute get _self => this as BookRoute;
 
   @override
-  String get location => GoRouteData.$location('/book');
+  String get location => GoRouteData.$location(
+    '/book',
+    queryParams: {if (_self.nearby != null) 'nearby': _self.nearby},
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

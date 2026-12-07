@@ -136,6 +136,11 @@ enum ErrorCode: string
     case PlanLimitReached = 'PLAN_LIMIT_REACHED';
     case SalonReadOnly = 'SALON_READ_ONLY';
     case ImpersonationInvalid = 'IMPERSONATION_INVALID';
+    case WalletNotAvailable = 'WALLET_NOT_AVAILABLE';
+    case WalletAlreadyStamped = 'WALLET_ALREADY_STAMPED';
+    case WalletProviderOff = 'WALLET_PROVIDER_OFF';
+    case NearbyOutsideLimits = 'NEARBY_OUTSIDE_LIMITS';
+    case NearbyNotAvailable = 'NEARBY_NOT_AVAILABLE';
 
     public function status(): int
     {
@@ -187,6 +192,9 @@ enum ErrorCode: string
             self::PlanLimitReached => 403,
             self::SalonReadOnly => 423,
             self::ImpersonationInvalid => 410,
+            self::WalletNotAvailable, self::WalletAlreadyStamped, self::NearbyNotAvailable => 409,
+            self::WalletProviderOff => 503,
+            self::NearbyOutsideLimits => 422,
 
             self::MethodNotAllowed => 405,
             self::IdempotencyInProgress, self::SalonSelectionRequired, self::TwoFactorRequired => 409,

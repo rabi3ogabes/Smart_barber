@@ -5,10 +5,12 @@ import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:sb_api/sb_api.dart';
 import 'package:sb_ui/sb_ui.dart';
+import 'package:smartbarber_customer/app/routes.dart';
 import 'package:smartbarber_customer/features/common/async_view.dart';
 import 'package:smartbarber_customer/features/common/display.dart';
 import 'package:smartbarber_customer/features/home/home_providers.dart';
 import 'package:smartbarber_customer/features/loyalty/loyalty_providers.dart';
+import 'package:smartbarber_customer/features/wallet/wallet_providers.dart';
 import 'package:smartbarber_customer/l10n/generated/app_localizations.dart';
 
 /// "My rewards": the salon's loyalty programs (punch card progress ring or points balance, a ready
@@ -33,6 +35,7 @@ class LoyaltyScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsetsDirectional.all(SbSpace.md),
             children: [
+              const _WalletEntry(),
               for (final p in d.card.programs) ...[_ProgramCard(program: p, timezone: tz), const SizedBox(height: SbSpace.md)],
               if (d.memberships.memberships.isNotEmpty) ...[
                 Padding(
@@ -44,6 +47,41 @@ class LoyaltyScreen extends ConsumerWidget {
               Text(l.loyaltyFootnote, style: context.sbText.bodySmall, textAlign: TextAlign.center),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown only when the salon offers digital stamp cards (ADR-021).
+class _WalletEntry extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final wallet = ref.watch(customerWalletProvider).value;
+    if (wallet == null || (!wallet.available && wallet.card == null)) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final c = context.sbColors;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: SbSpace.md),
+      child: SbCard(
+        onTap: () => const WalletRoute().go(context),
+        child: Row(
+          children: [
+            Icon(Icons.wallet_rounded, color: c.accent),
+            const SizedBox(width: SbSpace.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.walletEntryTitle, style: context.sbText.titleSmall),
+                  Text(l.walletEntryBody, style: context.sbText.bodySmall?.copyWith(color: c.textSecondary)),
+                ],
+              ),
+            ),
+            const SbDirectionalIcon(Icons.chevron_right_rounded),
+          ],
         ),
       ),
     );

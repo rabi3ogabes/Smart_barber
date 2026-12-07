@@ -1243,4 +1243,158 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get consentWhatsappUnavailable =>
       'هذا الصالون لا يرسل رسائل واتساب بعد.';
+
+  @override
+  String get walletTitle => 'بطاقتي الرقمية';
+
+  @override
+  String get walletEntryTitle => 'بطاقة الأختام الرقمية';
+
+  @override
+  String get walletEntryBody => 'أضِفها إلى محفظة هاتفك وتابع كل زيارة.';
+
+  @override
+  String get walletUnavailableTitle => 'لا توجد بطاقة رقمية هنا بعد';
+
+  @override
+  String get walletUnavailableBody =>
+      'هذا الصالون لا يقدّم بطاقات أختام رقمية بعد.';
+
+  @override
+  String get walletInactive =>
+      'أوقف الصالون هذه البطاقة مؤقتًا. أختامك محفوظة.';
+
+  @override
+  String get walletVisitsLabel => 'الحلاقات';
+
+  @override
+  String walletHaircuts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حلاقة حتى الآن',
+      few: '$count حلاقات حتى الآن',
+      two: 'حلاقتان حتى الآن',
+      one: 'حلاقة واحدة حتى الآن',
+      zero: 'لا حلاقات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walletStampsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ختمًا متبقيًا للمكافأة',
+      few: '$count أختام متبقية للمكافأة',
+      two: 'ختمان متبقيان للمكافأة',
+      one: 'ختم واحد متبقٍ للمكافأة',
+      zero: 'مكافأتك في الزيارة القادمة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walletRewardReadyBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مكافآت جاهزة — اطلبها من الاستقبال في زيارتك القادمة.',
+      one: 'مكافأتك جاهزة — اطلبها من الاستقبال في زيارتك القادمة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walletRewardReady(String n) {
+    return '$n جاهزة';
+  }
+
+  @override
+  String get walletGetTitle => 'بطاقة أختامك في جيبك';
+
+  @override
+  String get walletGetBody => 'بطاقة رقمية بأختامك وكل حلاقة، محدّثة دائمًا.';
+
+  @override
+  String get walletGetPointStamps =>
+      'تُضاف الأختام تلقائيًا عند الدفع في الصالون.';
+
+  @override
+  String get walletGetPointWallet =>
+      'أضِفها إلى Apple Wallet أو Google Wallet بلمسة واحدة.';
+
+  @override
+  String get walletGetPointPhones => 'تعمل على كل الهواتف عبر بطاقة الويب.';
+
+  @override
+  String get walletGetCta => 'احصل على بطاقتي';
+
+  @override
+  String get walletAddApple => 'أضِف إلى Apple Wallet';
+
+  @override
+  String get walletAddGoogle => 'أضِف إلى Google Wallet';
+
+  @override
+  String get walletInApple => 'في Apple Wallet · فتح';
+
+  @override
+  String get walletInGoogle => 'في Google Wallet · فتح';
+
+  @override
+  String get walletOpenWeb => 'فتح بطاقة الويب';
+
+  @override
+  String get walletWebHint =>
+      'احفظ بطاقة الويب على الشاشة الرئيسية لتبقى على بُعد لمسة.';
+
+  @override
+  String get walletOpenFailed => 'تعذّر فتح البطاقة. حاول مرة أخرى.';
+
+  @override
+  String get walletShowAtDesk => 'اعرض هذا في الاستقبال';
+
+  @override
+  String get walletQrLabel => 'رمز QR للبطاقة ليمسحه الاستقبال';
+
+  @override
+  String get walletDeskCode => 'رمز الاستقبال';
+
+  @override
+  String get walletCopyCode => 'نسخ الرمز';
+
+  @override
+  String get walletCodeCopied => 'تم نسخ الرمز';
+
+  @override
+  String get nearbyTitle => 'رحّبوا بي عندما أمرّ بالقرب';
+
+  @override
+  String get nearbyBody =>
+      'تصلك رسالة قصيرة من الصالون عندما تكون قريبًا — ولا تتجاوز الحد الذي يضعه الصالون.';
+
+  @override
+  String get nearbyPrivacy =>
+      'نستخدم فقط دخولك منطقة الصالون. لا نتتبّع مسارك ولا نحفظه.';
+
+  @override
+  String get nearbyNeedsAlways =>
+      'اسمح بالموقع «دائمًا» ليعمل هذا والتطبيق مغلق.';
+
+  @override
+  String get nearbyPermissionNeeded => 'يلزم إذن الموقع لتنبيهات القرب.';
+
+  @override
+  String get nearbyOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get nearbyOnToast => 'تنبيهات القرب مفعّلة';
+
+  @override
+  String get nearbyOffToast => 'تنبيهات القرب متوقفة';
+
+  @override
+  String get nearbyRetry => 'تعذّر تحميل تنبيهات القرب. إعادة المحاولة';
 }

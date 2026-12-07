@@ -29,7 +29,7 @@ const PARAM_TABLES = [
     'campaign' => 'campaigns', 'segment' => 'segments', 'plan' => 'membership_plans', 'membership' => 'customer_memberships',
     'discount' => 'pos_order_discounts', 'product' => 'products', 'review' => 'booking_reviews', 'override' => 'barber_schedule_overrides',
     'addon' => 'service_addons', 'bundle' => 'service_bundles', 'category' => 'service_categories', 'service' => 'services',
-    'invitation' => 'staff_invitations', 'code' => 'offer_codes', 'reward' => 'loyalty_rewards', 'history' => 'customer_hair_history',
+    'invitation' => 'staff_invitations', 'code' => 'offer_codes', 'reward' => 'loyalty_rewards', 'history' => 'customer_hair_history', 'pass' => 'wallet_passes',
 ];
 
 function salonBId(string $param, int $salonId): ?string

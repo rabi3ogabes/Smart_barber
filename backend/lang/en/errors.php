@@ -129,4 +129,9 @@ return [
     'PLAN_LIMIT_REACHED' => 'Your plan’s limit is reached. Upgrade or add an add-on to continue.',
     'SALON_READ_ONLY' => 'Your subscription is suspended. The dashboard is read-only until the invoice is paid.',
     'IMPERSONATION_INVALID' => 'This support access link is invalid or has expired.',
+    'WALLET_NOT_AVAILABLE' => 'The wallet card is not available for this salon yet.',
+    'WALLET_ALREADY_STAMPED' => 'This card was already stamped today.',
+    'WALLET_PROVIDER_OFF' => 'This wallet is not connected yet. Please use the web card for now.',
+    'NEARBY_OUTSIDE_LIMITS' => 'These settings are outside the limits allowed by the platform.',
+    'NEARBY_NOT_AVAILABLE' => 'Nearby alerts are not available for this salon.',
 ];

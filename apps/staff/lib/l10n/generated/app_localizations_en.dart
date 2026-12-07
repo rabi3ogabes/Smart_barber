@@ -790,4 +790,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commissionsLockedNote =>
       'Approved and locked. Refunds after approval appear in your next statement.';
+
+  @override
+  String get walletStampTitle => 'Stamp a card';
+
+  @override
+  String get walletStampSubtitle => 'Scan a customer’s digital stamp card';
+
+  @override
+  String get walletCode => 'Card code';
+
+  @override
+  String get walletCodeHint => 'Scan the QR or type the desk code';
+
+  @override
+  String get walletScan => 'Scan card';
+
+  @override
+  String get walletFind => 'Find card';
+
+  @override
+  String get walletEmptyTitle => 'Scan the customer’s card';
+
+  @override
+  String get walletEmptyBody =>
+      'Ask the customer to open their digital card, then scan its QR code.';
+
+  @override
+  String get walletStamps => 'Stamps';
+
+  @override
+  String get walletVisits => 'Haircuts';
+
+  @override
+  String walletStampsOf(int stamps, int required) {
+    return '$stamps of $required stamps';
+  }
+
+  @override
+  String get walletRewardReady => 'Reward ready';
+
+  @override
+  String walletRewardIs(String reward) {
+    return 'Reward: $reward';
+  }
+
+  @override
+  String get walletPaused => 'Paused';
+
+  @override
+  String get walletStampVisit => 'Stamp today’s visit';
+
+  @override
+  String get walletStamped => 'Visit stamped';
+
+  @override
+  String get walletStampedReward => 'Visit stamped — the reward is ready';
+
+  @override
+  String get walletAlreadyStamped => 'This card was already stamped today.';
 }

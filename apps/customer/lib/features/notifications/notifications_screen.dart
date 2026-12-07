@@ -147,5 +147,5 @@ class NotificationsScreen extends ConsumerWidget {
 String? deepLinkPath(String? link) {
   final uri = link == null ? null : Uri.tryParse(link);
   if (uri == null || uri.scheme != 'smartbarber' || uri.host.isEmpty) return null;
-  return '/${uri.host}${uri.path}';
+  return appLinkLocation(uri);
 }

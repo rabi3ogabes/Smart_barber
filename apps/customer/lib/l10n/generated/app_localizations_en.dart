@@ -1252,4 +1252,158 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consentWhatsappUnavailable =>
       'This salon doesn’t send WhatsApp messages yet.';
+
+  @override
+  String get walletTitle => 'My digital card';
+
+  @override
+  String get walletEntryTitle => 'Digital stamp card';
+
+  @override
+  String get walletEntryBody =>
+      'Add it to your phone’s wallet and see every visit.';
+
+  @override
+  String get walletUnavailableTitle => 'No digital card here yet';
+
+  @override
+  String get walletUnavailableBody =>
+      'This salon doesn’t offer digital stamp cards yet.';
+
+  @override
+  String get walletInactive =>
+      'This card is paused by the salon. Your stamps are kept.';
+
+  @override
+  String get walletVisitsLabel => 'Haircuts';
+
+  @override
+  String walletHaircuts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haircuts so far',
+      one: '1 haircut so far',
+      zero: 'No haircuts yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walletStampsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more stamps to your reward',
+      one: '1 more stamp to your reward',
+      zero: 'Your reward is on the next visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walletRewardReadyBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rewards are ready — ask at the desk on your next visit.',
+      one: 'Your reward is ready — ask at the desk on your next visit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walletRewardReady(String n) {
+    return '$n ready';
+  }
+
+  @override
+  String get walletGetTitle => 'Your stamp card, in your pocket';
+
+  @override
+  String get walletGetBody =>
+      'A digital card with your stamps and every haircut, always up to date.';
+
+  @override
+  String get walletGetPointStamps =>
+      'Stamps are added automatically when you pay at the salon.';
+
+  @override
+  String get walletGetPointWallet =>
+      'Add it to Apple Wallet or Google Wallet in one tap.';
+
+  @override
+  String get walletGetPointPhones =>
+      'Works on every phone through the web card.';
+
+  @override
+  String get walletGetCta => 'Get my card';
+
+  @override
+  String get walletAddApple => 'Add to Apple Wallet';
+
+  @override
+  String get walletAddGoogle => 'Add to Google Wallet';
+
+  @override
+  String get walletInApple => 'In Apple Wallet · open';
+
+  @override
+  String get walletInGoogle => 'In Google Wallet · open';
+
+  @override
+  String get walletOpenWeb => 'Open web card';
+
+  @override
+  String get walletWebHint =>
+      'Save the web card to your home screen to keep it one tap away.';
+
+  @override
+  String get walletOpenFailed => 'Couldn’t open the card. Please try again.';
+
+  @override
+  String get walletShowAtDesk => 'Show this at the desk';
+
+  @override
+  String get walletQrLabel => 'Card QR code for the reception to scan';
+
+  @override
+  String get walletDeskCode => 'Desk code';
+
+  @override
+  String get walletCopyCode => 'Copy code';
+
+  @override
+  String get walletCodeCopied => 'Code copied';
+
+  @override
+  String get nearbyTitle => 'Welcome me when I pass by';
+
+  @override
+  String get nearbyBody =>
+      'Get a short note from the salon when you’re nearby — never more often than the salon’s limit.';
+
+  @override
+  String get nearbyPrivacy =>
+      'Only entering the salon’s area is used. Your route is never tracked or stored.';
+
+  @override
+  String get nearbyNeedsAlways =>
+      'Allow location “Always” so this works when the app is closed.';
+
+  @override
+  String get nearbyPermissionNeeded =>
+      'Location access is needed for nearby alerts.';
+
+  @override
+  String get nearbyOpenSettings => 'Open settings';
+
+  @override
+  String get nearbyOnToast => 'Nearby alerts are on';
+
+  @override
+  String get nearbyOffToast => 'Nearby alerts are off';
+
+  @override
+  String get nearbyRetry => 'Couldn’t load nearby alerts. Retry';
 }

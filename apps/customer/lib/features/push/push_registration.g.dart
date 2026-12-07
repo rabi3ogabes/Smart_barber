@@ -93,7 +93,7 @@ final class PushRegistrationProvider
   }
 }
 
-String _$pushRegistrationHash() => r'6986989b6bc2ff3348d9dba2a7c63eed0d685f30';
+String _$pushRegistrationHash() => r'4893e925191292d8021b227dfc72ff31a9f6bf57';
 
 /// While signed in: registers the device token (and its refreshes) with the API, and opens the
 /// booking a tapped notification points to. Kept alive by the app widget.

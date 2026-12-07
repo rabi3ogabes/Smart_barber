@@ -25,6 +25,7 @@ use App\Modules\Billing\Models\SubscriptionPlan;
 use App\Modules\Billing\Models\SupportNote;
 use App\Modules\Billing\Models\UsageAlert;
 use App\Modules\Payment\Models\GatewayWebhookEvent;
+use App\Modules\Wallet\Models\WalletSettings;
 use Illuminate\Database\Eloquent\Model;
 use Symfony\Component\Finder\Finder;
 
@@ -57,6 +58,8 @@ const NON_TENANT_MODELS = [
     UsageAlert::class => 'platform usage alerts per salon',
     Impersonation::class => 'Super Admin support sessions; read by salon_id explicitly',
     SupportNote::class => 'Super Admin notes; never shown to salons',
+    // Phase 16 (ADR-021): platform wallet credentials, edited only by the Super Admin.
+    WalletSettings::class => 'platform credentials (Apple/Google Wallet); no salon data',
 ];
 
 /**

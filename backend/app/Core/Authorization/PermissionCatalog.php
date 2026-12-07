@@ -91,6 +91,8 @@ final class PermissionCatalog
         'loyalty.view' => 'A A B B O A A -',
         'loyalty.manage' => 'A A - - - - A -',
         'loyalty.adjust' => 'A A - - - - - -',
+        'wallet.stamp' => 'A A B B B - - -',
+        'nearby.manage' => 'A A - - - - A -',
         'membership.view' => 'A A B B O A A -',
         'membership.manage' => 'A A - - - - - -',
         'membership.sell' => 'A A B B - - - -',

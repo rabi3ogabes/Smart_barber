@@ -440,5 +440,40 @@
   },
   "commissionsNoLines": "Nothing earned in this period.",
   "commissionsRefund": "refund",
-  "commissionsLockedNote": "Approved and locked. Refunds after approval appear in your next statement."
+  "commissionsLockedNote": "Approved and locked. Refunds after approval appear in your next statement.",
+  "walletStampTitle": "Stamp a card",
+  "walletStampSubtitle": "Scan a customer’s digital stamp card",
+  "walletCode": "Card code",
+  "walletCodeHint": "Scan the QR or type the desk code",
+  "walletScan": "Scan card",
+  "walletFind": "Find card",
+  "walletEmptyTitle": "Scan the customer’s card",
+  "walletEmptyBody": "Ask the customer to open their digital card, then scan its QR code.",
+  "walletStamps": "Stamps",
+  "walletVisits": "Haircuts",
+  "walletStampsOf": "{stamps} of {required} stamps",
+  "walletRewardReady": "Reward ready",
+  "walletRewardIs": "Reward: {reward}",
+  "walletPaused": "Paused",
+  "walletStampVisit": "Stamp today’s visit",
+  "walletStamped": "Visit stamped",
+  "walletStampedReward": "Visit stamped — the reward is ready",
+  "walletAlreadyStamped": "This card was already stamped today.",
+  "@walletStampsOf": {
+    "placeholders": {
+      "stamps": {
+        "type": "int"
+      },
+      "required": {
+        "type": "int"
+      }
+    }
+  },
+  "@walletRewardIs": {
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -3,6 +3,7 @@
 namespace App\Modules\Loyalty\Support;
 
 use App\Core\Tenancy\Tenancy;
+use App\Modules\Loyalty\Events\LoyaltyLedgerChanged;
 use App\Modules\Loyalty\Models\LoyaltyAccount;
 use App\Modules\Loyalty\Models\LoyaltyTransaction;
 use Illuminate\Database\Eloquent\Model;
@@ -53,6 +54,7 @@ final class Ledger
             'points_balance' => $account->points_balance + $points,
             'punches' => $account->punches + $punches,
         ])->save();
+        event(new LoyaltyLedgerChanged((int) $account->salon_id, $account->program_id, $account->customer_id));
 
         return $tx;
     }

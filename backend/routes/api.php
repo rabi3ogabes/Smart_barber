@@ -76,6 +76,8 @@ require base_path('app/Modules/Pos/routes/api.php');
 require base_path('app/Modules/HairHistory/routes/api.php');
 require base_path('app/Modules/Membership/routes/api.php');
 require base_path('app/Modules/Loyalty/routes/api.php');
+require base_path('app/Modules/Wallet/routes/api.php');
+require base_path('app/Modules/Nearby/routes/api.php');
 require base_path('app/Modules/AiStudio/routes/api.php');
 require base_path('app/Modules/Smart/routes/api.php');
 require base_path('app/Modules/Notification/routes/api.php');

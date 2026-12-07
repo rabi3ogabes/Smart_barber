@@ -14,7 +14,7 @@ use App\Core\Tenancy\Models\Salon;
 final class Menu
 {
     /** Phases already delivered; an item is clickable when its phase is in this list. */
-    private const SHIPPED_PHASES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14];
+    private const SHIPPED_PHASES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 16];
 
     /**
      * @return list<array{key: string, label: string, icon: string, items: list<array<string, mixed>>}>
@@ -37,6 +37,9 @@ final class Menu
                 ['key' => 'customers', 'label' => 'nav.customers', 'icon' => 'contact', 'href' => '/customers', 'permission' => 'customer.view', 'phase' => 4],
                 ['key' => 'reviews', 'label' => 'nav.reviews', 'icon' => 'star', 'href' => '/reviews', 'permission' => 'review.moderate', 'phase' => 5],
                 ['key' => 'loyalty', 'label' => 'nav.loyalty', 'icon' => 'gift', 'href' => '/loyalty', 'permission' => 'loyalty.view', 'feature' => Feature::LOYALTY, 'phase' => 7],
+                // Phase 16: shown without the add-on too, so the page can offer it (ADR-021).
+                ['key' => 'wallet', 'label' => 'nav.wallet', 'icon' => 'wallet-cards', 'href' => '/wallet', 'permission' => 'loyalty.view', 'phase' => 16],
+                ['key' => 'nearby', 'label' => 'nav.nearby', 'icon' => 'map-pin', 'href' => '/nearby', 'permission' => 'loyalty.view', 'phase' => 16],
                 ['key' => 'memberships', 'label' => 'nav.memberships', 'icon' => 'badge-check', 'href' => '/memberships', 'permission' => 'membership.view', 'feature' => Feature::MEMBERSHIP, 'phase' => 7],
                 ['key' => 'marketing', 'label' => 'nav.marketing', 'icon' => 'megaphone', 'href' => '/marketing', 'permission' => 'campaign.view', 'feature' => Feature::MARKETING, 'phase' => 11],
                 ['key' => 'ai_studio', 'label' => 'nav.ai_studio', 'icon' => 'sparkles', 'href' => '/ai-studio', 'permission' => 'ai_studio.manage', 'feature' => Feature::AI_STUDIO, 'phase' => 9],

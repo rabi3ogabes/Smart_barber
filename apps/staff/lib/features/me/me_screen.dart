@@ -107,6 +107,16 @@ class MeScreen extends ConsumerWidget {
                           onTap: () => const StockCheckRoute().go(context),
                         ),
                       ],
+                      if (me.features.contains('wallet_cards') && me.can('wallet.stamp')) ...[
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.wallet_rounded),
+                          title: Text(l.walletStampTitle),
+                          subtitle: Text(l.walletStampSubtitle),
+                          trailing: const SbDirectionalIcon(Icons.chevron_right_rounded),
+                          onTap: () => const WalletStampRoute().go(context),
+                        ),
+                      ],
                     ],
                   ),
                 ),

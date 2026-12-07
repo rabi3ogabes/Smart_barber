@@ -31,6 +31,9 @@ GoRouter router(Ref ref) {
   );
 }
 
+/// `smartbarber://booking/{id}` → `/booking/{id}`. The query is kept (`book?nearby={event}`).
+String appLinkLocation(Uri uri) => Uri(path: '/${uri.host}${uri.path}', query: uri.hasQuery ? uri.query : null).toString();
+
 /// Pure redirect logic (unit-tested).
 @visibleForTesting
 String? customerRedirect({
@@ -45,7 +48,7 @@ String? customerRedirect({
     return switch (uri.host) {
       'rebook' => '/home/rebook',
       'queue' => '/home/queue',
-      _ => '/${uri.host}${uri.path}',
+      _ => appLinkLocation(uri),
     };
   }
 

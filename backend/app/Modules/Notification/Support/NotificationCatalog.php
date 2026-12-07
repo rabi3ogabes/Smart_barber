@@ -31,6 +31,7 @@ final class NotificationCatalog
         'smart.rebooking_due' => ['audience' => self::CUSTOMER, 'category' => 'reminders', 'channels' => ['in_app', 'push'], 'link' => 'smartbarber://rebook'],
         'membership.expiring' => ['audience' => self::CUSTOMER, 'category' => 'booking_updates', 'channels' => ['in_app', 'push', 'email'], 'link' => 'smartbarber://home/rewards'],
         'loyalty.reward_ready' => ['audience' => self::CUSTOMER, 'category' => 'booking_updates', 'channels' => ['in_app', 'push'], 'link' => 'smartbarber://home/rewards'],
+        'nearby.welcome' => ['audience' => self::CUSTOMER, 'category' => 'offers', 'channels' => ['push', 'in_app'], 'link' => 'smartbarber://book?nearby={{event}}'],
         'pos.receipt' => ['audience' => self::CUSTOMER, 'category' => 'booking_updates', 'channels' => ['in_app', 'email', 'whatsapp'], 'link' => '{{receipt_url}}'],
         'marketing.campaign' => ['audience' => self::CUSTOMER, 'category' => 'offers', 'channels' => ['in_app', 'push'], 'marketing' => true, 'link' => '{{link}}'],
         'staff.new_booking' => ['audience' => self::STAFF, 'category' => 'staff_alerts', 'channels' => ['in_app', 'push'], 'link' => '/booking/{{booking}}'],

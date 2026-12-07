@@ -23,7 +23,10 @@ dependencies:
   intl: ^0.20.3
   material_ui: ^1.11.1
   mobile_scanner: ^7.5.0
+  native_geofence: ^1.5.1
   path_provider: ^2.1.6
+  permission_handler: 13.0.2
+  qr_flutter: ^4.1.0
   riverpod_annotation: ^4.0.8
   sb_api:
     path: ../../packages/sb_api

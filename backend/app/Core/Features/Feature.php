@@ -33,13 +33,17 @@ final class Feature
 
     public const REBOOKING = 'rebooking';
 
+    public const WALLET_CARDS = 'wallet_cards';
+
+    public const NEARBY_ALERTS = 'nearby_alerts';
+
     /** @return list<string> */
     public static function all(): array
     {
         return [
             self::AI_STUDIO, self::LOYALTY, self::MEMBERSHIP, self::WHATSAPP, self::MARKETING,
             self::ADVANCED_POS, self::INVENTORY, self::COMMISSION, self::ASSISTANT,
-            self::SMART_QUEUE, self::REBOOKING,
+            self::SMART_QUEUE, self::REBOOKING, self::WALLET_CARDS, self::NEARBY_ALERTS,
         ];
     }
 

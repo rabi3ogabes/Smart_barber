@@ -136,6 +136,9 @@ final class CoreServiceProvider extends ServiceProvider
         RateLimiter::for('otp', fn (Request $request) => Limit::perMinute(10)->by('otp:'.$request->ip()));
         RateLimiter::for('refresh', fn (Request $request) => Limit::perMinute(30)->by('refresh:'.$request->ip()));
         RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(600)->by('webhooks:'.$request->ip()));
+        RateLimiter::for('passkit', fn (Request $request) => Limit::perMinute(120)->by('passkit:'.$request->ip()));
+        RateLimiter::for('wallet-card', fn (Request $request) => Limit::perMinute(60)->by('wallet-card:'.$request->ip()));
+        RateLimiter::for('nearby', fn (Request $request) => Limit::perMinute(30)->by('nearby:'.($request->user('customer')?->getAuthIdentifier() ?? $request->ip())));
     }
 
     /**

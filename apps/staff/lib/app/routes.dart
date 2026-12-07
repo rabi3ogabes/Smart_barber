@@ -17,6 +17,7 @@ import 'package:smartbarber_staff/features/shell/staff_shell.dart';
 import 'package:smartbarber_staff/features/splash/splash_screen.dart';
 import 'package:smartbarber_staff/features/stock/stock_check_screen.dart';
 import 'package:smartbarber_staff/features/today/today_screen.dart';
+import 'package:smartbarber_staff/features/wallet/wallet_stamp_screen.dart';
 
 part 'routes.g.dart';
 
@@ -82,6 +83,7 @@ class SalonPickerRoute extends GoRouteData with $SalonPickerRoute {
             TypedGoRoute<ScheduleRoute>(path: 'schedule'),
             TypedGoRoute<TimeOffRoute>(path: 'time-off'),
             TypedGoRoute<StockCheckRoute>(path: 'stock'),
+            TypedGoRoute<WalletStampRoute>(path: 'wallet'),
             TypedGoRoute<MyCommissionsRoute>(path: 'commissions', routes: [TypedGoRoute<CommissionStatementRoute>(path: ':id')]),
           ],
         ),
@@ -219,6 +221,14 @@ class StockCheckRoute extends GoRouteData with $StockCheckRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const StockCheckScreen();
+}
+
+/// Scan a customer's digital stamp card and stamp today's visit (ADR-021).
+class WalletStampRoute extends GoRouteData with $WalletStampRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const WalletStampScreen();
 }
 
 /// My commissions: this month so far and my statements.

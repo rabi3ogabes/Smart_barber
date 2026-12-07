@@ -207,6 +207,11 @@ RouteBase get $staffShellRoute => StatefulShellRouteData.$route(
               factory: $StockCheckRoute._fromState,
             ),
             GoRouteData.$route(
+              path: 'wallet',
+              hasOverriddenOnExit: false,
+              factory: $WalletStampRoute._fromState,
+            ),
+            GoRouteData.$route(
               path: 'commissions',
               hasOverriddenOnExit: false,
               factory: $MyCommissionsRoute._fromState,
@@ -495,6 +500,27 @@ mixin $StockCheckRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/me/stock');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $WalletStampRoute on GoRouteData {
+  static WalletStampRoute _fromState(GoRouterState state) =>
+      const WalletStampRoute();
+
+  @override
+  String get location => GoRouteData.$location('/me/wallet');
 
   @override
   void go(BuildContext context) => context.go(location);

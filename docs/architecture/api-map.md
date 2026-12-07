@@ -403,3 +403,49 @@ Shared Inertia prop `account`: `{status, readOnly, trialEndsAt, graceEndsAt, end
 **Customer API:** `GET /salons/{salon}`, `GET /branches/{branch}` and the salon summaries (home, my salons) carry `accepting_bookings`. `POST /customer/bookings` and joining the queue answer 403 `SALON_SUSPENDED` while suspended. **Staff API:** reads work while suspended; writes answer 423 `SALON_READ_ONLY`. **Webhooks:** platform invoice checkouts reuse `POST /webhooks/payments/{provider}`.
 
 Commands: `billing:run` (daily 03:10 UTC), `billing:usage-check` (hourly :25). Notifications: `billing.*` (owners: in-app, email) and `security.support_access`.
+
+## Phase 16 — Wallet stamp cards and nearby alerts
+
+As built (ADR-021). Customer routes take `?salon={slug}` and the customer from the token; the tenant never comes from the body. Every route checks the `wallet_cards` / `nearby_alerts` add-on. Customer reads answer `available: false`. Writes answer 409 `WALLET_NOT_AVAILABLE` / `NEARBY_NOT_AVAILABLE`, or 403 `FEATURE_NOT_AVAILABLE` on the staff API.
+
+**Customer API** (`/api/v1/customer`, `auth:customer`)
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/wallet?salon` | `{available, card \| null, links {web, apple \| null, google \| null} \| null}`. `card` is `PassView`: stamps, required, left, visits, rewards, reward_label, design, code, url, active, apple_added, google_added |
+| POST | `/wallet?salon` | Creates the card on first use (idempotent: one per program and customer; `Idempotency-Key`) |
+| GET | `/nearby?salon` | `{available, consent, zones[]}`. Zones `{id, lat, lng, radius_m}` only after opt-in |
+| PUT | `/nearby/consent?salon` | `{granted, platform?: ios\|android}` → same shape; 409 `NEARBY_NOT_AVAILABLE` when opting in without the add-on |
+| POST | `/nearby/entries?salon` | `{zone, event_id ([A-Za-z0-9_-] ≤ 64), lat?, lng?}` → `{id, notified}`. Idempotent on `event_id`; throttled 30/min per customer. The skip reason stays on the server |
+| POST | `/nearby/events/{event}/opened?salon` | The welcome was opened (attribution) |
+
+**Staff API** (`/api/v1/staff`, permission `wallet.stamp`)
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/wallet/scan` | `{code}`: the card URL from the QR or the desk code → `PassView` |
+| POST | `/wallet/passes/{pass}/stamp` | `Idempotency-Key`; 409 `WALLET_ALREADY_STAMPED` (one per customer per day) |
+
+**Public**
+- `GET /w/{token}`: the web card on the root domain; throttled.
+- `GET /w/{token}/pass.pkpass`: Apple Wallet pass; 503 `WALLET_PROVIDER_OFF` when Apple is not set up.
+- `GET /w/{token}/google`: redirects to "Save to Google Wallet".
+- `GET /w/{token}/strip.png` and `/icon.png`.
+- PassKit web service at `/api/v1/wallet/v1/…`: devices/registrations, passes, log. It uses the `ApplePass {token}` header and answers bare 401/404/400 as Apple expects.
+
+**Salon dashboard** (permissions in brackets)
+- `GET /wallet` [`loyalty.view`]: Inertia `Wallet/Index`.
+- `PUT /wallet/programs/{program}/design` [`loyalty.manage`].
+- `POST /wallet/logo` and `GET /wallet/logo` [`loyalty.manage`].
+- `POST /wallet/scan` and `POST /wallet/passes/{pass}/stamp` [`wallet.stamp`].
+- `GET /nearby` [`loyalty.view`]: Inertia `Nearby/Index`, with the report `?range=7|30|90`.
+- `PUT /nearby/settings` and `PUT /nearby/branches/{branch}/zone` [`loyalty.manage`]: 422 `NEARBY_OUTSIDE_LIMITS` above the platform caps.
+
+**Super Admin** (`admin.{domain}`)
+- `GET /wallet`.
+- `PUT /wallet/apple`: multipart `.p12`, password, WWDR, pass type id, team id.
+- `PUT /wallet/google`: issuer id and service-account JSON.
+- `POST /wallet/test/{apple|google}`: 10/min.
+- `PUT /wallet/nearby`: platform caps for radius, per day, per week and minimum gap.
+
+Notification: `nearby.welcome` (push + in-app, link `smartbarber://book?nearby={event}`). Queued jobs: `RefreshWalletPass` and `RefreshProgramPasses`.

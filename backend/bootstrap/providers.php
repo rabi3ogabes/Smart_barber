@@ -14,12 +14,14 @@ use App\Modules\Inventory\InventoryServiceProvider;
 use App\Modules\Loyalty\LoyaltyServiceProvider;
 use App\Modules\Marketing\MarketingServiceProvider;
 use App\Modules\Membership\MembershipServiceProvider;
+use App\Modules\Nearby\NearbyServiceProvider;
 use App\Modules\Notification\NotificationServiceProvider;
 use App\Modules\Payment\PaymentServiceProvider;
 use App\Modules\Pos\PosServiceProvider;
 use App\Modules\Salon\SalonServiceProvider;
 use App\Modules\Smart\SmartServiceProvider;
 use App\Modules\Staff\StaffServiceProvider;
+use App\Modules\Wallet\WalletServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\HorizonServiceProvider;
 
@@ -45,5 +47,7 @@ return [
     AnalyticsServiceProvider::class,
     AssistantServiceProvider::class,
     BillingServiceProvider::class,
+    WalletServiceProvider::class,
+    NearbyServiceProvider::class,
     HorizonServiceProvider::class,
 ];

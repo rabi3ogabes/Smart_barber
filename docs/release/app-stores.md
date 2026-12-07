@@ -62,6 +62,7 @@ Data used to track you: **None**.
 | Identifiers: device ID (push token) | Yes | App functionality (booking notifications) — customer app only |
 | Purchases: purchase history | Yes | App functionality (visit history, loyalty) |
 | Diagnostics: crash data, performance | No | App functionality |
+| Location: coarse/precise (Phase 16, nearby alerts — opt-in only) | Yes | App functionality: the salon's welcome when the customer enters its area. Only the entry event is sent; no location history is stored |
 
 ### Google Play "Data safety" answers
 - **Data collected:**
@@ -71,6 +72,7 @@ Data used to track you: **None**.
   - Purchase history.
   - App info and performance: crash logs, diagnostics.
   - Device or other IDs: push token.
+  - Location (approximate and precise, **including background**), only after the customer turns on nearby alerts (Phase 16). Purpose: app functionality. Not stored as history.
 - **Data shared with third parties:** none for advertising. Processors acting for us are not "sharing" under Play's definition:
   - WhatsApp/Meta for messages the customer opted into.
   - The payment gateway.
@@ -194,6 +196,11 @@ That phone gets that code with no SMS sent. Use a number nobody owns. Clear both
 > Choose "Review Demo Barbers" (or scan the QR in the attached image). You can book any service, cancel it, and try AI Hair Studio with any photo; generated images are previews only.
 > The app has no in-app purchases; customers pay at the salon. Account deletion: Profile → Delete account.
 
+**Customer app — background location (Phase 16, ADR-021), add to the notes (en):**
+> Location is used only by the optional "Welcome me when I pass by" feature (Rewards → My digital card). The app explains it before the system prompt. With the customer's consent, the salon's branches are registered as geofences. When the customer enters one, the app tells our server, and the salon may send one short welcome within limits the salon and the platform set. The route is never tracked or stored. Turning the switch off removes the geofences at once. The demo salon has the feature turned on; set a simulated location near the demo branch to see it.
+
+Google Play also needs the **background location declaration form**: core feature "nearby welcome from the user's own salon", with a short video of the opt-in screen → system prompt → "Allow all the time" → the alert. Apple: `NSLocationAlwaysAndWhenInUseUsageDescription` is in Info.plist; no background mode is needed because region monitoring wakes the app.
+
 **Staff app — notes for the reviewer (en):**
 > Staff accounts are created by a salon owner. Use the barber demo account: ______@review-demo.demo / password ______.
 > "Today" shows the demo appointments. Barcode scanning works with any EAN-13 barcode (it shows "not found" for unknown products).
@@ -203,7 +210,7 @@ Ar versions of the notes are not required; reviewers read English.
 ## Store policy checklist
 - [ ] Account deletion works in-app and on the web page (Apple 5.1.1(v), Google Play).
 - [ ] Privacy policy URL covers photos, AI processing, WhatsApp and retention, matching `docs/audit/pii-map.md`.
-- [ ] Every permission prompt fires only when its feature is used (camera on QR, Studio or capture), never at launch.
+- [ ] Every permission prompt fires only when its feature is used (camera on QR, Studio or capture; location only on the nearby-alerts switch), never at launch.
 - [ ] AI Hair Studio wording says "preview" and "suggestion"; there is no claim of guaranteed results.
 - [ ] No payments for digital goods in the app. Salon services are paid at the salon, so Apple IAP does not apply.
 - [ ] Push permission is asked right after sign-in (the user has chosen to create an account), never on the first launch screen.

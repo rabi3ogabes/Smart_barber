@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'reward_free' => ':item مجانًا',
+    'reward_discount' => 'خصم :percent% على زيارتك',
+    'how_title' => 'طريقة العمل',
+    'how_body' => 'احصل على ختم مع كل زيارة. اجمع :count أختام واستمتع بـ: :reward.',
+    'visits' => 'الزيارات',
+    'terms' => 'الشروط',
+    'open_card' => 'افتح بطاقتك',
+    'rewards_ready' => '{1} مكافأة جاهزة|[2,*] :count مكافآت جاهزة',
+    'next_reward' => 'مكافأتك',
+    'change_stamps' => 'الأختام: %@',
+    'saved' => 'تم حفظ بطاقة المحفظة.',
+    'card' => [
+        'title' => 'بطاقتك',
+        'stamps_left' => '{0} مكافأتك جاهزة|{1} زيارة واحدة تفصلك عن مكافأتك|[2,*] :count زيارات تفصلك عن مكافأتك',
+        'ready' => 'اعرض هذه البطاقة في الاستقبال للاستمتاع بمكافأتك.',
+        'add_apple' => 'إضافة إلى Apple Wallet',
+        'add_google' => 'إضافة إلى Google Wallet',
+        'desk_code' => 'رمز الاستقبال',
+        'show_qr' => 'اعرض هذا الرمز في الاستقبال',
+        'member' => 'العضو',
+        'visits_total' => 'زيارة حتى الآن',
+        'inactive' => 'أوقف الصالون هذه البطاقة مؤقتًا.',
+        'language' => 'English',
+        'powered' => 'سمارت باربر',
+    ],
+    'admin' => [
+        'saved' => 'تم حفظ الإعدادات.',
+        'certificate_invalid' => 'تعذّر فتح الشهادة بكلمة المرور هذه.',
+        'wwdr_invalid' => 'هذه ليست شهادة Apple WWDR صالحة.',
+        'service_account_invalid' => 'الصق مفتاح JSON الكامل لحساب خدمة Google.',
+        'week_below_day' => 'لا يمكن أن يكون الحد الأسبوعي أقل من الحد اليومي.',
+    ],
+];

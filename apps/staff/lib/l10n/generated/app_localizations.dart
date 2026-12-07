@@ -1489,6 +1489,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approved and locked. Refunds after approval appear in your next statement.'**
   String get commissionsLockedNote;
+
+  /// No description provided for @walletStampTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp a card'**
+  String get walletStampTitle;
+
+  /// No description provided for @walletStampSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a customer’s digital stamp card'**
+  String get walletStampSubtitle;
+
+  /// No description provided for @walletCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Card code'**
+  String get walletCode;
+
+  /// No description provided for @walletCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR or type the desk code'**
+  String get walletCodeHint;
+
+  /// No description provided for @walletScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan card'**
+  String get walletScan;
+
+  /// No description provided for @walletFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find card'**
+  String get walletFind;
+
+  /// No description provided for @walletEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the customer’s card'**
+  String get walletEmptyTitle;
+
+  /// No description provided for @walletEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the customer to open their digital card, then scan its QR code.'**
+  String get walletEmptyBody;
+
+  /// No description provided for @walletStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps'**
+  String get walletStamps;
+
+  /// No description provided for @walletVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Haircuts'**
+  String get walletVisits;
+
+  /// No description provided for @walletStampsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{stamps} of {required} stamps'**
+  String walletStampsOf(int stamps, int required);
+
+  /// No description provided for @walletRewardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward ready'**
+  String get walletRewardReady;
+
+  /// No description provided for @walletRewardIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward: {reward}'**
+  String walletRewardIs(String reward);
+
+  /// No description provided for @walletPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get walletPaused;
+
+  /// No description provided for @walletStampVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp today’s visit'**
+  String get walletStampVisit;
+
+  /// No description provided for @walletStamped.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit stamped'**
+  String get walletStamped;
+
+  /// No description provided for @walletStampedReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit stamped — the reward is ready'**
+  String get walletStampedReward;
+
+  /// No description provided for @walletAlreadyStamped.
+  ///
+  /// In en, this message translates to:
+  /// **'This card was already stamped today.'**
+  String get walletAlreadyStamped;
 }
 
 class _AppLocalizationsDelegate

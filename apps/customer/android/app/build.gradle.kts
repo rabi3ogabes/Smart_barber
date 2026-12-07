@@ -16,7 +16,9 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "app.smartbarber.smartbarber_customer"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android (nearby alerts, ADR-021) compiles against API 37. Only the compile
+    // target moves; minSdk and targetSdk stay on Flutter's defaults.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

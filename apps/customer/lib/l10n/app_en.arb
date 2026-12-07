@@ -663,5 +663,71 @@
   "consentWhatsappOffersHint": "Occasional offers from the salon.",
   "consentSmsOffers": "Offers by SMS",
   "consentSmsOffersHint": "Occasional offers from the salon by text message.",
-  "consentWhatsappUnavailable": "This salon doesn’t send WhatsApp messages yet."
+  "consentWhatsappUnavailable": "This salon doesn’t send WhatsApp messages yet.",
+  "walletTitle": "My digital card",
+  "walletEntryTitle": "Digital stamp card",
+  "walletEntryBody": "Add it to your phone’s wallet and see every visit.",
+  "walletUnavailableTitle": "No digital card here yet",
+  "walletUnavailableBody": "This salon doesn’t offer digital stamp cards yet.",
+  "walletInactive": "This card is paused by the salon. Your stamps are kept.",
+  "walletVisitsLabel": "Haircuts",
+  "walletHaircuts": "{count, plural, =0{No haircuts yet} =1{1 haircut so far} other{{count} haircuts so far}}",
+  "walletStampsLeft": "{count, plural, =0{Your reward is on the next visit} =1{1 more stamp to your reward} other{{count} more stamps to your reward}}",
+  "walletRewardReadyBody": "{count, plural, =1{Your reward is ready — ask at the desk on your next visit.} other{{count} rewards are ready — ask at the desk on your next visit.}}",
+  "walletRewardReady": "{n} ready",
+  "walletGetTitle": "Your stamp card, in your pocket",
+  "walletGetBody": "A digital card with your stamps and every haircut, always up to date.",
+  "walletGetPointStamps": "Stamps are added automatically when you pay at the salon.",
+  "walletGetPointWallet": "Add it to Apple Wallet or Google Wallet in one tap.",
+  "walletGetPointPhones": "Works on every phone through the web card.",
+  "walletGetCta": "Get my card",
+  "walletAddApple": "Add to Apple Wallet",
+  "walletAddGoogle": "Add to Google Wallet",
+  "walletInApple": "In Apple Wallet · open",
+  "walletInGoogle": "In Google Wallet · open",
+  "walletOpenWeb": "Open web card",
+  "walletWebHint": "Save the web card to your home screen to keep it one tap away.",
+  "walletOpenFailed": "Couldn’t open the card. Please try again.",
+  "walletShowAtDesk": "Show this at the desk",
+  "walletQrLabel": "Card QR code for the reception to scan",
+  "walletDeskCode": "Desk code",
+  "walletCopyCode": "Copy code",
+  "walletCodeCopied": "Code copied",
+  "nearbyTitle": "Welcome me when I pass by",
+  "nearbyBody": "Get a short note from the salon when you’re nearby — never more often than the salon’s limit.",
+  "nearbyPrivacy": "Only entering the salon’s area is used. Your route is never tracked or stored.",
+  "nearbyNeedsAlways": "Allow location “Always” so this works when the app is closed.",
+  "nearbyPermissionNeeded": "Location access is needed for nearby alerts.",
+  "nearbyOpenSettings": "Open settings",
+  "nearbyOnToast": "Nearby alerts are on",
+  "nearbyOffToast": "Nearby alerts are off",
+  "nearbyRetry": "Couldn’t load nearby alerts. Retry",
+  "@walletHaircuts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@walletStampsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@walletRewardReadyBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@walletRewardReady": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  }
 }

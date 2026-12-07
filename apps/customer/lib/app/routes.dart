@@ -22,6 +22,8 @@ import 'package:smartbarber_customer/features/shell/customer_shell.dart';
 import 'package:smartbarber_customer/features/smart/queue_screen.dart';
 import 'package:smartbarber_customer/features/smart/rebook_screen.dart';
 import 'package:smartbarber_customer/features/splash/splash_screen.dart';
+import 'package:smartbarber_customer/features/wallet/nearby_opened.dart';
+import 'package:smartbarber_customer/features/wallet/wallet_screen.dart';
 
 part 'routes.g.dart';
 
@@ -116,7 +118,7 @@ class RescheduleRoute extends GoRouteData with $RescheduleRoute {
       routes: [
         TypedGoRoute<HomeRoute>(
           path: '/home',
-          routes: [TypedGoRoute<LoyaltyRoute>(path: 'rewards'), TypedGoRoute<RebookRoute>(path: 'rebook'), TypedGoRoute<QueueRoute>(path: 'queue'), TypedGoRoute<NotificationsRoute>(path: 'notifications')],
+          routes: [TypedGoRoute<LoyaltyRoute>(path: 'rewards', routes: [TypedGoRoute<WalletRoute>(path: 'card')]), TypedGoRoute<RebookRoute>(path: 'rebook'), TypedGoRoute<QueueRoute>(path: 'queue'), TypedGoRoute<NotificationsRoute>(path: 'notifications')],
         ),
       ],
     ),
@@ -184,6 +186,14 @@ class LoyaltyRoute extends GoRouteData with $LoyaltyRoute {
   Widget build(BuildContext context, GoRouterState state) => const LoyaltyScreen();
 }
 
+/// "My digital card": the wallet stamp card and the nearby welcome opt-in (ADR-021).
+class WalletRoute extends GoRouteData with $WalletRoute {
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const WalletScreen();
+}
+
 /// "Time for your next cut?" (also smartbarber://rebook).
 class RebookRoute extends GoRouteData with $RebookRoute {
   const new();
@@ -200,11 +210,16 @@ class QueueRoute extends GoRouteData with $QueueRoute {
   Widget build(BuildContext context, GoRouterState state) => const QueueScreen();
 }
 
+/// Booking. `?nearby={event}` comes from a nearby welcome (smartbarber://book?nearby=…): the visit
+/// is reported once so the salon's report can attribute the booking.
 class BookRoute extends GoRouteData with $BookRoute {
-  const new();
+  const new({this.nearby});
+
+  final String? nearby;
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const BookingStepperScreen();
+  Widget build(BuildContext context, GoRouterState state) =>
+      nearby == null ? const BookingStepperScreen() : NearbyOpened(event: nearby!, child: const BookingStepperScreen());
 }
 
 class AiStudioRoute extends GoRouteData with $AiStudioRoute {

@@ -19,6 +19,11 @@ final class PlatformSettings
         'billing.default_plan' => 'starter',
         'billing.default_period_months' => 1,
         'platform.support_email' => 'support@smartbarber.app',
+        // Nearby alerts (Phase 16): ceilings every salon's own settings must stay within.
+        'nearby.max_radius_m' => 5000,
+        'nearby.max_per_day' => 1,
+        'nearby.max_per_week' => 3,
+        'nearby.min_gap_hours' => 24,
     ];
 
     public static function get(string $key): mixed

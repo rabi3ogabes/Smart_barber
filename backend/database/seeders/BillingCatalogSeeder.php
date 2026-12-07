@@ -59,6 +59,8 @@ class BillingCatalogSeeder extends Seeder
             'advanced_pos' => [F::ADVANCED_POS, ['en' => 'Advanced POS', 'ar' => 'نقطة البيع المتقدمة'], 4900, null],
             'membership' => [F::MEMBERSHIP, ['en' => 'Memberships', 'ar' => 'العضويات'], 4900, null],
             'assistant' => [F::ASSISTANT, ['en' => 'AI Business Assistant', 'ar' => 'مساعد الأعمال الذكي'], 9900, null],
+            'wallet_cards' => [F::WALLET_CARDS, ['en' => 'Digital wallet cards', 'ar' => 'بطاقات المحفظة الرقمية'], 4900, null],
+            'nearby_alerts' => [F::NEARBY_ALERTS, ['en' => 'Nearby alerts', 'ar' => 'تنبيهات القرب'], 5900, null],
         ];
         $sort = 1;
         foreach ($addons as $code => [$feature, $name, $monthly, $limits]) {

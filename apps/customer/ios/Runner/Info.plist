@@ -24,6 +24,10 @@
 	<true/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Only if you turn on nearby alerts: your location lets your salon welcome you when you pass by. You can turn it off any time.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Nearby alerts need “Always” so your salon can welcome you when you pass by, even when the app is closed. Only entering the salon’s area is used; your route is never tracked or stored.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera scans your salon’s QR code and takes the photo you try styles on in AI Hair Studio.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
