@@ -52,6 +52,8 @@ export interface SharedProps {
     locale: Locale;
     dir: 'rtl' | 'ltr';
     appName: string;
+    /** '' or the console path prefix, e.g. '/admin' (ADR-022). */
+    consoleBase: string;
     flash: { success: string | null; error: string | null };
     salon: { id: string; slug: string; name: string; currency: string } | null;
     auth: StaffAuth | PlatformAuth | null;

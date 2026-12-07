@@ -12,7 +12,9 @@ import SbTextarea from '@/Components/Ui/SbTextarea.vue';
 import { json } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 /**
  * Super Admin → Wallet & nearby (ADR-021). Secrets are write-only: the page only knows whether each
  * one is stored. Leaving a secret field empty keeps the stored value.
@@ -48,7 +50,7 @@ const testing = ref<'apple' | 'google' | null>(null);
 
 async function test(provider: 'apple' | 'google'): Promise<void> {
     testing.value = provider;
-    const res = await json<Omit<Check, 'at'>>('POST', `/wallet/test/${provider}`);
+    const res = await json<Omit<Check, 'at'>>('POST', cu(`/wallet/test/${provider}`));
     testing.value = null;
     if (!res.ok) return void toast.push(res.message ?? t('ui.platform.wallet.test_failed'), 'error');
     checks.value = { ...checks.value, [provider]: { ...res.data, at: new Date().toISOString() } };
@@ -102,7 +104,7 @@ function saveApple(): void {
     if (certificate.value) data.certificate = certificate.value;
     if (wwdr.value) data.wwdr = wwdr.value;
     router.post(
-        '/wallet/apple',
+        cu('/wallet/apple'),
         { ...data, _method: 'put' },
         {
             forceFormData: true,
@@ -140,7 +142,7 @@ async function readKeyFile(e: Event): Promise<void> {
 function saveGoogle(): void {
     savingGoogle.value = true;
     router.put(
-        '/wallet/google',
+        cu('/wallet/google'),
         { ...googleForm.value, service_account: googleForm.value.service_account || null },
         {
             preserveScroll: true,
@@ -174,7 +176,7 @@ function saveCaps(): void {
     savingCaps.value = true;
     const c = caps.value;
     router.put(
-        '/wallet/nearby',
+        cu('/wallet/nearby'),
         {
             max_radius_m: Number(c.max_radius_m),
             max_per_day: Number(c.max_per_day),

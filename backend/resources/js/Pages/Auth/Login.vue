@@ -4,12 +4,14 @@ import { useI18n } from 'vue-i18n';
 import SbButton from '@/Components/Ui/SbButton.vue';
 import SbInput from '@/Components/Ui/SbInput.vue';
 import AuthLayout from '@/Layouts/AuthLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
 const props = withDefaults(defineProps<{ context?: 'salon' | 'platform' }>(), { context: 'salon' });
 const { t } = useI18n();
+const cu = useConsoleUrl();
 const form = useForm({ email: '', password: '', remember: false });
 const submit = (): void => {
-    form.post('/login', { onFinish: () => form.reset('password') });
+    form.post(cu('/login'), { onFinish: () => form.reset('password') });
 };
 </script>
 

@@ -15,7 +15,9 @@ import { json } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
 import { useTr } from '@/Composables/useTr';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 /**
  * Super Admin → Plans and add-ons (ADR-019). Prices per billing period in major units here, sent
  * as minor units. Running subscriptions keep their price until they change plan; feature and limit
@@ -74,7 +76,7 @@ async function save(): Promise<void> {
         ? { code: f.code, name: { en: f.name_en, ar: f.name_ar }, description: { en: f.description_en, ar: f.description_ar }, currency: f.currency, prices, limits,
             features: f.features, trial_days: Number(f.trial_days), is_public: f.is_public, is_active: f.is_active, sort_order: Number(f.sort_order) }
         : { code: f.code, feature: f.feature, name: { en: f.name_en, ar: f.name_ar }, currency: f.currency, prices, limits, is_active: f.is_active };
-    const url = kind.value === 'plan' ? '/plans' : '/addons';
+    const url = kind.value === 'plan' ? cu('/plans') : cu('/addons');
     busy.value = true;
     const res = editing.value ? await json('PUT', `${url}/${editing.value}`, body) : await json('POST', url, body);
     busy.value = false;

@@ -127,7 +127,7 @@ abstract class SessionAuthFlow
         $user = $request->user($this->guard());
 
         if ($user->hasTwoFactorEnabled()) {
-            return redirect('/');
+            return redirect($this->home());
         }
 
         $secret = $user->two_factor_secret ?? $this->twoFactor->begin($user);
@@ -172,7 +172,13 @@ abstract class SessionAuthFlow
         $user->forceFill(['last_login_at' => now()])->save();
         AuditLogger::record('auth.'.$this->guard().'_login', $user, actor: $user);
 
-        return redirect()->intended('/');
+        return redirect()->intended($this->home());
+    }
+
+    /** Where a signed-in user lands. */
+    protected function home(): string
+    {
+        return '/';
     }
 
     private function pendingKey(): string

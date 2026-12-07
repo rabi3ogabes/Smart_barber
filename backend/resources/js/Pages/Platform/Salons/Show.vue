@@ -16,7 +16,9 @@ import { json } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
 import { useTr } from '@/Composables/useTr';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 /**
  * Super Admin → a salon (ADR-019): subscription and usage, overrides, invoices, credit, support
  * notes, support access (with a reason — logged and shown to the owner) and recent audit.
@@ -38,7 +40,7 @@ const props = defineProps<{
 const { t, locale } = useI18n();
 const tr = useTr();
 const toast = useToast();
-const base = `/salons/${props.salon.id}`;
+const base = cu(`/salons/${props.salon.id}`);
 const when = (iso: string | null): string => (iso ? new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-QA' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso)) : '—');
 const span = (s: { started_at: string | null; requested_at: string; ended_at: string | null }): string => `${when(s.started_at ?? s.requested_at)} → ${when(s.ended_at)}`;
 const busy = ref(false);
@@ -169,7 +171,7 @@ const invoiceAction = (i: Invoice, kind: 'mark-paid' | 'void'): void => {
                     <span class="me-auto text-label tabular" dir="ltr">{{ i.number }}</span>
                     <span class="text-label tabular" dir="ltr">{{ i.total.formatted }}</span>
                     <SbBadge :tone="i.overdue ? 'error' : statusTone(i.status)">{{ i.overdue ? t('ui.billing.overdue') : t(`ui.billing.invoice_status.${i.status}`) }}</SbBadge>
-                    <a :href="`/invoices/${i.id}/pdf`" target="_blank" rel="noopener" class="text-label text-accent hover:underline">{{ t('ui.billing.pdf') }}</a>
+                    <a :href="cu(`/invoices/${i.id}/pdf`)" target="_blank" rel="noopener" class="text-label text-accent hover:underline">{{ t('ui.billing.pdf') }}</a>
                     <template v-if="i.status === 'open'">
                         <SbButton size="sm" variant="secondary" @click="invoiceAction(i, 'mark-paid')">{{ t('ui.platform.invoices.mark_paid') }}</SbButton>
                         <SbButton size="sm" variant="ghost" @click="invoiceAction(i, 'void')">{{ t('ui.platform.invoices.void') }}</SbButton>

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Billing\Http\Controllers\Web;
 
+use App\Core\Platform\Support\Console;
 use App\Core\Tenancy\Tenancy;
 use App\Modules\Billing\Actions\SupportAccess;
 use App\Modules\Billing\Models\Impersonation;
@@ -27,7 +28,7 @@ final class SupportAccessController
     {
         $access->end($request);
 
-        return Inertia::location('http://'.config('smartbarber.admin_subdomain').'.'.config('smartbarber.domain').'/');
+        return Inertia::location(Console::absoluteUrl('/'));
     }
 
     public function index(): Response

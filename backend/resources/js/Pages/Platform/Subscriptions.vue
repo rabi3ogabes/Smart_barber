@@ -9,7 +9,9 @@ import SbEmptyState from '@/Components/Ui/SbEmptyState.vue';
 import SbSelect from '@/Components/Ui/SbSelect.vue';
 import { useTr } from '@/Composables/useTr';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 const props = defineProps<{
     filters: { status: string };
     subscriptions: (Subscription & { salon: { id: string; name: L; slug: string } })[];
@@ -21,7 +23,7 @@ const status = ref(props.filters.status);
 const statuses = ['trialing', 'active', 'past_due', 'grace', 'suspended', 'cancelled'];
 const options = [{ value: '', label: t('ui.platform.salons.any_status') }, ...statuses.map((s) => ({ value: s, label: t(`ui.billing.status.${s}`) }))];
 const day = (iso: string | null): string => (iso ? new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-QA' : 'en-GB', { dateStyle: 'medium' }).format(new Date(iso)) : '—');
-const go = (page = 1): void => router.get('/subscriptions', { status: status.value || undefined, page: page > 1 ? page : undefined }, { preserveState: true });
+const go = (page = 1): void => router.get(cu('/subscriptions'), { status: status.value || undefined, page: page > 1 ? page : undefined }, { preserveState: true });
 </script>
 
 <template>
@@ -31,7 +33,7 @@ const go = (page = 1): void => router.get('/subscriptions', { status: status.val
             <SbEmptyState v-if="subscriptions.length === 0" :icon="CreditCard" :title="t('ui.platform.subscriptions.empty')" />
             <ul v-else class="divide-y divide-border">
                 <li v-for="s in subscriptions" :key="s.id">
-                    <Link :href="`/salons/${s.salon.id}`" class="flex flex-wrap items-center gap-3 p-4 hover:bg-surface-muted">
+                    <Link :href="cu(`/salons/${s.salon.id}`)" class="flex flex-wrap items-center gap-3 p-4 hover:bg-surface-muted">
                         <span class="me-auto text-label">{{ tr(s.salon.name) }}</span>
                         <span class="text-caption">{{ tr(s.plan?.name) }} · {{ t('ui.billing.period_n', { n: s.period_months }) }}</span>
                         <span class="text-caption tabular" dir="ltr">{{ s.recurring.formatted }}</span>

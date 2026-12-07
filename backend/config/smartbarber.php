@@ -4,6 +4,9 @@ return [
     // Root domain. Salons live on {slug}.{domain}; Super Admin on {admin_subdomain}.{domain}.
     'domain' => env('APP_DOMAIN', 'smartbarber.test'),
     'admin_subdomain' => env('APP_ADMIN_SUBDOMAIN', 'admin'),
+    // Serve the console under /{path} on APP_URL's host instead (e.g. "admin"). Left empty, path mode
+    // still turns on by itself when APP_URL is a salon-style subdomain (App\Core\Platform\Support\Console).
+    'admin_path' => env('APP_ADMIN_PATH'),
     // CDN in front of the media bucket (allowed in the dashboard's Content-Security-Policy img-src).
     'media_cdn_url' => env('MEDIA_CDN_URL', ''),
     // Log queries at or above this many milliseconds to the slow_queries channel (unset = off).

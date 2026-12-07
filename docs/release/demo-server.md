@@ -9,14 +9,11 @@ key, npm build, migrate, optimize.
    commands as the site account and goes live; if a step fails, it puts the old release back.
 2. Check that `https://barbers.athardesign.qa/login` opens.
 
-## Super Admin host
-The console answers only on `{APP_ADMIN_SUBDOMAIN}.{APP_DOMAIN}`. `athardesign.qa` is a
-different website on the same server, so give the console its own name:
-1. Set `APP_ADMIN_SUBDOMAIN=barbers-admin` in the site's settings (env).
-2. Add the domain `barbers-admin.athardesign.qa` to the **barbers** website, with HTTPS. This
-   needs a DNS A record pointing at the server, unless a wildcard record already covers it.
-3. Deploy again (or run `php artisan optimize` as the site account) so the cached config
-   picks up the new subdomain.
+## Super Admin
+The console is at **https://barbers.athardesign.qa/admin**, on the same address as the salon
+(ADR-022). This needs no DNS record and no setting: path mode turns on by itself because
+APP_URL is a subdomain of APP_DOMAIN. `barbers-admin.athardesign.qa` is not needed and can be
+removed.
 
 ## Demo data for wallet cards and nearby alerts (Phase 16)
 Always run artisan as the site account, never as root:

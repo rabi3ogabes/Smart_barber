@@ -6,7 +6,9 @@ import SbInput from '@/Components/Ui/SbInput.vue';
 import { json } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 /** Super Admin → System settings: invoice terms and the dunning schedule (ADR-019). */
 const props = defineProps<{ settings: Record<string, unknown> }>();
 const { t } = useI18n();
@@ -21,7 +23,7 @@ const busy = ref(false);
 async function save(): Promise<void> {
     const f = form.value;
     busy.value = true;
-    const res = await json('PUT', '/settings', {
+    const res = await json('PUT', cu('/settings'), {
         billing: { invoice_due_days: Number(f.due), grace_days: Number(f.grace), suspend_after_grace_days: Number(f.suspend),
             reminder_days: f.reminders.split(',').map((x) => Number(x.trim())).filter((x) => !Number.isNaN(x)), tax_rate_bp: Math.round((parseFloat(f.tax) || 0) * 100) },
         platform: { support_email: f.email },

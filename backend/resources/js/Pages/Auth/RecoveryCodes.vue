@@ -4,9 +4,11 @@ import { useI18n } from 'vue-i18n';
 import SbButton from '@/Components/Ui/SbButton.vue';
 import { useToast } from '@/Composables/useToast';
 import AuthLayout from '@/Layouts/AuthLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
 const props = defineProps<{ codes: string[] }>();
 const { t } = useI18n();
+const cu = useConsoleUrl();
 const { push } = useToast();
 const copy = async (): Promise<void> => {
     try {
@@ -28,7 +30,7 @@ const copy = async (): Promise<void> => {
                 <template #icon><Copy class="h-4 w-4" aria-hidden="true" /></template>
                 {{ t('ui.auth.copy_codes') }}
             </SbButton>
-            <SbButton href="/" block>{{ t('ui.auth.codes_saved') }}</SbButton>
+            <SbButton :href="cu('/')" block>{{ t('ui.auth.codes_saved') }}</SbButton>
         </div>
     </AuthLayout>
 </template>

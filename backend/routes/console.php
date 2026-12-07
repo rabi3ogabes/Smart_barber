@@ -6,6 +6,7 @@ use App\Core\Features\Feature;
 use App\Core\Features\SalonFeature;
 use App\Core\Identity\Models\PlatformAdmin;
 use App\Core\Identity\Models\User;
+use App\Core\Platform\Support\Console;
 use App\Core\Support\Preflight;
 use App\Core\Tenancy\Models\Branch;
 use App\Core\Tenancy\Models\Salon;
@@ -295,7 +296,7 @@ Artisan::command('audit:route-matrix {--out=../docs/audit/route-matrix.md}', fun
         }
         $group = match (true) {
             ($r->getDomain() ?? '') === '{salon_slug}.'.config('smartbarber.domain') && $has('auth:web') => 'dashboard',
-            ($r->getDomain() ?? '') === config('smartbarber.admin_subdomain').'.'.config('smartbarber.domain') && $has('auth:platform') => 'console',
+            ($r->getDomain() ?? '') === Console::host() && $has('auth:platform') => 'console',
             str_starts_with($uri, 'api/v1/staff/') && $has('auth:staff') => 'staff',
             str_starts_with($uri, 'api/v1/customer/') && $has('auth:customer') => 'customer',
             default => 'public',

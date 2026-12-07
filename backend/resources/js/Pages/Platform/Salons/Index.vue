@@ -10,7 +10,9 @@ import SbInput from '@/Components/Ui/SbInput.vue';
 import SbSelect from '@/Components/Ui/SbSelect.vue';
 import { useTr } from '@/Composables/useTr';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 const props = defineProps<{
     filters: { q: string; status: string };
     salons: { id: string; slug: string; name: L; status: string; created_at: string | null; plan: L; subscription_status: string | null }[];
@@ -20,7 +22,7 @@ const { t } = useI18n();
 const tr = useTr();
 const q = ref(props.filters.q);
 const status = ref(props.filters.status);
-const search = (page = 1): void => router.get('/salons', { q: q.value || undefined, status: status.value || undefined, page: page > 1 ? page : undefined }, { preserveState: true });
+const search = (page = 1): void => router.get(cu('/salons'), { q: q.value || undefined, status: status.value || undefined, page: page > 1 ? page : undefined }, { preserveState: true });
 const statusOptions = [
     { value: '', label: t('ui.platform.salons.any_status') },
     ...['active', 'suspended', 'closed'].map((s) => ({ value: s, label: t(`ui.platform.salon_status.${s}`) })),
@@ -38,7 +40,7 @@ const statusOptions = [
             <SbEmptyState v-if="salons.length === 0" :icon="Store" :title="t('ui.platform.salons.empty')" :description="t('ui.platform.salons.empty_hint')" />
             <ul v-else class="divide-y divide-border">
                 <li v-for="s in salons" :key="s.id">
-                    <Link :href="`/salons/${s.id}`" class="flex flex-wrap items-center gap-3 p-4 hover:bg-surface-muted">
+                    <Link :href="cu(`/salons/${s.id}`)" class="flex flex-wrap items-center gap-3 p-4 hover:bg-surface-muted">
                         <span class="me-auto min-w-0">
                             <span class="block text-label">{{ tr(s.name) }}</span>
                             <span class="block text-caption text-text-secondary" dir="ltr">{{ s.slug }}</span>

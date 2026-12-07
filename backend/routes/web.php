@@ -6,6 +6,7 @@ use App\Core\Identity\Http\Controllers\Web\PasswordResetController;
 use App\Core\Identity\Http\Controllers\Web\PreferencesController;
 use App\Core\Identity\Http\Controllers\Web\StaffSessionController;
 use App\Core\Platform\Http\Controllers\PlatformSessionController;
+use App\Core\Platform\Support\Console;
 use App\Modules\Billing\Http\Controllers\Web\SupportAccessController;
 use App\Modules\Billing\Http\Middleware\ExpireSupportSession;
 use App\Modules\Marketing\Http\Controllers\Web\ClickController;
@@ -14,13 +15,14 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 $domain = config('smartbarber.domain');
-$adminHost = config('smartbarber.admin_subdomain').'.'.$domain;
+$adminHost = Console::host();
+$adminPath = Console::path() ?? '';
 
 /*
-| Super Admin console — admin.{domain}. Registered before the salon wildcard so "admin"
-| never resolves as a salon slug (it is also a reserved slug).
+| Super Admin console — admin.{domain}, or {APP_URL host}/admin in path mode (Console). Registered
+| before the salon wildcard so "admin" never resolves as a salon slug (it is also a reserved slug).
 */
-Route::domain($adminHost)->name('platform.')->group(function (): void {
+Route::domain($adminHost)->prefix($adminPath)->name('platform.')->group(function (): void {
     Route::middleware('guest:platform')->group(function (): void {
         Route::get('login', [PlatformSessionController::class, 'showLogin'])->name('login');
         Route::post('login', [PlatformSessionController::class, 'login'])->middleware('throttle:login')->name('login.store');
@@ -47,7 +49,7 @@ Route::domain($adminHost)->name('platform.')->group(function (): void {
 | the public card must answer there too. Registered before the salon wildcard so it wins.
 */
 $appHost = parse_url((string) config('app.url'), PHP_URL_HOST);
-if (is_string($appHost) && $appHost !== $domain && $appHost !== $adminHost) {
+if (is_string($appHost) && $appHost !== $domain && ($appHost !== $adminHost || $adminPath !== '')) {
     Route::domain($appHost)->name('app_host.')->group(function (): void {
         require base_path('app/Modules/Wallet/routes/public.php');
     });

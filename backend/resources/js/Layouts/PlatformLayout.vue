@@ -19,7 +19,9 @@ import { useI18n } from 'vue-i18n';
 import SbToaster from '@/Components/Ui/SbToaster.vue';
 import { useLocale } from '@/Composables/useLocale';
 import { usePageProps } from '@/Composables/usePageProps';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 /** Super Admin console shell (admin subdomain, platform guard, 2FA — ADR-019). */
 defineProps<{ title: string }>();
 const { t, locale } = useI18n();
@@ -28,18 +30,18 @@ const { props } = usePageProps();
 const page = usePage();
 const path = computed(() => (page.url.split('?')[0] ?? '/') || '/');
 const items = [
-    { href: '/', label: 'ui.platform.nav.overview', icon: LayoutDashboard },
-    { href: '/salons', label: 'ui.platform.nav.salons', icon: Store },
-    { href: '/subscriptions', label: 'ui.platform.nav.subscriptions', icon: CreditCard },
-    { href: '/invoices', label: 'ui.platform.nav.invoices', icon: FileText },
-    { href: '/plans', label: 'ui.platform.nav.plans', icon: Package },
-    { href: '/coupons', label: 'ui.platform.nav.coupons', icon: BadgePercent },
-    { href: '/wallet', label: 'ui.platform.nav.wallet', icon: WalletCards },
-    { href: '/audit-log', label: 'ui.platform.nav.audit', icon: ScrollText },
-    { href: '/health', label: 'ui.platform.nav.health', icon: Activity },
-    { href: '/settings', label: 'ui.platform.nav.settings', icon: Settings },
+    { href: cu('/'), label: 'ui.platform.nav.overview', icon: LayoutDashboard },
+    { href: cu('/salons'), label: 'ui.platform.nav.salons', icon: Store },
+    { href: cu('/subscriptions'), label: 'ui.platform.nav.subscriptions', icon: CreditCard },
+    { href: cu('/invoices'), label: 'ui.platform.nav.invoices', icon: FileText },
+    { href: cu('/plans'), label: 'ui.platform.nav.plans', icon: Package },
+    { href: cu('/coupons'), label: 'ui.platform.nav.coupons', icon: BadgePercent },
+    { href: cu('/wallet'), label: 'ui.platform.nav.wallet', icon: WalletCards },
+    { href: cu('/audit-log'), label: 'ui.platform.nav.audit', icon: ScrollText },
+    { href: cu('/health'), label: 'ui.platform.nav.health', icon: Activity },
+    { href: cu('/settings'), label: 'ui.platform.nav.settings', icon: Settings },
 ];
-const active = (href: string): boolean => (href === '/' ? path.value === '/' : path.value.startsWith(href));
+const active = (href: string): boolean => (href === cu('/') ? path.value === cu('/') || path.value === `${cu('/')}/` : path.value.startsWith(href));
 </script>
 
 <template>
@@ -74,7 +76,7 @@ const active = (href: string): boolean => (href === '/' ? path.value === '/' : p
                 <button
                     type="button"
                     class="flex h-10 items-center gap-3 rounded-input px-3 text-label text-text-secondary hover:bg-surface-muted"
-                    @click="router.post('/logout')"
+                    @click="router.post(cu('/logout'))"
                 >
                     <LogOut class="flip-rtl h-4 w-4" aria-hidden="true" />{{ t('ui.auth.logout') }}
                 </button>

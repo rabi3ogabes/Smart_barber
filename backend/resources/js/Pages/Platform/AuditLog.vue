@@ -8,7 +8,9 @@ import SbCheckbox from '@/Components/Ui/SbCheckbox.vue';
 import SbEmptyState from '@/Components/Ui/SbEmptyState.vue';
 import SbInput from '@/Components/Ui/SbInput.vue';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 /** Super Admin → the audit log across every salon (ADR-019); support sessions are marked. */
 const props = defineProps<{
     filters: { event: string; salon: string; impersonated: boolean };
@@ -18,7 +20,7 @@ const props = defineProps<{
 const { t, locale } = useI18n();
 const f = ref({ ...props.filters });
 const when = (iso: string | null): string => (iso ? new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-QA' : 'en-GB', { dateStyle: 'short', timeStyle: 'medium' }).format(new Date(iso)) : '');
-const go = (cursor?: string): void => router.get('/audit-log', { event: f.value.event || undefined, salon: f.value.salon || undefined, impersonated: f.value.impersonated ? 1 : undefined, cursor }, { preserveState: true });
+const go = (cursor?: string): void => router.get(cu('/audit-log'), { event: f.value.event || undefined, salon: f.value.salon || undefined, impersonated: f.value.impersonated ? 1 : undefined, cursor }, { preserveState: true });
 const detail = (v: unknown): string => (v ? JSON.stringify(v) : '');
 const change = (e: { old: unknown; new: unknown }): string => `${detail(e.old)} → ${detail(e.new)}`;
 const actor = (e: { actor_type: string | null; actor_id: number | null }): string => (e.actor_type ? `${e.actor_type}#${e.actor_id ?? ''}` : '');

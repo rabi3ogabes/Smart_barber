@@ -7,6 +7,7 @@ use App\Core\Features\Feature;
 use App\Core\Identity\Models\PlatformAdmin;
 use App\Core\Identity\Models\User;
 use App\Core\Navigation\Menu;
+use App\Core\Platform\Support\Console;
 use App\Core\Tenancy\Tenancy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -39,6 +40,7 @@ final class HandleInertiaRequests extends Middleware
             'locale' => $locale,
             'dir' => $locale === 'ar' ? 'rtl' : 'ltr',
             'appName' => config('app.name'),
+            'consoleBase' => Console::isRequest($request) ? Console::base() : '',
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

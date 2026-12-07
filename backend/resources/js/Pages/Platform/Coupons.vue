@@ -13,7 +13,9 @@ import SbSelect from '@/Components/Ui/SbSelect.vue';
 import { json } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
+const cu = useConsoleUrl();
 /** Super Admin → Coupons (ADR-019). Issued coupons can only be switched on or off. */
 interface Coupon { id: string; code: string; calc: 'percent' | 'fixed'; value: number; currency: string | null; duration: string; duration_months: number | null; max_redemptions: number | null; plan_codes: string[] | null; expires_at: string | null; is_active: boolean; redemptions: number }
 defineProps<{ coupons: Coupon[]; planCodes: string[] }>();
@@ -29,7 +31,7 @@ const form = ref(blank());
 async function create(): Promise<void> {
     const f = form.value;
     busy.value = true;
-    const res = await json('POST', '/coupons', {
+    const res = await json('POST', cu('/coupons'), {
         code: f.code, calc: f.calc, value: Math.round((parseFloat(f.value) || 0) * 100), currency: f.calc === 'fixed' ? f.currency : null,
         duration: f.duration, duration_months: f.duration === 'repeating' ? Number(f.duration_months) : null,
         max_redemptions: f.max_redemptions ? Number(f.max_redemptions) : null, plan_codes: f.plan_codes, expires_at: f.expires_at || null,
@@ -42,7 +44,7 @@ async function create(): Promise<void> {
     router.reload();
 }
 async function toggle(c: Coupon): Promise<void> {
-    const res = await json('PUT', `/coupons/${c.id}`, { is_active: !c.is_active });
+    const res = await json('PUT', cu(`/coupons/${c.id}`), { is_active: !c.is_active });
     if (!res.ok) return void toast.push(res.message ?? t('ui.billing.failed'), 'error');
     router.reload();
 }

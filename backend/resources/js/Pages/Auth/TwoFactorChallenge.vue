@@ -5,12 +5,14 @@ import { useI18n } from 'vue-i18n';
 import SbButton from '@/Components/Ui/SbButton.vue';
 import SbInput from '@/Components/Ui/SbInput.vue';
 import AuthLayout from '@/Layouts/AuthLayout.vue';
+import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
 const { t } = useI18n();
+const cu = useConsoleUrl();
 const recovery = ref(false);
 const form = useForm({ code: '' });
 const submit = (): void => {
-    form.post('/two-factor/challenge', { onError: () => form.reset('code') });
+    form.post(cu('/two-factor/challenge'), { onError: () => form.reset('code') });
 };
 </script>
 

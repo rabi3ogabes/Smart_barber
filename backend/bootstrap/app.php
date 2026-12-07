@@ -15,6 +15,7 @@ use App\Core\Http\Middleware\SecurityHeaders;
 use App\Core\Http\Middleware\SetLocale;
 use App\Core\Http\WebAppExceptionRenderer;
 use App\Core\Http\WebExceptionRenderer;
+use App\Core\Platform\Support\Console;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -57,8 +58,12 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         // Built from the host: auth runs before the tenant middleware has set URL defaults.
-        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : $request->getSchemeAndHttpHost().'/login');
-        $middleware->redirectUsersTo(fn () => '/');
+        $middleware->redirectGuestsTo(fn (Request $request) => match (true) {
+            $request->is('api/*') => null,
+            Console::isRequest($request) => $request->getSchemeAndHttpHost().Console::url('/login'),
+            default => $request->getSchemeAndHttpHost().'/login',
+        });
+        $middleware->redirectUsersTo(fn (Request $request) => Console::isRequest($request) ? Console::url('/') : '/');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*') || $request->expectsJson());
