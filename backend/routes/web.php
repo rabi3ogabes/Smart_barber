@@ -33,6 +33,7 @@ Route::domain($adminHost)->prefix($adminPath)->name('platform.')->group(function
     Route::middleware('auth:platform')->group(function (): void {
         Route::get('two-factor/setup', [PlatformSessionController::class, 'showSetup'])->name('two-factor.setup');
         Route::post('two-factor/setup', [PlatformSessionController::class, 'confirmSetup'])->name('two-factor.confirm');
+        Route::delete('two-factor', [PlatformSessionController::class, 'disable'])->middleware('throttle:login')->name('two-factor.disable');
         Route::post('logout', [PlatformSessionController::class, 'logout'])->name('logout');
         Route::post('locale', [PreferencesController::class, 'locale'])->name('locale');
 
@@ -83,6 +84,7 @@ Route::domain('{salon_slug}.'.$domain)
             Route::post('logout', [StaffSessionController::class, 'logout'])->name('logout');
             Route::get('two-factor/setup', [StaffSessionController::class, 'showSetup'])->name('two-factor.setup');
             Route::post('two-factor/setup', [StaffSessionController::class, 'confirmSetup'])->name('two-factor.confirm');
+            Route::delete('two-factor', [StaffSessionController::class, 'disable'])->middleware('throttle:login')->name('two-factor.disable');
 
             Route::middleware('two-factor.enrolled')->group(function (): void {
                 Route::post('branch', [PreferencesController::class, 'branch'])->name('branch.switch');

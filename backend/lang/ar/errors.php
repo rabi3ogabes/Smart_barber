@@ -16,6 +16,7 @@ return [
     'TWO_FACTOR_REQUIRED' => 'أدخل الرمز من تطبيق المصادقة.',
     'TWO_FACTOR_INVALID' => 'رمز المصادقة غير صحيح.',
     'TWO_FACTOR_ENROLLMENT_REQUIRED' => 'فعّل المصادقة الثنائية من لوحة التحكم قبل تسجيل الدخول هنا.',
+    'TWO_FACTOR_MANDATORY' => 'المصادقة الثنائية إلزامية لحسابك، لذا لا يمكن إيقافها.',
     'SALON_SELECTION_REQUIRED' => 'اختر الصالون الذي تريد الدخول إليه.',
     'NO_ACTIVE_MEMBERSHIP' => 'حسابك غير مفعّل في أي صالون.',
     'MEMBERSHIP_INACTIVE' => 'انتهت صلاحية وصولك إلى هذا الصالون.',

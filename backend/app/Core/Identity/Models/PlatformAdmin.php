@@ -3,6 +3,7 @@
 namespace App\Core\Identity\Models;
 
 use App\Core\Identity\Services\TwoFactorUser;
+use App\Core\Identity\Support\TwoFactorPolicy;
 use Database\Factories\PlatformAdminFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -40,7 +41,7 @@ class PlatformAdmin extends Authenticatable implements TwoFactorUser
 
     public function requiresTwoFactor(): bool
     {
-        return (bool) config('smartbarber.platform_two_factor_required');
+        return TwoFactorPolicy::platformRequired();
     }
 
     public function hasTwoFactorEnabled(): bool
