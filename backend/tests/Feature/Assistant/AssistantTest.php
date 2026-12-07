@@ -16,6 +16,7 @@ use App\Modules\Assistant\Models\AssistantMessage;
 use App\Modules\Assistant\Support\NumberGuard;
 use App\Modules\Pos\Actions\CompletePosOrder;
 use App\Modules\Pos\Enums\ItemType;
+use Carbon\CarbonImmutable;
 use Tests\Support\PosFixture;
 
 /** A salon with sales today (haircut 60 + beard 40), aggregated, the assistant on and a scripted model. */
@@ -92,6 +93,8 @@ it('answers from tool results only, with the metric chips, the range and a sugge
 });
 
 it('never shows a number that no tool returned: one rewrite, then the answer is withheld', function () {
+    // Pinned to the clock that once let "35" through: data_updated_at is then …T07:35:35Z.
+    $this->travelTo(CarbonImmutable::parse('2026-12-07 10:35:35', 'Asia/Qatar'));
     [$f] = asSalon($this);
     $model = asModel()->script(
         FakeAiTextProvider::tool('revenue_by_period', ['period' => 'today']),
@@ -197,5 +200,6 @@ it('reads numbers in both scripts and allows rounding but not invention', functi
     expect($g->unsupported('Revenue QAR 6,000 (٦٬٠٠٠٫٠٠), utilisation 33.3% or about 33%, since 2026-11-01.'))->toBe([])
         ->and($g->unsupported('Utilisation was 34%.'))->toBe(['34'])
         ->and($g->unsupported('Up ١٥٪'))->toBe(['15'])
+        ->and((new NumberGuard([['data_updated_at' => '2026-12-07T10:35:35Z', 'at' => '2026-12-07 10:35:35+03:00']]))->unsupported('On 7/12/2026: 35% more, at 10:35.'))->toBe(['35', '10'])
         ->and(NumberGuard::numbers('QAR 12,345.50'))->toBe([['12,345.50', 12345.5, 2]]);
 });
