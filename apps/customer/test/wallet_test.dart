@@ -60,7 +60,7 @@ Map<String, Object?> walletJson({bool available = true, bool card = true, String
   'links': card ? {'web': 'https://api.test/c/abc123', 'apple': null, 'google': google} : null,
 };
 
-const zones = [
+const List<Map<String, Object>> zones = [
   {'id': '01ZONE00000000000000000001', 'lat': 25.2854, 'lng': 51.531, 'radius_m': 1000},
 ];
 
