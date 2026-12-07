@@ -28,7 +28,7 @@ function hasMw(RouteDef $r, string $prefix): bool
 
 it('puts every console route behind the platform guard and 2FA', function () {
     $public = ['login', 'two-factor/challenge'];
-    $enrolment = ['two-factor/setup', 'logout', 'locale'];
+    $enrolment = ['two-factor/setup', 'two-factor', 'logout', 'locale']; // 'two-factor' = DELETE, turn it off (ADR-023)
     $admin = config('smartbarber.admin_subdomain').'.'.config('smartbarber.domain');
     $n = 0;
     foreach (Route::getRoutes()->getRoutes() as $r) {
@@ -51,7 +51,7 @@ it('puts every console route behind the platform guard and 2FA', function () {
 
 it('puts every dashboard route behind sign-in, membership, read-only mode and 2FA', function () {
     $public = ['login', 'two-factor/challenge', 'forgot-password', 'reset-password', 'reset-password/{token}', 'locale', 'invitations/{token}', 'support-access/{token}'];
-    $enrolment = ['two-factor/setup', 'logout'];
+    $enrolment = ['two-factor/setup', 'two-factor', 'logout']; // 'two-factor' = DELETE, turn it off (ADR-023)
     $dash = '{salon_slug}.'.config('smartbarber.domain');
     $n = 0;
     foreach (Route::getRoutes()->getRoutes() as $r) {
