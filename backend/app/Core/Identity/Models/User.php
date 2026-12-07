@@ -3,6 +3,7 @@
 namespace App\Core\Identity\Models;
 
 use App\Core\Identity\Services\TwoFactorUser;
+use App\Core\Identity\Support\TwoFactorPolicy;
 use App\Core\Support\HasPublicId;
 use App\Core\Tenancy\Models\SalonMembership;
 use App\Core\Tenancy\Tenancy;
@@ -88,11 +89,12 @@ class User extends Authenticatable implements CanResetPasswordContract, TwoFacto
     }
 
     /**
-     * Two-factor is mandatory when the user holds a required role in any salon (ADR-002).
+     * Two-factor is mandatory when the user holds a required role in any salon (ADR-002), as the
+     * Super Admin set it (ADR-023).
      */
     public function requiresTwoFactor(): bool
     {
-        $roles = config('smartbarber.two_factor_required_roles');
+        $roles = TwoFactorPolicy::salonRoles();
         if ($roles === []) {
             return false;
         }

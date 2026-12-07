@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SbButton from '@/Components/Ui/SbButton.vue';
+import SbCheckbox from '@/Components/Ui/SbCheckbox.vue';
 import SbInput from '@/Components/Ui/SbInput.vue';
 import { json } from '@/Composables/useJson';
 import { useToast } from '@/Composables/useToast';
@@ -9,8 +10,8 @@ import PlatformLayout from '@/Layouts/PlatformLayout.vue';
 import { useConsoleUrl } from '@/Composables/useConsoleUrl';
 
 const cu = useConsoleUrl();
-/** Super Admin → System settings: invoice terms and the dunning schedule (ADR-019). */
-const props = defineProps<{ settings: Record<string, unknown> }>();
+/** Super Admin → System settings: invoice terms, the dunning schedule (ADR-019) and sign-in security (ADR-023). */
+const props = defineProps<{ settings: Record<string, unknown>; security: { require_two_factor_salon: boolean; require_two_factor_platform: boolean } }>();
 const { t } = useI18n();
 const toast = useToast();
 const s = props.settings;
@@ -31,6 +32,15 @@ async function save(): Promise<void> {
     busy.value = false;
     toast.push(res.ok ? t('ui.platform.saved') : (res.message ?? t('ui.billing.failed')), res.ok ? 'success' : 'error');
 }
+
+const security = ref({ ...props.security });
+const securityBusy = ref(false);
+async function saveSecurity(): Promise<void> {
+    securityBusy.value = true;
+    const res = await json('PUT', cu('/settings/security'), { ...security.value });
+    securityBusy.value = false;
+    toast.push(res.ok ? t('ui.platform.saved') : (res.message ?? t('ui.billing.failed')), res.ok ? 'success' : 'error');
+}
 </script>
 
 <template>
@@ -49,6 +59,13 @@ async function save(): Promise<void> {
                 <SbInput v-model="form.email" type="email" :label="t('ui.platform.settings.support_email')" ltr />
             </div>
             <SbButton type="submit" class="self-start" :loading="busy">{{ t('ui.common.save') }}</SbButton>
+        </form>
+        <form class="mt-6 flex max-w-2xl flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-sm" @submit.prevent="saveSecurity">
+            <h2 class="text-h4">{{ t('ui.platform.settings.security') }}</h2>
+            <p class="text-caption text-text-secondary">{{ t('ui.platform.settings.security_hint') }}</p>
+            <SbCheckbox v-model="security.require_two_factor_salon" :label="t('ui.platform.settings.require_2fa_salon')" :description="t('ui.platform.settings.require_2fa_salon_hint')" />
+            <SbCheckbox v-model="security.require_two_factor_platform" :label="t('ui.platform.settings.require_2fa_platform')" :description="t('ui.platform.settings.require_2fa_platform_hint')" />
+            <SbButton type="submit" class="self-start" :loading="securityBusy">{{ t('ui.common.save') }}</SbButton>
         </form>
     </PlatformLayout>
 </template>

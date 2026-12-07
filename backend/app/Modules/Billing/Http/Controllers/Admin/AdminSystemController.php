@@ -8,6 +8,7 @@ use App\Core\Exceptions\AppException;
 use App\Core\Exceptions\ErrorCode;
 use App\Core\Http\ApiResponse;
 use App\Core\Identity\Models\PlatformAdmin;
+use App\Core\Identity\Support\TwoFactorPolicy;
 use App\Modules\Billing\Actions\Invoicing;
 use App\Modules\Billing\Actions\PlatformPayments;
 use App\Modules\Billing\Models\PlatformInvoice;
@@ -74,7 +75,23 @@ final class AdminSystemController
 
     public function settings(): Response
     {
-        return Inertia::render('Platform/Settings', ['settings' => PlatformSettings::all()]);
+        return Inertia::render('Platform/Settings', ['settings' => PlatformSettings::all(), 'security' => $this->security()]);
+    }
+
+    /** Super Admin → Settings → Security: whether two-factor sign-in is mandatory (ADR-023). */
+    public function saveSecurity(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'require_two_factor_salon' => ['required', 'boolean'],
+            'require_two_factor_platform' => ['required', 'boolean'],
+        ]);
+        $old = $this->security();
+        PlatformSettings::set(TwoFactorPolicy::SALON, (bool) $data['require_two_factor_salon']);
+        PlatformSettings::set(TwoFactorPolicy::PLATFORM, (bool) $data['require_two_factor_platform']);
+        $new = $this->security();
+        AuditLogger::record('platform.security_updated', null, $old, $new, null, $this->admin($request));
+
+        return ApiResponse::success($new);
     }
 
     public function saveSettings(Request $request): JsonResponse
@@ -155,6 +172,12 @@ final class AdminSystemController
                 'stats' => ['questions' => (int) DB::table('usage_records')->where('meter', 'assistant_question')->where('occurred_at', '>=', $since)->sum('quantity')]],
             ['key' => 'queue', 'provider' => (string) config('queue.default'), 'state' => $redis === 'up' ? 'configured' : 'down', 'stats' => ['failed_jobs' => DB::table('failed_jobs')->where('failed_at', '>=', $since)->count()]],
         ]]);
+    }
+
+    /** @return array{require_two_factor_salon: bool, require_two_factor_platform: bool} */
+    private function security(): array
+    {
+        return ['require_two_factor_salon' => TwoFactorPolicy::salonRequired(), 'require_two_factor_platform' => TwoFactorPolicy::platformRequired()];
     }
 
     private function admin(Request $request): PlatformAdmin

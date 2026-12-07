@@ -12,6 +12,7 @@ import {
     WalletCards,
     ScrollText,
     Settings,
+    ShieldCheck,
     Store,
 } from 'lucide-vue-next';
 import { computed } from 'vue';
@@ -73,6 +74,9 @@ const active = (href: string): boolean => (href === cu('/') ? path.value === cu(
                 >
                     <Languages class="h-4 w-4" aria-hidden="true" />{{ t('ui.platform.switch_language') }}
                 </button>
+                <Link :href="cu('/two-factor/setup')" class="flex h-10 items-center gap-3 rounded-input px-3 text-label text-text-secondary hover:bg-surface-muted">
+                    <ShieldCheck class="h-4 w-4" aria-hidden="true" />{{ t('ui.auth.two_factor_menu') }}
+                </Link>
                 <button
                     type="button"
                     class="flex h-10 items-center gap-3 rounded-input px-3 text-label text-text-secondary hover:bg-surface-muted"

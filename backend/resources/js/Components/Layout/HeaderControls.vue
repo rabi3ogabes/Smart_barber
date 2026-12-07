@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import { Check, ChevronDown, Languages, LogOut, Monitor, Moon, Sparkles, Store, Sun, User } from 'lucide-vue-next';
+import { Check, ChevronDown, Languages, LogOut, Monitor, Moon, ShieldCheck, Sparkles, Store, Sun, User } from 'lucide-vue-next';
 import {
     DropdownMenuContent,
     DropdownMenuItem,
@@ -108,6 +108,9 @@ const panel = 'z-50 min-w-56 rounded-card border border-border bg-surface-elevat
                     <DropdownMenuSeparator class="my-1 h-px bg-border" />
                     <DropdownMenuItem :class="menuItem" disabled>
                         <User class="h-4 w-4" aria-hidden="true" />{{ t('ui.shell.my_profile') }}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem :class="menuItem" @select="router.visit('/two-factor/setup')">
+                        <ShieldCheck class="h-4 w-4" aria-hidden="true" />{{ t('ui.auth.two_factor_menu') }}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator class="my-1 h-px bg-border" />
                     <DropdownMenuLabel class="px-3 pt-2 pb-1 text-caption text-text-secondary">{{ t('ui.theme.title') }}</DropdownMenuLabel>

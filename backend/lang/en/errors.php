@@ -16,6 +16,7 @@ return [
     'TWO_FACTOR_REQUIRED' => 'Enter the code from your authenticator app.',
     'TWO_FACTOR_INVALID' => 'The authentication code is incorrect.',
     'TWO_FACTOR_ENROLLMENT_REQUIRED' => 'Set up two-factor authentication in the dashboard before signing in here.',
+    'TWO_FACTOR_MANDATORY' => 'Two-factor is required for your account, so it cannot be turned off.',
     'SALON_SELECTION_REQUIRED' => 'Choose which salon you want to sign in to.',
     'NO_ACTIVE_MEMBERSHIP' => 'Your account is not active in any salon.',
     'MEMBERSHIP_INACTIVE' => 'Your access to this salon has ended.',

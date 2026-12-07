@@ -37,5 +37,6 @@ Route::post('invoices/{invoice}/void', [System::class, 'void'])->name('invoices.
 Route::get('invoices/{invoice}/pdf', [System::class, 'pdf'])->name('invoices.pdf');
 Route::get('settings', [System::class, 'settings'])->name('settings');
 Route::put('settings', [System::class, 'saveSettings'])->name('settings.update');
+Route::put('settings/security', [System::class, 'saveSecurity'])->name('settings.security');
 Route::get('audit-log', [System::class, 'audit'])->name('audit');
 Route::get('health', [System::class, 'health'])->name('health');
